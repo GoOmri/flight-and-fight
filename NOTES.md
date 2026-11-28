@@ -1478,3 +1478,6 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 
 ## 2026-11-28 gallery: fire shots, sheets, icons (local tool; branch gallery-frames)
 - Fire shots in a line are frames of one animation; Heart / Fire strips animate; meters are one card with a step dropdown; small Kenney icons one card each; the shmup pack is read from its own list.
+
+## 2026-11-28 gallery: Raven icons cut by kind (local tool; branch gallery-raven)
+- 806 icons on 428 cards, colours of the same icon in a dropdown. Kind names are our reading of the sheet.
