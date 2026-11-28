@@ -23,6 +23,20 @@ export function buttonKey(scene) {
   return make(scene, n++ % 4);
 }
 
+// Picture buttons (Omri, 28 Nov 2026): our own 11 x 11 pixel icons, drawn like the close X. One art pixel = 4/3 game px (4 canvas px).
+const ICONS = {
+  cont: ['...........', '..XX.......', '..XXXX.....', '..XXXXXX...', '..XXXXXXXX.', '..XXXXXXXXX', '..XXXXXXXX.', '..XXXXXX...', '..XXXX.....', '..XX.......', '...........'],
+  restart: ['...XXXX.X..', '.XXXXXXXX..', '.XX..XXXX..', 'XX..XXXXX..', 'XX.........', 'XX.......XX', 'XX.......XX', 'XXX.....XXX', '.XXX...XXX.', '..XXXXXXX..', '....XXX....'],
+  menu: ['.....X.....', '....XXX....', '...XXXXX...', '..XXXXXXX..', '.XXXXXXXXX.', 'XXXXXXXXXXX', '.XXXXXXXXX.', '.XXXXXXXXX.', '.XXX...XXX.', '.XXX...XXX.', '.XXX...XXX.']
+};
+// draws the icon into graphics g with its middle at (cx, cy); color = '#rrggbb'
+export function drawIcon(g, name, cx, cy, color) {
+  const a = 4 / 3, x0 = Math.round((cx - 5.5 * a) * 3) / 3, y0 = Math.round((cy - 5.5 * a) * 3) / 3;
+  g.fillStyle(parseInt(color.slice(1), 16), 1);
+  ICONS[name].forEach((row, y) => { for (let x = 0; x < row.length; x++) if (row[x] === 'X') g.fillRect(x0 + x * a, y0 + y * a, a + 0.1, a + 0.1); }); // the tiny overlap closes hairline seams between the squares
+  return g;
+}
+
 // A stretched 9-part picture: the ends keep their size (l, r, t, b px), the middle stretches. t = b = 0: only left, middle, right.
 // Phaser's NineSlice draws nothing in canvas mode (?render=canvas, some desktops). There the same picture is painted once per
 // key + size + tint into its own texture and shown as a normal image. Canvas mode cannot tint either, so setTint is painted too.
