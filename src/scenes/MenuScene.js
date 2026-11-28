@@ -1,4 +1,4 @@
-import { buttonKey, addSlice, BTN_INK, BTN_HOT, parchmentKey, tileKey } from '../buttons.js';
+import { buttonKey, addSlice, BTN_INK, BTN_HOT, parchmentKey, tileKey, drawIcon, iconScroll, ICON_H } from '../buttons.js';
 import { sfx, music, ringSound, pauseSound, volume, setVolume } from '../sound.js';
 import { drawVolBar, volFrom, volHit, VOL_W } from '../volbar.js';
 import { CONFIG as C, hex } from '../config.js';
@@ -462,7 +462,7 @@ export class MenuScene extends Phaser.Scene {
   openGoals(theme) {
     if (this.modal) return;
     const L = C.lightbox, node = M.path.nodes.find(n => n.theme === theme), keys = goalsOf(theme), saved = loadMedals(theme), objs = [];
-    const D = L.depth, P0 = C.boxPad, PIC = P0 - 4, h = 50 + P0 + L.picH + keys.length * L.rowGap, y0 = Math.round((H - h) / 2), art = this.textures.exists('ui_panel-parchment');
+    const D = L.depth, P0 = C.boxPad, PIC = P0 - 4, h = 59 + P0 + L.picH + keys.length * L.rowGap, y0 = Math.round((H - h) / 2), art = this.textures.exists('ui_panel-parchment');
     const keep = (o, dz = 0) => { o.setDepth(D + dz); objs.push(o); return o; };
     const T = (x, y, s, size, align, color) => keep(this.add.text(x, y, s, { ...FONT, fontSize: fpx(size) + 'px', color: hex(color), stroke: hex(P.shadow), strokeThickness: 0}).setOrigin(align, 0.5), 2);
     const veil = keep(this.add.graphics().fillStyle(0x000000, 0.55).fillRect(0, 0, W, H), -1);
@@ -479,18 +479,17 @@ export class MenuScene extends Phaser.Scene {
       keep(this.add.image(L.x + L.w - 30, y, done ? 'star_earned' : 'star_off').setScale(1), 2);
     });
     const art2 = this.textures.exists('ui_med-button');
-    const mk = (by, bw, size, label, action) => { // a centred button, the same picture as the other buttons
-      const x = (W - bw) / 2, bt = { btn: true, x: x - 4, y: by - 2, w: bw + 8, h: 30, down: false, action, shown: true };
-      bt.img = art2 ? keep(addSlice(this, x, by, buttonKey(this), bw, 26, 10, 10, 0, 0).setOrigin(0, 0), 1) : null;
-      bt.g = keep(this.add.graphics(), 1);
-      bt.label = T(W / 2, by + 12 + C.btnTextDy, label, size, 0.5, P.cream); if (art2) bt.label.setColor(BTN_INK).setStroke(BTN_INK, 0); else bt.label.setStroke(hex(P.shadow), 0);
-      bt.draw = () => { if (bt.img) bt.img.setTint(bt.down ? 0xbbbbbb : 0xffffff).setY(by + (bt.down ? 1 : 0)); bt.label.setY(by + 12 + C.btnTextDy + (bt.down ? 1 : 0)); };
+    const playButton = (by, bw, action) => { // Play: the play triangle (the same as Continue) on a bigger scroll; by = its top
+      const bt = { btn: true, x: W / 2 - bw / 2 - 4, y: by - 2, w: bw + 8, h: ICON_H + 4, down: false, action, shown: true }, cy = by + ICON_H / 2;
+      bt.img = art2 ? keep(iconScroll(this, buttonKey(this), W / 2, cy, bw), 1) : null;
+      bt.label = keep(drawIcon(this.add.graphics(), 'cont', W / 2, cy, art2 ? BTN_INK : hex(P.cream)), 2);
+      bt.draw = () => { const sink = bt.down ? 1 : 0; if (bt.img) bt.img.setTint(bt.down ? 0xbbbbbb : 0xffffff).setY(by + sink); bt.label.setY(sink); };
       return bt;
     };
     let box = null;
     const close = () => { if (this.popTween) this.popTween.remove(); objs.forEach(o => o.destroy()); box.destroy(); this.boxObjs = null; this.modal = false; this.panelButtons = this.settingsButtons; };
     const by = y0 + 24 + L.picH + keys.length * L.rowGap;
-    const play = mk(by, L.playW, L.playSize, 'Play', () => { close(); this.scene.start('Play', { theme }); });
+    const play = playButton(by, L.playW, () => { close(); this.scene.start('Play', { theme }); });
     const back = this.closeX(L.x + L.w, y0, keep, () => this.popOut(box, veil, W / 2, y0 + h / 2, close));
     box = this.add.container(0, 0, objs.filter(o => o !== veil)).setDepth(D);
     this.popIn(box, veil, W / 2, y0 + h / 2);

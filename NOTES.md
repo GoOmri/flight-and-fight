@@ -1506,3 +1506,7 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 ## 2026-11-28 v1.9.221: one title size (branch title-30)
 - Settings, Credits and Upgrades titles are 30 (config titleSize), like the stage name. Settings box 6 px taller.
 - Checked in the browser, not on the phone.
+
+## 2026-11-28 v1.9.222: bigger picture buttons (branch big-icons)
+- Pause, end screen and stage box: scrolls a third taller, icons bigger, all dark brown (no red). Stage box Play is a triangle; pause options Back is an arrow.
+- Checked in the browser. Not checked on the phone.

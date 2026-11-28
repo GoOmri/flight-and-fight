@@ -566,9 +566,9 @@ Text:
 - No soft (pale) yellow; the strong yellow is for titles only. Everything else white. Faded = not earned / off. Red = warning or new version only.
 Buttons (two pictures by Omri: the rolled scroll, and the flat button he made from it. agreed: scroll = does something or takes you somewhere; flat = picks or buys, you stay):
 - Main (Play, Restart, Continue): one per box, biggest.
-- Pictures over words (Omri, 28 Nov): Continue = play triangle, Options = the cog, Restart = circle arrow, Menu = house (buttons.js drawIcon). A picture button is narrow. Red = leaves the run.
+- Pictures over words (Omri, 28 Nov): Continue = play triangle, Options = the cog, Restart = circle arrow, Menu = house (buttons.js drawIcon). Back = left arrow. Picture buttons: scroll at 4/3 size, icon pixel 2 (buttons.js ICON_SCALE, ICON_PX).
 - Normal (Options, price, Update): same scroll, smaller.
 - Close: a small X in the top right corner of every box (MenuScene closeX). Not red.
-- Danger (erases something, leaves a run): red words.
+- No red on buttons that leave the run (Omri, 28 Nov): same dark brown as the others. Red = new version only.
 Boxes: purple ragged parchment; title at the top, content, main button; the same space around the edges.
 Status (28 Nov, v1.9.218): close X, danger red, equal spacing (config boxPad) and title sizes (24 / 30) done; the shop gets the spacing when its rows are rebuilt. Pause screen: no box, a purple tint over the stage (Omri).
