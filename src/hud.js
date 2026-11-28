@@ -11,6 +11,8 @@ export const FONT = { fontFamily: '"Alagard", "Monogram", "PackFont", monospace'
 // the thin pixel font (monogram): sharp at 16 px. Settings screen.
 export const FONT_MONO = { fontFamily: '"Alagard", "Monogram", "PackFont", monospace', fontSize: '16px', resolution: C.game.render };
 export const FONT_TITLE = { fontFamily: '"DungeonFont", "PackFont", monospace', fontStyle: 'normal', resolution: C.game.render };
+// RULE (Omri, 28 Nov 2026): every yellow title has this drop shadow, 2 game px lower (shadow offsets are in canvas pixels; the padding makes room for it without moving the text)
+export const titleShadow = t => t.setPadding(0, 2, 0, 2).setShadow(0, 2 * C.game.render, hex(C.menu.bubble.nameShadow), 0, false, true);
 export const titleCase = s => s.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase()); // FOREST -> Forest, STAGE CLEAR -> Stage Clear (the title font reads best with small letters)
 // A text size in game px for the pixel font. monogram has 16 art pixels per em, so only sizes with a WHOLE number of canvas px per art pixel
 // (render x3) stay sharp. fpx() picks p = canvas px per art pixel from the size the code asked for (p = size * C.fontScale, at least 3) and

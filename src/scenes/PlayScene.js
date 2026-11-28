@@ -7,7 +7,7 @@ import { makeAllTextures, makeGoalIcons, loadGoalArt, goalScale, PX } from '../s
 import { STAGE1 } from '../waves.js';
 import { WaveRunner, initPath, followPath } from '../waves-runner.js';
 import { Cats, loadCatArt } from '../cats.js';
-import { Hud, FONT, FONT_TITLE, titleCase, fpx, drawPlate } from '../hud.js';
+import { Hud, FONT, FONT_TITLE, titleShadow, titleCase, fpx, drawPlate } from '../hud.js';
 import { findSprites } from '../forestArt.js';
 import { ROCKS } from '../rocks.js';
 import { Tune, tuneEnabled } from '../tune.js';
@@ -867,7 +867,7 @@ export class PlayScene extends Phaser.Scene {
     this.dragId = null; this.stickV.set(0, 0); this.stopping = false; this.stickC.set(W / 2, C.stick.restY);
     const P = C.menu.pal, ui = [];
     ui.push(this.add.rectangle(W / 2, H / 2, W, H, C.pauseBtn.veil, C.pauseBtn.veilAlpha).setDepth(70));
-    ui.push(this.add.text(W / 2, H / 2 - 80, 'Paused', { ...FONT_TITLE, fontSize: C.endScreen.titleSize + 'px', color: hex(P.title), stroke: hex(P.shadow), strokeThickness: 0, align: 'center' }).setOrigin(0.5).setDepth(71));
+    ui.push(titleShadow(this.add.text(W / 2, H / 2 - 80, 'Paused', { ...FONT_TITLE, fontSize: C.endScreen.titleSize + 'px', color: hex(P.title), align: 'center' }).setOrigin(0.5).setDepth(71)));
     const box = this.add.container(0, 0, ui.slice(1)).setDepth(71); // everything but the dark veil
     this.pauseUi = { objs: ui, btnObjs: [], list: [], box };
     this.pauseButtons('main');
@@ -1746,7 +1746,7 @@ export class PlayScene extends Phaser.Scene {
     if (art0) add(this.add.image(E.x, y0, parchmentKey(this, E.w, h)).setOrigin(0, 0));
     else add(this.add.rectangle(E.x, y0, E.w, h, 0x3a1a72).setOrigin(0, 0));
     if (art0 && this.textures.exists('stage_' + this.stageTheme)) add(this.add.image(mid, y0 + PIC, tileKey(this, this.stageTheme, E.picW, E.picH)).setOrigin(0.5, 0));
-    add(this.add.text(mid, y0 + PIC + E.picH / 2, titleCase(title), { ...FONT_TITLE, fontSize: E.titleSize + 'px', color: col, stroke: hex(P.shadow), strokeThickness: 0}).setOrigin(0.5));
+    add(titleShadow(this.add.text(mid, y0 + PIC + E.picH / 2, titleCase(title), { ...FONT_TITLE, fontSize: E.titleSize + 'px', color: col }).setOrigin(0.5)));
     let y = y0 + 30 + E.picH, starsDone = 0;
     if (stats) {
       const V = C.coin.value, hits = this.hitsTaken, starX = E.x + E.w - 30;
@@ -1802,7 +1802,7 @@ export class PlayScene extends Phaser.Scene {
     this.bankDraw = () => { if (counting) counting.remove(); flying.forEach(f => { this.tweens.killTweensOf(f); f.setVisible(false); }); showTotal(loadBank()); };
     // the buttons
     const by = y + 34, art = this.textures.exists('ui_med-button');
-    this.endBtns = [['Again', left + E.againW / 2, E.againW, C.lightbox.playSize, () => this.scene.restart(this.startData)], ['Menu', right - E.btnW / 2, E.btnW, 10, () => this.scene.start('Menu')]].map(([label, x, w, size, action]) => { // Again is the main button: wider, bigger words
+    this.endBtns = [['Restart', left + E.againW / 2, E.againW, C.lightbox.playSize, () => this.scene.restart(this.startData)], ['Menu', right - E.btnW / 2, E.btnW, 10, () => this.scene.start('Menu')]].map(([label, x, w, size, action]) => { // Restart is the main button: wider, bigger words
       if (art) add(addSlice(this, x - w / 2, by - 13, buttonKey(this), w, 26, 10, 10, 0, 0).setOrigin(0, 0));
       else add(this.add.rectangle(x, by, w, 26, 0x3b1478));
       const l = t(x, by - 1 + C.btnTextDy, label, size, art ? BTN_INK : CR); if (art) l.setStroke(BTN_INK, 0);

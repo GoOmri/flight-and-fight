@@ -558,14 +558,14 @@ Where this differs from the older "Hut and cauldron loop" (recipes, ingredients,
 
 ## UI rulebook (agreed 2026-11-27, applied box by box)
 Text:
-- Title (box titles, stage names, the Shop sign): ornate font (DungeonFont), strong yellow (config pal.title, 0xf2b632).
+- Title (box titles, stage names, the Shop sign): ornate font (DungeonFont), strong yellow (config pal.title, 0xf2b632), ALWAYS with the drop shadow (hud.js titleShadow, 2 px lower; Omri, 28 Nov).
 - Normal (rows, buttons, numbers): Alagard, white; dark brown on buttons.
 - Small (best score, version, "New"): Alagard, smallest size.
 - Capital first letter only, never all caps.
 - No outlines on text (a try, 2026-11-27).
 - No soft (pale) yellow; the strong yellow is for titles only. Everything else white. Faded = not earned / off. Red = warning or new version only.
 Buttons (two pictures by Omri: the rolled scroll, and the flat button he made from it. agreed: scroll = does something or takes you somewhere; flat = picks or buys, you stay):
-- Main (Play, Again, Continue): one per box, biggest.
+- Main (Play, Restart, Continue): one per box, biggest.
 - Normal (Options, price, Update): same scroll, smaller.
 - Close: a small X in the top right corner of every box (MenuScene closeX). Not red.
 - Danger (erases something, leaves a run): red words.

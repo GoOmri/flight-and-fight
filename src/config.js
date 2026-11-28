@@ -33,7 +33,7 @@ const SHINE = { radius: 13, offsetY: 0, inner: 1, widthStart: 1, widthEnd: 5, al
 const shine = own => ({ ...SHINE, ...own, glow: { ...SHINE.glow, ...(own.glowOver || {}) } }); // every drop has its OWN numbers (own glow object too); glowOver = the glow numbers that differ
 
 export const CONFIG = {
-  version: "1.9.218", // bump on every push so the player/Omri can see the build
+  version: "1.9.219", // bump on every push so the player/Omri can see the build
   // Start menu (src/scenes/MenuScene.js). All sizes are logical px (game is 240x427).
   menu: {
     // UI palette (purple / pink / cyan / cream on dark; flat, no glow). Used by the menu, the end screen and the plates.
@@ -118,7 +118,7 @@ export const CONFIG = {
   // The stage box in the menu (tap a stage): purple parchment left edge and width; picW / picH = the stage picture tile on top (2x size, cut to a band; the full height would be 120 for the
   // 88 x 56 picture exactly 2x); row spacing of the goals, icon size, text size, how faded a goal not earned yet is; Play / Back button widths, Play text size, btnGap = space between the two buttons.
   lightbox: { x: 14, w: 212, picW: 184, picH: 80, rowGap: 24, iconBox: 18, textSize: 10, dim: 0.6, playW: 112, playSize: 13, backW: 74, btnGap: 14, depth: 110, titleSize: 30 },
-  pauseBtn: { x: 226, y: 32, size: 20, hit: 36, fill: 0x3b1478, border: 0xf2b632, ink: 0xffffff, btnW: 96, btnH: 30, gap: 14, textSize: 10, mainW: 120, mainSize: 13, veil: 0x2a0a5e, veilAlpha: 0.68 /* the purple tint over the stage */ }, // PAUSE button (top right, under the hearts) and the pause screen buttons
+  pauseBtn: { x: 226, y: 32, size: 20, hit: 36, fill: 0x3b1478, border: 0xf2b632, ink: 0xffffff, btnW: 96, btnH: 30, gap: 14, textSize: 10, mainW: 120, mainSize: 13, veil: 0x2a0a5e, veilAlpha: 0.48 /* the purple tint over the stage */ }, // PAUSE button (top right, under the hearts) and the pause screen buttons
   // End of stage box (stage clear / game over): left edge and width of the purple parchment, row spacing of the goals, button width, star size;
   // starGapMs = one star after the other, countMs = the score and the coin total counting up, coinsFly = most coins that fly into the total.
   endScreen: { x: 14, w: 212, picW: 184, picH: 80, titleSize: 30, rowGap: 24, iconBox: 18, dim: 0.6, againW: 100, btnW: 68, starScale: 1, starGapMs: 220, countMs: 600, coinsFly: 6 },
