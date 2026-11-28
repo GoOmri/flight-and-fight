@@ -1475,3 +1475,6 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 
 ## 2026-11-28 gallery speed and dropdowns (local tool; branch gallery-fast)
 - Small copies for the over-sized Medieval pictures (about 10 GB in memory to about 0.5 GB); one pack at a time; 23 clutter files hidden; button states and colours on one card (lavender, Fantasy UI, Medieval long buttons, Kenney large tiles).
+
+## 2026-11-28 gallery: fire shots, sheets, icons (local tool; branch gallery-frames)
+- Fire shots in a line are frames of one animation; Heart / Fire strips animate; meters are one card with a step dropdown; small Kenney icons one card each; the shmup pack is read from its own list.
