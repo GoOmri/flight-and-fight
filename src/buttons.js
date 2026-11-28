@@ -31,7 +31,7 @@ const ICONS = {
   menu: ['.....X.....', '....XXX....', '...XXXXX...', '..XXXXXXX..', '.XXXXXXXXX.', 'XXXXXXXXXXX', '.XXXXXXXXX.', '.XXXXXXXXX.', '.XXX...XXX.', '.XXX...XXX.', '.XXX...XXX.']
 };
 // the close X ("close this layer"), middle at (cx, cy), on a small scroll of CLOSE_W x 26
-export const CLOSE_W = 24;
+export const CLOSE_W = CONFIG.btn.corner;
 export function drawX(g, cx, cy, color) {
   g.fillStyle(parseInt(color.slice(1), 16), 1);
   for (let i = 0; i < 7; i++) g.fillRect(cx - 4 + i, cy - 4 + i, 2, 2).fillRect(cx + 2 - i, cy - 4 + i, 2, 2);
