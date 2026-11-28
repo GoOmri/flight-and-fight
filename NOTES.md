@@ -1502,3 +1502,7 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 ## 2026-11-28 v1.9.220: picture buttons (branch icon-buttons)
 - Pause: play, cog, red circle arrow, red house. End screen: circle arrow (wider) and house. Scrolls much narrower. "Play" in the stage box and "Back" in options are still words.
 - Checked in the browser. Not checked on the phone: are the narrow buttons easy to tap, are the pictures clear?
+
+## 2026-11-28 v1.9.221: one title size (branch title-30)
+- Settings, Credits and Upgrades titles are 30 (config titleSize), like the stage name. Settings box 6 px taller.
+- Checked in the browser, not on the phone.
