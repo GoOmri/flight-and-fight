@@ -33,7 +33,7 @@ const SHINE = { radius: 13, offsetY: 0, inner: 1, widthStart: 1, widthEnd: 5, al
 const shine = own => ({ ...SHINE, ...own, glow: { ...SHINE.glow, ...(own.glowOver || {}) } }); // every drop has its OWN numbers (own glow object too); glowOver = the glow numbers that differ
 
 export const CONFIG = {
-  version: "1.9.217", // bump on every push so the player/Omri can see the build
+  version: "1.9.218", // bump on every push so the player/Omri can see the build
   // Start menu (src/scenes/MenuScene.js). All sizes are logical px (game is 240x427).
   menu: {
     // UI palette (purple / pink / cyan / cream on dark; flat, no glow). Used by the menu, the end screen and the plates.
@@ -68,7 +68,7 @@ export const CONFIG = {
     bubble: { picAlpha: 0.85, picTint: 0xece4ff, lockedTint: 0x9a9a9a, ink: 0xf2b632, bestInk: 0xffffff, lockedInk: 0x8a80a8, inset: 0x1a0830, nameShadow: 0x1a0830, /* stage name drop shadow, 2 px lower */ nameSize: 10, titleSize: 18, /* stage names: the ornate title font */ medalScale: 0.9, medalGap: 3, bestPx: 2 }, /* best score on a stage card: canvas px per art pixel (2 = a step below the smallest other text) */ // text and medal sizes inside a stage bubble
     lockedFill: 0x241c3a, lockedBorder: 0x6b5a90, lockedText: 0x9a90b8, // a locked stage bubble
     gear: { x: 215, y: 24, hit: 32, scale: 4 / 3, art: 12, px: 2, color: 0x38b6f5, shade: 0x1c6fb5 }, // settings gear: the plain 16 px cog picture; scale 4/3 = 4 canvas px per art pixel (the art / px / colour numbers are only for the code-drawn fallback cog)
-    settings: { x: 20, y: 54, w: 200, h: 316, btnW: 60, btnSize: 10, titleSize: 16, ink: 0x3b2410, hintInk: 0x7a5a3a, depth: 100 }, // settings panel (parchment): position, size, button width, text sizes, ink colours
+    settings: { x: 20, y: 62, w: 200, h: 303, btnW: 60, btnSize: 10, titleSize: 16, ink: 0x3b2410, hintInk: 0x7a5a3a, depth: 100 }, // settings panel (parchment): position, size, button width, text sizes, ink colours
     cardW: 200, cardH: 110, cardGap: 18, cardTop: 100, // first card top edge; the second sits cardGap below it
     cardRadius: 10, pressBrighten: 0.15, // pressed: plate fill mixed this much towards white
     numberSize: 32, nameSize: 20, bestSize: 12, // text sizes (px): pixel font looks best at multiples of 4
@@ -117,13 +117,14 @@ export const CONFIG = {
   cats: { coins: 3, coinSpread: 60, coinHop: 75, /* a rescued cat drops this many coins (they count for the all-coins star) */ atWave: [0, 4, 8], ringRx: 9, ringRy: 9, ringW: 5, ringRxBig: 14, ringRyBig: 14, ringWBig: 7, ringGrowSpeed: 6, ringHitR: 24, fillS: 2.0, drainMul: 0.5, hitLoss: 0.25, scale: 1.5, stoneScale: 1.2, footY: 0.62, footDrop: 1.5, depth: 33.6, stoneDepth: 3, meowSlowS: 4, meowFastS: 1.2, fxDx: 10, fxDy: -20, headDy: -22, jumpS: 0.9, jumpPx: 12, runSpeed: 110, glowSize: 70, glowAlpha: 1, glowPulse: 4, sparkRate: 2.5, sparkRateHover: 9, sparkFillMul: 4, sparkFillLife: 0.8, shakeFrom: 0.25, shakePx: 2.5, catShake: 0.2, suckUpS: 0.22, suckUp: 650, suckSharp: 9000, fastShare: 0.35, farShare: 0.7, fastGrow: 1, riseFillMul: 5, sparkRise: 22, sparkLife: 1.2, sparkMax: 40, catDx: -2, catDy: 1, ringColors: [0xff7ad9, 0xc89cff, 0x8fb4ff, 0x5fe6d0, 0xb15bd6, 0xffffff], ringColorSpeed: 3 }, // catDx/catDy = the cat's offset from the ring's middle (px); ring fill colours (the trail particle colours) and how many colours per second pass // runSpeed = px/s of the run to the closest edge after a rescue
   // The stage box in the menu (tap a stage): purple parchment left edge and width; picW / picH = the stage picture tile on top (2x size, cut to a band; the full height would be 120 for the
   // 88 x 56 picture exactly 2x); row spacing of the goals, icon size, text size, how faded a goal not earned yet is; Play / Back button widths, Play text size, btnGap = space between the two buttons.
-  lightbox: { x: 14, w: 212, picW: 184, picH: 80, rowGap: 24, iconBox: 18, textSize: 10, dim: 0.6, playW: 112, playSize: 13, backW: 74, btnGap: 14, depth: 110, titleSize: 36 },
-  pauseBtn: { x: 226, y: 32, size: 20, hit: 36, fill: 0x3b1478, border: 0xf2b632, ink: 0xffffff, btnW: 96, btnH: 30, gap: 14, textSize: 10 }, // PAUSE button (top right, under the hearts) and the pause screen buttons
+  lightbox: { x: 14, w: 212, picW: 184, picH: 80, rowGap: 24, iconBox: 18, textSize: 10, dim: 0.6, playW: 112, playSize: 13, backW: 74, btnGap: 14, depth: 110, titleSize: 30 },
+  pauseBtn: { x: 226, y: 32, size: 20, hit: 36, fill: 0x3b1478, border: 0xf2b632, ink: 0xffffff, btnW: 96, btnH: 30, gap: 14, textSize: 10, mainW: 120, mainSize: 13, veil: 0x2a0a5e, veilAlpha: 0.68 /* the purple tint over the stage */ }, // PAUSE button (top right, under the hearts) and the pause screen buttons
   // End of stage box (stage clear / game over): left edge and width of the purple parchment, row spacing of the goals, button width, star size;
   // starGapMs = one star after the other, countMs = the score and the coin total counting up, coinsFly = most coins that fly into the total.
-  endScreen: { x: 14, w: 212, picW: 184, picH: 80, titleSize: 30, rowGap: 24, iconBox: 18, dim: 0.6, btnW: 82, starScale: 1, starGapMs: 220, countMs: 600, coinsFly: 6 },
+  endScreen: { x: 14, w: 212, picW: 184, picH: 80, titleSize: 30, rowGap: 24, iconBox: 18, dim: 0.6, againW: 100, btnW: 68, starScale: 1, starGapMs: 220, countMs: 600, coinsFly: 6 },
   // zoom: 1.5 = everything looks 1.5x bigger on screen. Only this number needs to change.
   // The game is drawn on a smaller canvas (baseWidth/zoom) and Phaser stretches it to fill the phone.
+  boxPad: 18, // the same space between a box edge and what is in it (settings, stage box, end screen, credits; not the shop yet). The stage picture has its own ragged rim of 4 px, so it sits at boxPad - 4
   smallPx: 32 / 3, // the small crisp text size (2 canvas px per art pixel): shop words and numbers, the coin counter
   btnTextDy: 2, // button words sit this many px lower than the middle of the button (Alagard draws high)
   fontScale: 0.3, // pixel font size steps: asked text size x this = canvas px per art pixel (rounded, at least 3). Bigger = bigger text everywhere (see fpx in hud.js)

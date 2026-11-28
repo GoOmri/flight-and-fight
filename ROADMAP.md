@@ -27,11 +27,12 @@ Sizes: **S** = small (one sitting), **M** = medium, **L** = large (plan first, s
 - DONE (v1.9.205): rescued cats drop 3 ordinary coins each; they count for the all-coins star (Omri, 28 Nov).
 - DONE (v1.9.206): credits screen in settings. A new picture, sound or font must be added to src/credits.js AND CREDITS.md.
 - DONE (v1.9.217): settings icon is the plain grey cog with the orange middle, no gold ring (Omri picked it, 28 Nov). The spellbook is saved for something else.
-- **UI rulebook leftovers** (S): same margins in every box, text sizes.
+- DONE (v1.9.218): UI tidy-up. Same space in settings, stage box, end screen and credits; two title sizes (24 plain box, 30 on a picture and "Paused"); Again and Continue are the big buttons. Pause has no box (Omri, 28 Nov) but a purple tint over the stage. **Step 2 is done.**
 
 ### 3. Give each stage its own wave list (S-M)
 - Needed **before** new enemies or Stage 3: today a change to the Forest waves also changes the Swamp.
 - Includes a difficulty setting per stage.
+- With it, the shop rows get rebuilt (see step 2): give the shop the same box spacing then.
 
 ### 4. New enemies, each with its own shot (M each)
 Decided 24 Nov, in this order. Each is taught alone in an easy wave first. Danger stays red, hit area small. The three basic enemies keep the red orb.
