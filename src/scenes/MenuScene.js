@@ -1,4 +1,4 @@
-import { buttonKey, addSlice, BTN_INK, BTN_HOT, parchmentKey, tileKey, drawIcon, iconScroll, ICON_H, drawX } from '../buttons.js';
+import { buttonKey, addSlice, BTN_INK, BTN_HOT, parchmentKey, tileKey, drawIcon, iconScroll, ICON_H, drawX, CLOSE_W } from '../buttons.js';
 import { sfx, music, ringSound, pauseSound, volume, setVolume } from '../sound.js';
 import { drawVolBar, volFrom, volHit, VOL_W } from '../volbar.js';
 import { CONFIG as C, hex } from '../config.js';
@@ -388,7 +388,7 @@ export class MenuScene extends Phaser.Scene {
   // The close button of every box: a small scroll with an X in the top right corner (its tap area is bigger than the picture).
   // (right, top) = the box's own right edge and top; keep = the box's way of collecting its objects.
   closeX(right, top, keep, action) {
-    const w = 24, x = right - w - 8, y = top + 8, art = this.textures.exists('ui_med-button');
+    const w = CLOSE_W, x = right - w - 8, y = top + 8, art = this.textures.exists('ui_med-button');
     const bt = { btn: true, x: x - 8, y: y - 7, w: w + 16, h: 40, down: false, shown: true, action };
     bt.img = art ? keep(addSlice(this, x, y, 'ui_med-button', w, 26, 10, 10, 0, 0).setOrigin(0, 0), 1) : null;
     const g = keep(this.add.graphics(), 2), cx = x + w / 2, cy = y + 13; // a drawn pixel X (the text font's X reads as another letter)

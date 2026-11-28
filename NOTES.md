@@ -1519,3 +1519,8 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 - Omri checked 1.9.223 on the phone: credits, shots of coins, pause tint, pause X, restart, end screen good.
 - Changed: menu tilt a third calmer, cog bigger, stage name / Stage Clear / Paused 36, shop coin total lined up with "Upgrades". Gallery has slots for button icons.
 - Not checked on the phone: the tilt amount, the cog size.
+
+## 2026-11-28 v1.9.225: three button sizes (branch button-sizes)
+- Omri checked 1.9.224 on the phone: tilt, cog, shop line-up, stage name, Paused all good.
+- Picture buttons: big 96 (Play was 112, Restart at the end was 80), normal 64 (pause buttons were 72, Menu at the end was 60), corner 26 (X was 24, pause button was 20).
+- Not checked on the phone: the new sizes.

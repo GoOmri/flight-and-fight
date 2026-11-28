@@ -59,7 +59,6 @@ Decided 24 Nov, in this order. Each is taught alone in an easy wave first. Dange
 - Missing or unclear licences (wisp, title font, meows, ghost, skull): listed at the top of CREDITS.md. Settle or replace before a store release.
 
 ## Needs Omri's decision
-- A size rule for buttons (asked 28 Nov). Proposed: big 96 wide (Play, Continue, Restart at the end), normal 64 (other picture buttons), corner 26 (cog, X, pause button).
 - New button icons: Omri does not like the drawn ones and will look in the gallery (slots "Button icons"). Check the pack licence before using one (Raven has no licence file).
 - **Bosses at all?** No boss in the Forest. For the Swamp: never answered (art picked 20 Nov if built: Necromancer; style: shot patterns, spirals and walls).
 - The name (see 7).
@@ -94,4 +93,5 @@ Decided 24 Nov, in this order. Each is taught alone in an easy wave first. Dange
 The "World guide" part is an early proposal: 10 places, a guardian in each, ingredients, recipes, medals, hard mode, a hut and map. Do not treat any of it as planned unless it is listed above.
 
 ## Already done (so nobody offers it again)
+- Three button sizes (big 96, normal 64, corner 26), v1.9.225. Phone check of v1.9.224 passed (tilt, cog, shop, stage name, Paused).
 Goal box before a stage (tap a stage) - 4 stars and stars that open stages - cats - pause menu - sound, music and volume sliders - shop with 3 upgrades - saved coins - UPDATE button - scrolling stage path - settings (drag or stick, effects) - end screen - bigger explosions - white-ringed enemy shots - small test panel.

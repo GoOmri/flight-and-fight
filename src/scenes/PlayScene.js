@@ -854,7 +854,7 @@ export class PlayScene extends Phaser.Scene {
     const g = this.add.graphics().setDepth(52);
     g.fillStyle(B.fill, 0.85).fillRoundedRect(B.x - s / 2, B.y - s / 2, s, s, 4);
     g.lineStyle(1, B.border, 1).strokeRoundedRect(B.x - s / 2 + 0.5, B.y - s / 2 + 0.5, s - 1, s - 1, 4);
-    g.fillStyle(B.ink, 1).fillRect(B.x - 4, B.y - 4, 3, 8).fillRect(B.x + 1, B.y - 4, 3, 8); // two bars
+    g.fillStyle(B.ink, 1).fillRect(B.x - 5, B.y - 5, 4, 10).fillRect(B.x + 1, B.y - 5, 4, 10); // two bars
     this.pauseBtnGfx = g;
   }
 

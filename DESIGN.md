@@ -567,6 +567,7 @@ Text:
 Buttons (two pictures by Omri: the rolled scroll, and the flat button he made from it. agreed: scroll = does something or takes you somewhere; flat = picks or buys, you stay):
 - Main (Play, Restart, Continue): one per box, biggest.
 - Pictures over words (Omri, 28 Nov): Continue = play triangle, Options = the cog, Restart = circle arrow, Menu = house (buttons.js drawIcon). X = close this layer (boxes and the pause options; there is no back arrow). Picture buttons: scroll at 4/3 size, icon pixel 2 (buttons.js ICON_SCALE, ICON_PX).
+- Button sizes (Omri, 28 Nov; config.js BTN): big 96 wide = the main action (Play, Continue, Restart at the end); normal 64 = other picture buttons; corner 26 = X and the pause button (the cog picture on the menu is 26.7, kept so its pixels stay even). Word buttons (settings, shop) are not part of this rule.
 - Normal (Options, price, Update): same scroll, smaller.
 - Close: a small X in the top right corner of every box (MenuScene closeX). Not red.
 - No red on buttons that leave the run (Omri, 28 Nov): same dark brown as the others. Red = new version only.
