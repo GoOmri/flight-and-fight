@@ -26,7 +26,7 @@ Sizes: **S** = small (one sitting), **M** = medium, **L** = large (plan first, s
 - DECIDED (28 Nov), build with the stage work (step 3): **damage has no level cap** (prices keep rising). Fire speed and magnet keep a limit. The shop tube goes; each row shows name, level number, price (or Max).
 - DONE (v1.9.205): rescued cats drop 3 ordinary coins each; they count for the all-coins star (Omri, 28 Nov).
 - DONE (v1.9.206): credits screen in settings. A new picture, sound or font must be added to src/credits.js AND CREDITS.md.
-- **Settings icon** instead of the cog (S): cog with a moon or cat eye, or a wand. Not picked. The spellbook is saved for something else.
+- DONE (v1.9.217): settings icon is the plain grey cog with the orange middle, no gold ring (Omri picked it, 28 Nov). The spellbook is saved for something else.
 - **UI rulebook leftovers** (S): same margins in every box, text sizes.
 
 ### 3. Give each stage its own wave list (S-M)
