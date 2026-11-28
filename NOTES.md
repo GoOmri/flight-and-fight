@@ -1493,3 +1493,8 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 - Settings and credits titles sit a little higher and settings is a little shorter; stage box and end screen bottoms evened (they were already close). Stage name 36 to 30, "Paused" 36 to 30.
 - Again (end screen) and Continue (pause) are bigger. Pause: no box, purple tint over the stage instead of black.
 - Checked in the browser (canvas mode). Not checked on the phone: is the stage readable enough under the tint, are the buttons easy to tap?
+
+## 2026-11-28 v1.9.219: title drop shadow, lighter pause tint (branch titles-pause)
+- Every yellow title has the same drop shadow (hud.js titleShadow). Pause tint 30% lighter. End screen "Again" is now "Restart".
+- Checked in the browser. Phone not checked.
+- Omri asked (not built yet): picture buttons instead of words (circle arrow for Restart, something for Menu); is the Settings title too close in size to its labels?

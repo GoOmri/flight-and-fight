@@ -3,7 +3,7 @@ import { sfx, music, ringSound, pauseSound, volume, setVolume } from '../sound.j
 import { drawVolBar, volFrom, volHit, VOL_W } from '../volbar.js';
 import { CONFIG as C, hex } from '../config.js';
 import { makeAllTextures, makeGoalIcons, loadGoalArt, goalScale } from '../sprites.js';
-import { FONT, FONT_TITLE, FONT_MONO, titleCase, fpx, drawPlate } from '../hud.js';
+import { FONT, FONT_TITLE, FONT_MONO, titleShadow, titleCase, fpx, drawPlate } from '../hud.js';
 import { goalsOf, loadMedals, loadBest, totalStars, isCleared } from '../medals.js';
 import { loadBank, loadLevel, nextPrice, buyUpgrade, canBuyAny } from '../bank.js';
 import { latestVersion, refreshFiles } from '../update.js';
@@ -410,7 +410,7 @@ export class MenuScene extends Phaser.Scene {
     const veil = keep(this.add.graphics(), -1); veil.fillStyle(0x000000, 0.55).fillRect(0, 0, W, H);
     if (this.textures.exists('ui_panel-parchment')) keep(this.add.image(S.x, S.y, this.parchment(S.w, S.h)).setOrigin(0, 0));
     else { const back = keep(this.add.graphics()); back.fillStyle(0x3a1a72, 1).fillRoundedRect(S.x, S.y, S.w, S.h, M.plateRadius); }
-    keep(this.add.text(mid, S.y + 25, 'Settings', { ...FONT_TITLE, fontSize: '24px', color: hex(P.title) }).setOrigin(0.5), 2); // the ornate title font
+    keep(titleShadow(this.add.text(mid, S.y + 25, 'Settings', { ...FONT_TITLE, fontSize: '24px', color: hex(P.title) }).setOrigin(0.5)), 2); // the ornate title font
     this.panelButtons = [];
     // Omri's flat parchment buttons (80 x 26, 10 px ends). isOn = null: a plain button; else a choice, faded when it is not the chosen one
     const mkBtn = (x, y, w, key, label, action, isOn = null) => {
@@ -470,7 +470,7 @@ export class MenuScene extends Phaser.Scene {
     else keep(this.add.graphics().fillStyle(0x3a1a72, 1).fillRoundedRect(L.x, y0, L.w, h, 10), 0);
     // the stage picture in its own ragged frame, the name on it
     if (art && this.textures.exists('stage_' + theme)) keep(this.add.image(W / 2, y0 + PIC, this.tilePicture(theme, L.picW, L.picH)).setOrigin(0.5, 0), 1);
-    keep(this.add.text(W / 2, y0 + PIC + L.picH / 2, titleCase(node ? node.name : ''), { ...FONT_TITLE, fontSize: L.titleSize + 'px', color: hex(P.title), stroke: hex(P.shadow), strokeThickness: 0}).setOrigin(0.5), 2); // the ornate title font
+    keep(titleShadow(this.add.text(W / 2, y0 + PIC + L.picH / 2, titleCase(node ? node.name : ''), { ...FONT_TITLE, fontSize: L.titleSize + 'px', color: hex(P.title) }).setOrigin(0.5)), 2); // the ornate title font
     const names = { cats: 'Cats', allCoins: 'Coins', killAll: 'Enemies', noHit: 'No hit' };
     keys.forEach((k, i) => { // a goal not earned yet: the same icon, faded
       const y = y0 + 30 + L.picH + i * L.rowGap, done = saved[k];
@@ -508,7 +508,7 @@ export class MenuScene extends Phaser.Scene {
     const veil = keep(this.add.graphics().fillStyle(0x000000, 0.55).fillRect(0, 0, W, H), -1);
     if (this.textures.exists('ui_panel-parchment')) keep(this.add.image(B.x, y0, this.parchment(B.w, h)).setOrigin(0, 0));
     else keep(this.add.graphics().fillStyle(0x3a1a72, 1).fillRoundedRect(B.x, y0, B.w, h, M.plateRadius));
-    keep(this.add.text(B.x + 16, y0 + 44, 'Upgrades', { ...FONT_TITLE, fontSize: '28px', color: hex(P.title) }).setOrigin(0, 0.5), 2); // left, on the coin counter's line
+    keep(titleShadow(this.add.text(B.x + 16, y0 + 44, 'Upgrades', { ...FONT_TITLE, fontSize: '28px', color: hex(P.title) }).setOrigin(0, 0.5)), 2); // left, on the coin counter's line
     const total = T(0, y0 + 46, '', gold, 0).setFontSize(16); // the saved coins: a coin picture and the number, centred above the price buttons (text 1.5 px low: the font draws high)
     const totalCoin = this.textures.exists('sp_coin') ? keep(this.add.image(0, y0 + 44, 'sp_coin', 0).setScale(0.9), 2) : null;
     const mkBtn = (x, y, w, label, action) => { // the flat parchment button of the settings; off = faded
@@ -599,7 +599,7 @@ export class MenuScene extends Phaser.Scene {
     const veil = keep(this.add.graphics().fillStyle(0x000000, 0.45).fillRect(0, 0, W, H), -1);
     if (this.textures.exists('ui_panel-parchment')) keep(this.add.image(x, y0, this.parchment(w, h)).setOrigin(0, 0));
     else keep(this.add.graphics().fillStyle(0x3a1a72, 1).fillRoundedRect(x, y0, w, h, M.plateRadius));
-    keep(this.add.text(mid, y0 + 25, 'Credits', { ...FONT_TITLE, fontSize: '24px', color: hex(P.title) }).setOrigin(0.5), 2);
+    keep(titleShadow(this.add.text(mid, y0 + 25, 'Credits', { ...FONT_TITLE, fontSize: '24px', color: hex(P.title) }).setOrigin(0.5)), 2);
     // the list is its own container so it can be clipped to the window; the list, its window and the scroll bar grow and shrink with the box
     const lines = []; let y = top + 6;
     const T = (s, color) => lines.push(this.add.text(mid, y, s, { ...FONT_MONO, color }).setFontSize(C.smallPx).setOrigin(0.5));
@@ -710,7 +710,7 @@ export class MenuScene extends Phaser.Scene {
     }
     this.shopGlow = this.add.image(G.x, G.y, 'menu_shopglow').setDisplaySize(G.rx * 2, G.ry * 2).setDepth(49).setAlpha(G.alphaMin).setVisible(false); // just behind the cauldron (50)
     this.tweens.add({ targets: this.shopGlow, alpha: G.alphaMax, duration: G.ms, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-    this.shopSign = this.add.text(S.x, S.y, 'Shop', { ...FONT_TITLE, fontSize: S.size + 'px', color: hex(S.color), stroke: hex(P.shadow), strokeThickness: 0}).setOrigin(0.5).setDepth(52).setPadding(0, 0, 0, 2).setShadow(0, C.game.render, hex(P.shadow), 0, false, true); // drop shadow: 1 game px (shadow offsets are in canvas pixels)
+    this.shopSign = titleShadow(this.add.text(S.x, S.y, 'Shop', { ...FONT_TITLE, fontSize: S.size + 'px', color: hex(S.color), stroke: hex(P.shadow), strokeThickness: 0}).setOrigin(0.5).setDepth(52)); // the title drop shadow
     this.decorItems.push({ s: this.shopGlow, pos: { x: G.x, y: G.y }, par, key: 'shopglow' }, { s: this.shopSign, pos: { x: S.x, y: S.y }, par, key: 'shopsign' });
     const WG = C.shop.wordGlow; // its own picture: canvas mode cannot tint the gold one
     if (!this.textures.exists('menu_wordglow')) {
