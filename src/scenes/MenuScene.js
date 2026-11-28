@@ -107,7 +107,7 @@ export class MenuScene extends Phaser.Scene {
     px(P.shadow, [[-3, -5, 6, 10], [-5, -3, 10, 6], [-4, -4, 8, 8]]); // dark rim
     px(0xd8402a, [[-3, -4, 6, 8], [-4, -3, 8, 6]]);                    // red
     px(0xffffff, [[-1, -3, 2, 4], [-1, 2, 2, 2]]);                     // !
-    this.gearBadge = this.add.container(GE.x + 9, GE.y - 9, [bang]).setVisible(false);
+    this.gearBadge = this.add.container(GE.x + 11, GE.y - 11, [bang]).setVisible(false);
 
     // ---- the cauldron (bottom left) and its SHOP word open the shop
     const boiler = this.decorItems.find(i => i.key === 'boiler'), shop = { ...C.shop.button, down: false };
@@ -507,8 +507,8 @@ export class MenuScene extends Phaser.Scene {
     if (this.textures.exists('ui_panel-parchment')) keep(this.add.image(B.x, y0, this.parchment(B.w, h)).setOrigin(0, 0));
     else keep(this.add.graphics().fillStyle(0x3a1a72, 1).fillRoundedRect(B.x, y0, B.w, h, M.plateRadius));
     keep(titleShadow(this.add.text(B.x + 16, y0 + 44, 'Upgrades', { ...FONT_TITLE, fontSize: C.titleSize + 'px', color: hex(P.title) }).setOrigin(0, 0.5)), 2); // left, on the coin counter's line
-    const total = T(0, y0 + 46, '', gold, 0).setFontSize(16); // the saved coins: a coin picture and the number, centred above the price buttons (text 1.5 px low: the font draws high)
-    const totalCoin = this.textures.exists('sp_coin') ? keep(this.add.image(0, y0 + 44, 'sp_coin', 0).setScale(0.9), 2) : null;
+    const total = T(0, y0 + 49, '', gold, 0).setFontSize(16); // the saved coins: a coin picture and the number, centred above the price buttons (text 1.5 px low: the font draws high)
+    const totalCoin = this.textures.exists('sp_coin') ? keep(this.add.image(0, y0 + 47, 'sp_coin', 0).setScale(0.9), 2) : null;
     const mkBtn = (x, y, w, label, action) => { // the flat parchment button of the settings; off = faded
       const bt = { x: x - 4, y: y - 5, w: w + 8, h: 36, down: false, off: false, action };
       const img = keep(addSlice(this, x, y, 'ui_flat1', w, 26, 10, 10, 0, 0).setOrigin(0, 0), 1), text = T(x + w / 2, y + 12 + C.btnTextDy, label, ink);
