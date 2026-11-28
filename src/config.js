@@ -33,7 +33,7 @@ const SHINE = { radius: 13, offsetY: 0, inner: 1, widthStart: 1, widthEnd: 5, al
 const shine = own => ({ ...SHINE, ...own, glow: { ...SHINE.glow, ...(own.glowOver || {}) } }); // every drop has its OWN numbers (own glow object too); glowOver = the glow numbers that differ
 
 export const CONFIG = {
-  version: "1.9.220", // bump on every push so the player/Omri can see the build
+  version: "1.9.221", // bump on every push so the player/Omri can see the build
   // Start menu (src/scenes/MenuScene.js). All sizes are logical px (game is 240x427).
   menu: {
     // UI palette (purple / pink / cyan / cream on dark; flat, no glow). Used by the menu, the end screen and the plates.
@@ -68,7 +68,7 @@ export const CONFIG = {
     bubble: { picAlpha: 0.85, picTint: 0xece4ff, lockedTint: 0x9a9a9a, ink: 0xf2b632, bestInk: 0xffffff, lockedInk: 0x8a80a8, inset: 0x1a0830, nameShadow: 0x1a0830, /* stage name drop shadow, 2 px lower */ nameSize: 10, titleSize: 18, /* stage names: the ornate title font */ medalScale: 0.9, medalGap: 3, bestPx: 2 }, /* best score on a stage card: canvas px per art pixel (2 = a step below the smallest other text) */ // text and medal sizes inside a stage bubble
     lockedFill: 0x241c3a, lockedBorder: 0x6b5a90, lockedText: 0x9a90b8, // a locked stage bubble
     gear: { x: 215, y: 24, hit: 32, scale: 4 / 3, art: 12, px: 2, color: 0x38b6f5, shade: 0x1c6fb5 }, // settings gear: the plain 16 px cog picture; scale 4/3 = 4 canvas px per art pixel (the art / px / colour numbers are only for the code-drawn fallback cog)
-    settings: { x: 20, y: 62, w: 200, h: 303, btnW: 60, btnSize: 10, titleSize: 16, ink: 0x3b2410, hintInk: 0x7a5a3a, depth: 100 }, // settings panel (parchment): position, size, button width, text sizes, ink colours
+    settings: { x: 20, y: 59, w: 200, h: 309, btnW: 60, btnSize: 10, titleSize: 16, ink: 0x3b2410, hintInk: 0x7a5a3a, depth: 100 }, // settings panel (parchment): position, size, button width, text sizes, ink colours
     cardW: 200, cardH: 110, cardGap: 18, cardTop: 100, // first card top edge; the second sits cardGap below it
     cardRadius: 10, pressBrighten: 0.15, // pressed: plate fill mixed this much towards white
     numberSize: 32, nameSize: 20, bestSize: 12, // text sizes (px): pixel font looks best at multiples of 4
@@ -124,6 +124,7 @@ export const CONFIG = {
   endScreen: { x: 14, w: 212, picW: 184, picH: 80, titleSize: 30, rowGap: 24, iconBox: 18, dim: 0.6, againW: 64, btnW: 48, btnSpace: 10, /* Restart and Menu picture buttons and the space between them */ starScale: 1, starGapMs: 220, countMs: 600, coinsFly: 6 },
   // zoom: 1.5 = everything looks 1.5x bigger on screen. Only this number needs to change.
   // The game is drawn on a smaller canvas (baseWidth/zoom) and Phaser stretches it to fill the phone.
+  titleSize: 30, // the title of a box (Settings, Credits, Upgrades), one size with the stage name and Stage Clear
   boxPad: 18, // the same space between a box edge and what is in it (settings, stage box, end screen, credits; not the shop yet). The stage picture has its own ragged rim of 4 px, so it sits at boxPad - 4
   smallPx: 32 / 3, // the small crisp text size (2 canvas px per art pixel): shop words and numbers, the coin counter
   btnTextDy: 2, // button words sit this many px lower than the middle of the button (Alagard draws high)
