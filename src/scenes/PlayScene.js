@@ -1,5 +1,5 @@
 import { popIn, popOut } from '../popin.js';
-import { buttonKey, addSlice, parchmentKey, tileKey, BTN_INK, BTN_HOT, drawIcon, iconScroll, ICON_SCALE, ICON_H } from '../buttons.js';
+import { buttonKey, addSlice, parchmentKey, tileKey, BTN_INK, BTN_HOT, drawIcon, iconScroll, ICON_SCALE, ICON_H, drawX, CLOSE_W } from '../buttons.js';
 import { sfx, music, ringSound, pauseSound, volume, setVolume } from '../sound.js';
 import { drawVolBar, volFrom, volHit, VOL_W } from '../volbar.js';
 import { CONFIG as C, z, hex, snap4 } from '../config.js';
@@ -879,7 +879,7 @@ export class PlayScene extends Phaser.Scene {
     const B = C.pauseBtn, P = C.menu.pal, CR = hex(P.cream), ui = this.pauseUi.btnObjs;
     ui.forEach(o => o.destroy()); ui.length = 0;
     const rows = page === 'main' ? [['cont', 'Continue'], ['options', 'Options'], ['restart', 'Restart'], ['menu', 'Menu']]
-      : [['sound', 'Sound'], ['music', 'Music'], ['back', 'Back']];
+      : [['sound', 'Sound'], ['music', 'Music']];
     this.pauseUi.list = rows.map(([id, label], i) => {
       const y = H / 2 - 25 + i * (page === 'main' ? B.iconStep : B.btnH + B.gap);
       if (id === 'sound' || id === 'music') { // a label with a volume bar under it
@@ -897,6 +897,12 @@ export class PlayScene extends Phaser.Scene {
       else ui.push(drawIcon(this.add.graphics().setDepth(72), id, W / 2, y + 1, ink));
       return { id, x: W / 2, y, w: bw + 8, h: ICON_H + 4 };
     });
+    if (page !== 'main') { // the options close with the same X as every box, up beside the title
+      const x = C.endScreen.x + C.endScreen.w - 8 - CLOSE_W, y = H / 2 - 93, art = this.textures.exists('ui_med-button');
+      if (art) ui.push(addSlice(this, x, y, 'ui_med-button', CLOSE_W, 26, 10, 10, 0, 0).setOrigin(0, 0).setDepth(71));
+      ui.push(drawX(this.add.graphics().setDepth(72), x + CLOSE_W / 2, y + 13, art ? BTN_INK : CR));
+      this.pauseUi.list.push({ id: 'back', x: x + CLOSE_W / 2, y: y + 13, w: 40, h: 40 });
+    }
     this.pauseUi.box.add(ui);
     popIn(this, this.pauseUi.box, W / 2, H / 2);
   }

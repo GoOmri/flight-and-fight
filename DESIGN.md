@@ -566,7 +566,7 @@ Text:
 - No soft (pale) yellow; the strong yellow is for titles only. Everything else white. Faded = not earned / off. Red = warning or new version only.
 Buttons (two pictures by Omri: the rolled scroll, and the flat button he made from it. agreed: scroll = does something or takes you somewhere; flat = picks or buys, you stay):
 - Main (Play, Restart, Continue): one per box, biggest.
-- Pictures over words (Omri, 28 Nov): Continue = play triangle, Options = the cog, Restart = circle arrow, Menu = house (buttons.js drawIcon). Back = left arrow. Picture buttons: scroll at 4/3 size, icon pixel 2 (buttons.js ICON_SCALE, ICON_PX).
+- Pictures over words (Omri, 28 Nov): Continue = play triangle, Options = the cog, Restart = circle arrow, Menu = house (buttons.js drawIcon). X = close this layer (boxes and the pause options; there is no back arrow). Picture buttons: scroll at 4/3 size, icon pixel 2 (buttons.js ICON_SCALE, ICON_PX).
 - Normal (Options, price, Update): same scroll, smaller.
 - Close: a small X in the top right corner of every box (MenuScene closeX). Not red.
 - No red on buttons that leave the run (Omri, 28 Nov): same dark brown as the others. Red = new version only.

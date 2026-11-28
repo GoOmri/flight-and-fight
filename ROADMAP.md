@@ -29,7 +29,7 @@ Sizes: **S** = small (one sitting), **M** = medium, **L** = large (plan first, s
 - DONE (v1.9.217): settings icon is the plain grey cog with the orange middle, no gold ring (Omri picked it, 28 Nov). The spellbook is saved for something else.
 - DONE (v1.9.218): UI tidy-up. Same space in settings, stage box, end screen and credits; two title sizes (24 plain box, 30 on a picture and "Paused"); Again and Continue are the big buttons. Pause has no box (Omri, 28 Nov) but a purple tint over the stage. **Step 2 is done.**
 - DONE (v1.9.220): picture buttons with narrow scrolls: play, cog, circle arrow (Restart), house (Menu), on the pause and end screens (Omri, 28 Nov).
-- DONE (v1.9.222): bigger picture buttons, play triangle on the stage box, back arrow in the pause options. No red on them (Omri, 28 Nov).
+- DONE (v1.9.222): bigger picture buttons, play triangle on the stage box, back arrow in the pause options. No red on them (Omri, 28 Nov). v1.9.223: the arrow is gone, the pause options close with the X (Omri).
 
 ### 3. Give each stage its own wave list (S-M)
 - Needed **before** new enemies or Stage 3: today a change to the Forest waves also changes the Swamp.

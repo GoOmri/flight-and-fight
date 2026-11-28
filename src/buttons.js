@@ -26,11 +26,17 @@ export function buttonKey(scene) {
 // Picture buttons (Omri, 28 Nov 2026): our own 11 x 11 pixel icons, drawn like the close X. The scroll is drawn bigger (ICON_SCALE) and one icon art pixel = ICON_PX game px.
 export const ICON_SCALE = 4 / 3, ICON_PX = 2, ICON_H = 26 * ICON_SCALE; // picture buttons: scroll scale (4 canvas px per art pixel), icon pixel, button height
 const ICONS = {
-  back: ['...........', '....X......', '...XX......', '..XXX......', '.XXXXXXXXXX', 'XXXXXXXXXXX', '.XXXXXXXXXX', '..XXX......', '...XX......', '....X......', '...........'],
   cont: ['...........', '..XX.......', '..XXXX.....', '..XXXXXX...', '..XXXXXXXX.', '..XXXXXXXXX', '..XXXXXXXX.', '..XXXXXX...', '..XXXX.....', '..XX.......', '...........'],
   restart: ['...XXXX.X..', '.XXXXXXXX..', '.XX..XXXX..', 'XX..XXXXX..', 'XX.........', 'XX.......XX', 'XX.......XX', 'XXX.....XXX', '.XXX...XXX.', '..XXXXXXX..', '....XXX....'],
   menu: ['.....X.....', '....XXX....', '...XXXXX...', '..XXXXXXX..', '.XXXXXXXXX.', 'XXXXXXXXXXX', '.XXXXXXXXX.', '.XXXXXXXXX.', '.XXX...XXX.', '.XXX...XXX.', '.XXX...XXX.']
 };
+// the close X ("close this layer"), middle at (cx, cy), on a small scroll of CLOSE_W x 26
+export const CLOSE_W = 24;
+export function drawX(g, cx, cy, color) {
+  g.fillStyle(parseInt(color.slice(1), 16), 1);
+  for (let i = 0; i < 7; i++) g.fillRect(cx - 4 + i, cy - 4 + i, 2, 2).fillRect(cx + 2 - i, cy - 4 + i, 2, 2);
+  return g;
+}
 // draws the icon into graphics g with its middle at (cx, cy); color = '#rrggbb'
 export function drawIcon(g, name, cx, cy, color) {
   const a = ICON_PX, x0 = Math.round((cx - 5.5 * a) * 3) / 3, y0 = Math.round((cy - 5.5 * a) * 3) / 3;
