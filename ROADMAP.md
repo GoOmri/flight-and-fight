@@ -59,6 +59,8 @@ Decided 24 Nov, in this order. Each is taught alone in an easy wave first. Dange
 - Missing or unclear licences (wisp, title font, meows, ghost, skull): listed at the top of CREDITS.md. Settle or replace before a store release.
 
 ## Needs Omri's decision
+- A size rule for buttons (asked 28 Nov). Proposed: big 96 wide (Play, Continue, Restart at the end), normal 64 (other picture buttons), corner 26 (cog, X, pause button).
+- New button icons: Omri does not like the drawn ones and will look in the gallery (slots "Button icons"). Check the pack licence before using one (Raven has no licence file).
 - **Bosses at all?** No boss in the Forest. For the Swamp: never answered (art picked 20 Nov if built: Necromancer; style: shot patterns, spirals and walls).
 - The name (see 7).
 - A visible change of her shot at damage level 5 and 10 (what should it look like?).

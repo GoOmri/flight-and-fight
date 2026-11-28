@@ -1514,3 +1514,8 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 ## 2026-11-28 v1.9.223: pause options close with the X (branch pause-x)
 - The back arrow is gone; the same X as the boxes sits beside "Paused". X size unchanged.
 - Checked in the browser. Not checked on the phone: is the X easy to reach?
+
+## 2026-11-28 v1.9.224: phone feedback (branch phone-feedback)
+- Omri checked 1.9.223 on the phone: credits, shots of coins, pause tint, pause X, restart, end screen good.
+- Changed: menu tilt a third calmer, cog bigger, stage name / Stage Clear / Paused 36, shop coin total lined up with "Upgrades". Gallery has slots for button icons.
+- Not checked on the phone: the tilt amount, the cog size.
