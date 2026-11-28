@@ -57,6 +57,7 @@ Decided 24 Nov, in this order. Each is taught alone in an easy wave first. Dange
 - Missing or unclear licences (wisp, title font, meows, ghost, skull): listed at the top of CREDITS.md. Settle or replace before a store release.
 
 ## Needs Omri's decision
+- Picture buttons instead of words (asked 28 Nov): Restart as a circle arrow, an icon for Menu; and a bigger Settings title? Choices: art-packs/_tools/button-icons/index.html.
 - **Bosses at all?** No boss in the Forest. For the Swamp: never answered (art picked 20 Nov if built: Necromancer; style: shot patterns, spirals and walls).
 - The name (see 7).
 - A visible change of her shot at damage level 5 and 10 (what should it look like?).
