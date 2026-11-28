@@ -1498,3 +1498,7 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 - Every yellow title has the same drop shadow (hud.js titleShadow). Pause tint 30% lighter. End screen "Again" is now "Restart".
 - Checked in the browser. Phone not checked.
 - Omri asked (not built yet): picture buttons instead of words (circle arrow for Restart, something for Menu); is the Settings title too close in size to its labels?
+
+## 2026-11-28 v1.9.220: picture buttons (branch icon-buttons)
+- Pause: play, cog, red circle arrow, red house. End screen: circle arrow (wider) and house. Scrolls much narrower. "Play" in the stage box and "Back" in options are still words.
+- Checked in the browser. Not checked on the phone: are the narrow buttons easy to tap, are the pictures clear?

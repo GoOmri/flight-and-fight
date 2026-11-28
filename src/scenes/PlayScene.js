@@ -1,5 +1,5 @@
 import { popIn, popOut } from '../popin.js';
-import { buttonKey, addSlice, parchmentKey, tileKey, BTN_INK, BTN_HOT } from '../buttons.js';
+import { buttonKey, addSlice, parchmentKey, tileKey, BTN_INK, BTN_HOT, drawIcon } from '../buttons.js';
 import { sfx, music, ringSound, pauseSound, volume, setVolume } from '../sound.js';
 import { drawVolBar, volFrom, volHit, VOL_W } from '../volbar.js';
 import { CONFIG as C, z, hex, snap4 } from '../config.js';
@@ -54,6 +54,7 @@ export class PlayScene extends Phaser.Scene {
     loadGoalArt(this, C.version); // goal icons and the star (the menu loads them too)
     if (!this.textures.exists('stage_' + this.stageTheme)) this.load.image('stage_' + this.stageTheme, 'assets/ui/stage-' + this.stageTheme + '.png?v=' + C.version); // its picture, on top of the end screen
     if (!this.textures.exists('ui_panel-parchment')) this.load.image('ui_panel-parchment', 'assets/ui/ui-panel-parchment.png?v=' + C.version); // the box of the end screen
+    if (!this.textures.exists('ui_gear')) this.load.image('ui_gear', 'assets/ui/ui-gear.png?v=' + C.version); // the Options picture button
     if (!this.textures.exists('ui_med-button')) this.load.image('ui_med-button', 'assets/ui/ui-med-button.png?v=' + C.version); // the menu's button (a stage started from the menu has it already)
     if (!this.textures.exists('ui_med-button2')) this.load.image('ui_med-button2', 'assets/ui/ui-med-button2.png?v=' + C.version);
     const K = C.sprites; // coin / heart / chest / puff strips (assets/pickups, assets/fx); a thing without an entry keeps its code-drawn picture
@@ -887,13 +888,17 @@ export class PlayScene extends Phaser.Scene {
         ui.push(g, this.add.text(W / 2, y - 9, label, { ...FONT, fontSize: fpx(B.textSize) + 'px', color: CR, stroke: hex(P.shadow), strokeThickness: 0}).setOrigin(0.5).setDepth(72));
         return { id, bar: true, bx, by, g };
       }
-      const main = id === 'cont', bw = main ? B.mainW : B.btnW; // the main button is the biggest
+      const main = id === 'cont', bw = main ? B.mainW : id === 'back' ? B.btnW : B.iconW; // the main button is the biggest; picture buttons are narrow
       if (this.textures.exists('ui_med-button')) ui.push(addSlice(this, W / 2 - bw / 2, y - 12, buttonKey(this), bw, 26, 10, 10, 0, 0).setOrigin(0, 0).setDepth(71));
       else { const gg = this.add.graphics().setDepth(71); drawPlate(gg, W / 2 - bw / 2, y - B.btnH / 2, bw, B.btnH, { fill: B.fill, border: B.border, down: false }); ui.push(gg); }
       const art = this.textures.exists('ui_med-button');
       const risky = id === 'restart' || id === 'menu'; // these throw the run away: red words
-      ui.push(this.add.text(W / 2, y + C.btnTextDy, label, { ...FONT, fontSize: fpx(main ? B.mainSize : B.textSize) + 'px', color: risky ? BTN_HOT : art ? BTN_INK : CR, stroke: hex(P.shadow), strokeThickness: 0, align: 'center' }).setOrigin(0.5).setDepth(72));
-      return { id, x: W / 2, y, w: bw, h: B.btnH };
+      const ink = risky ? BTN_HOT : art ? BTN_INK : CR;
+      if (id === 'back') ui.push(this.add.text(W / 2, y + C.btnTextDy, label, { ...FONT, fontSize: fpx(B.textSize) + 'px', color: ink, stroke: hex(P.shadow), strokeThickness: 0, align: 'center' }).setOrigin(0.5).setDepth(72));
+      else if (id === 'options' && this.textures.exists('ui_gear')) ui.push(this.add.image(W / 2, y + 1, 'ui_gear').setDepth(72)); // the settings cog itself
+      else if (id === 'options') ui.push(this.add.text(W / 2, y + C.btnTextDy, label, { ...FONT, fontSize: fpx(B.textSize) + 'px', color: ink }).setOrigin(0.5).setDepth(72));
+      else ui.push(drawIcon(this.add.graphics().setDepth(72), id, W / 2, y + 1, ink));
+      return { id, x: W / 2, y, w: bw + 16, h: B.btnH };
     });
     this.pauseUi.box.add(ui);
     popIn(this, this.pauseUi.box, W / 2, H / 2);
@@ -1802,11 +1807,12 @@ export class PlayScene extends Phaser.Scene {
     this.bankDraw = () => { if (counting) counting.remove(); flying.forEach(f => { this.tweens.killTweensOf(f); f.setVisible(false); }); showTotal(loadBank()); };
     // the buttons
     const by = y + 34, art = this.textures.exists('ui_med-button');
-    this.endBtns = [['Restart', left + E.againW / 2, E.againW, C.lightbox.playSize, () => this.scene.restart(this.startData)], ['Menu', right - E.btnW / 2, E.btnW, 10, () => this.scene.start('Menu')]].map(([label, x, w, size, action]) => { // Restart is the main button: wider, bigger words
+    const pairX = mid - (E.againW + E.btnSpace + E.btnW) / 2; // the two picture buttons, centred together
+    this.endBtns = [['restart', pairX + E.againW / 2, E.againW, () => this.scene.restart(this.startData)], ['menu', pairX + E.againW + E.btnSpace + E.btnW / 2, E.btnW, () => this.scene.start('Menu')]].map(([id, x, w, action]) => { // Restart is the main button: wider
       if (art) add(addSlice(this, x - w / 2, by - 13, buttonKey(this), w, 26, 10, 10, 0, 0).setOrigin(0, 0));
       else add(this.add.rectangle(x, by, w, 26, 0x3b1478));
-      const l = t(x, by - 1 + C.btnTextDy, label, size, art ? BTN_INK : CR); if (art) l.setStroke(BTN_INK, 0);
-      return { x, y: by, w, h: 32, action };
+      add(drawIcon(this.add.graphics(), id, x, by, art ? BTN_INK : CR));
+      return { x, y: by, w: w + E.btnSpace, h: 32, action };
     });
     const box = this.add.container(0, 0, parts).setDepth(61);
     if (live) {

@@ -28,6 +28,7 @@ Sizes: **S** = small (one sitting), **M** = medium, **L** = large (plan first, s
 - DONE (v1.9.206): credits screen in settings. A new picture, sound or font must be added to src/credits.js AND CREDITS.md.
 - DONE (v1.9.217): settings icon is the plain grey cog with the orange middle, no gold ring (Omri picked it, 28 Nov). The spellbook is saved for something else.
 - DONE (v1.9.218): UI tidy-up. Same space in settings, stage box, end screen and credits; two title sizes (24 plain box, 30 on a picture and "Paused"); Again and Continue are the big buttons. Pause has no box (Omri, 28 Nov) but a purple tint over the stage. **Step 2 is done.**
+- DONE (v1.9.220): picture buttons with narrow scrolls: play, cog, circle arrow (Restart), house (Menu), on the pause and end screens (Omri, 28 Nov).
 
 ### 3. Give each stage its own wave list (S-M)
 - Needed **before** new enemies or Stage 3: today a change to the Forest waves also changes the Swamp.
@@ -57,7 +58,7 @@ Decided 24 Nov, in this order. Each is taught alone in an easy wave first. Dange
 - Missing or unclear licences (wisp, title font, meows, ghost, skull): listed at the top of CREDITS.md. Settle or replace before a store release.
 
 ## Needs Omri's decision
-- Picture buttons instead of words (asked 28 Nov): Restart as a circle arrow, an icon for Menu; and a bigger Settings title? Choices: art-packs/_tools/button-icons/index.html.
+- A bigger Settings title (30, so every title is one size)? Omri finds it too close to the labels. Mock-up: art-packs/_tools/button-icons/index.html (T2).
 - **Bosses at all?** No boss in the Forest. For the Swamp: never answered (art picked 20 Nov if built: Necromancer; style: shot patterns, spirals and walls).
 - The name (see 7).
 - A visible change of her shot at damage level 5 and 10 (what should it look like?).
