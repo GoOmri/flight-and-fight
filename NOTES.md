@@ -1481,3 +1481,6 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 
 ## 2026-11-28 gallery: Raven icons cut by kind (local tool; branch gallery-raven)
 - 806 icons on 428 cards, colours of the same icon in a dropdown. Kind names are our reading of the sheet.
+
+## 2026-11-28 gallery: opens on all packs, deleted hidden (local tool; branch gallery-defaults)
+- Omri: the gallery opens on "All packs"; cards marked Delete are hidden (untick "hide deleted" under Lists to see them). Checked here: 910 cards draw in about half a second.
