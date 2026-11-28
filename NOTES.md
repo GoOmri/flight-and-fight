@@ -1510,3 +1510,7 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 ## 2026-11-28 v1.9.222: bigger picture buttons (branch big-icons)
 - Pause, end screen and stage box: scrolls a third taller, icons bigger, all dark brown (no red). Stage box Play is a triangle; pause options Back is an arrow.
 - Checked in the browser. Not checked on the phone.
+
+## 2026-11-28 v1.9.223: pause options close with the X (branch pause-x)
+- The back arrow is gone; the same X as the boxes sits beside "Paused". X size unchanged.
+- Checked in the browser. Not checked on the phone: is the X easy to reach?

@@ -1,4 +1,4 @@
-import { buttonKey, addSlice, BTN_INK, BTN_HOT, parchmentKey, tileKey, drawIcon, iconScroll, ICON_H } from '../buttons.js';
+import { buttonKey, addSlice, BTN_INK, BTN_HOT, parchmentKey, tileKey, drawIcon, iconScroll, ICON_H, drawX } from '../buttons.js';
 import { sfx, music, ringSound, pauseSound, volume, setVolume } from '../sound.js';
 import { drawVolBar, volFrom, volHit, VOL_W } from '../volbar.js';
 import { CONFIG as C, hex } from '../config.js';
@@ -392,8 +392,7 @@ export class MenuScene extends Phaser.Scene {
     const bt = { btn: true, x: x - 8, y: y - 7, w: w + 16, h: 40, down: false, shown: true, action };
     bt.img = art ? keep(addSlice(this, x, y, 'ui_med-button', w, 26, 10, 10, 0, 0).setOrigin(0, 0), 1) : null;
     const g = keep(this.add.graphics(), 2), cx = x + w / 2, cy = y + 13; // a drawn pixel X (the text font's X reads as another letter)
-    g.fillStyle(art ? Phaser.Display.Color.HexStringToColor(BTN_INK).color : P.cream, 1);
-    for (let i = 0; i < 7; i++) g.fillRect(cx - 4 + i, cy - 4 + i, 2, 2).fillRect(cx + 2 - i, cy - 4 + i, 2, 2);
+    drawX(g, cx, cy, art ? BTN_INK : hex(P.cream));
     bt.label = g;
     bt.draw = () => { const sink = bt.down ? 1 : 0; if (bt.img) bt.img.setTint(bt.down ? 0xbbbbbb : 0xffffff).setY(y + sink); g.setY(sink); };
     bt.draw();
