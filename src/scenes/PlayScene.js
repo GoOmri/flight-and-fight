@@ -866,8 +866,8 @@ export class PlayScene extends Phaser.Scene {
     this.physics.world.pause(); this.tweens.pauseAll(); this.anims.pauseAll();
     this.dragId = null; this.stickV.set(0, 0); this.stopping = false; this.stickC.set(W / 2, C.stick.restY);
     const P = C.menu.pal, ui = [];
-    ui.push(this.add.rectangle(W / 2, H / 2, W, H, 0x000000, 0.6).setDepth(70));
-    ui.push(this.add.text(W / 2, H / 2 - 80, 'Paused', { ...FONT_TITLE, fontSize: '36px', color: hex(P.title), stroke: hex(P.shadow), strokeThickness: 0, align: 'center' }).setOrigin(0.5).setDepth(71));
+    ui.push(this.add.rectangle(W / 2, H / 2, W, H, C.pauseBtn.veil, C.pauseBtn.veilAlpha).setDepth(70));
+    ui.push(this.add.text(W / 2, H / 2 - 80, 'Paused', { ...FONT_TITLE, fontSize: C.endScreen.titleSize + 'px', color: hex(P.title), stroke: hex(P.shadow), strokeThickness: 0, align: 'center' }).setOrigin(0.5).setDepth(71));
     const box = this.add.container(0, 0, ui.slice(1)).setDepth(71); // everything but the dark veil
     this.pauseUi = { objs: ui, btnObjs: [], list: [], box };
     this.pauseButtons('main');
@@ -887,12 +887,13 @@ export class PlayScene extends Phaser.Scene {
         ui.push(g, this.add.text(W / 2, y - 9, label, { ...FONT, fontSize: fpx(B.textSize) + 'px', color: CR, stroke: hex(P.shadow), strokeThickness: 0}).setOrigin(0.5).setDepth(72));
         return { id, bar: true, bx, by, g };
       }
-      if (this.textures.exists('ui_med-button')) ui.push(addSlice(this, W / 2 - B.btnW / 2, y - 12, buttonKey(this), B.btnW, 26, 10, 10, 0, 0).setOrigin(0, 0).setDepth(71));
-      else { const gg = this.add.graphics().setDepth(71); drawPlate(gg, W / 2 - B.btnW / 2, y - B.btnH / 2, B.btnW, B.btnH, { fill: B.fill, border: B.border, down: false }); ui.push(gg); }
+      const main = id === 'cont', bw = main ? B.mainW : B.btnW; // the main button is the biggest
+      if (this.textures.exists('ui_med-button')) ui.push(addSlice(this, W / 2 - bw / 2, y - 12, buttonKey(this), bw, 26, 10, 10, 0, 0).setOrigin(0, 0).setDepth(71));
+      else { const gg = this.add.graphics().setDepth(71); drawPlate(gg, W / 2 - bw / 2, y - B.btnH / 2, bw, B.btnH, { fill: B.fill, border: B.border, down: false }); ui.push(gg); }
       const art = this.textures.exists('ui_med-button');
       const risky = id === 'restart' || id === 'menu'; // these throw the run away: red words
-      ui.push(this.add.text(W / 2, y + C.btnTextDy, label, { ...FONT, fontSize: fpx(B.textSize) + 'px', color: risky ? BTN_HOT : art ? BTN_INK : CR, stroke: hex(P.shadow), strokeThickness: 0, align: 'center' }).setOrigin(0.5).setDepth(72));
-      return { id, x: W / 2, y, w: B.btnW, h: B.btnH };
+      ui.push(this.add.text(W / 2, y + C.btnTextDy, label, { ...FONT, fontSize: fpx(main ? B.mainSize : B.textSize) + 'px', color: risky ? BTN_HOT : art ? BTN_INK : CR, stroke: hex(P.shadow), strokeThickness: 0, align: 'center' }).setOrigin(0.5).setDepth(72));
+      return { id, x: W / 2, y, w: bw, h: B.btnH };
     });
     this.pauseUi.box.add(ui);
     popIn(this, this.pauseUi.box, W / 2, H / 2);
@@ -1737,15 +1738,15 @@ export class PlayScene extends Phaser.Scene {
     const ease = C.feel.endEaseMs, live = ease > 0; // live = things move (stars land, numbers count)
     const keys = stats ? this.goalKeys : [];
     // the same layout as the stage box: picture with the title, one short row per goal with its own star, then score and coins
-    const h = (stats ? 204 + keys.length * E.rowGap : 196), y0 = Math.round((H - h) / 2), left = E.x + 20, right = E.x + E.w - 20, mid = E.x + E.w / 2;
+    const P0 = C.boxPad, PIC = P0 - 4, h = (stats ? 187 + P0 + keys.length * E.rowGap : 179 + P0), y0 = Math.round((H - h) / 2), left = E.x + P0, right = E.x + E.w - P0, mid = E.x + E.w / 2;
     const veil = this.add.rectangle(W / 2, H / 2, W, H, 0x000000, 0.55).setDepth(60);
     const parts = [], add = o => { parts.push(o); return o; }; // everything in the box, drawn in this order
     const t = (x, y, s, size, color, ox = 0.5) => add(this.add.text(x, y, s, { ...FONT, fontSize: fpx(size) + 'px', color, stroke: hex(P.shadow), strokeThickness: 0}).setOrigin(ox, 0.5));
     const art0 = this.textures.exists('ui_panel-parchment');
     if (art0) add(this.add.image(E.x, y0, parchmentKey(this, E.w, h)).setOrigin(0, 0));
     else add(this.add.rectangle(E.x, y0, E.w, h, 0x3a1a72).setOrigin(0, 0));
-    if (art0 && this.textures.exists('stage_' + this.stageTheme)) add(this.add.image(mid, y0 + 14, tileKey(this, this.stageTheme, E.picW, E.picH)).setOrigin(0.5, 0));
-    add(this.add.text(mid, y0 + 14 + E.picH / 2, titleCase(title), { ...FONT_TITLE, fontSize: E.titleSize + 'px', color: col, stroke: hex(P.shadow), strokeThickness: 0}).setOrigin(0.5));
+    if (art0 && this.textures.exists('stage_' + this.stageTheme)) add(this.add.image(mid, y0 + PIC, tileKey(this, this.stageTheme, E.picW, E.picH)).setOrigin(0.5, 0));
+    add(this.add.text(mid, y0 + PIC + E.picH / 2, titleCase(title), { ...FONT_TITLE, fontSize: E.titleSize + 'px', color: col, stroke: hex(P.shadow), strokeThickness: 0}).setOrigin(0.5));
     let y = y0 + 30 + E.picH, starsDone = 0;
     if (stats) {
       const V = C.coin.value, hits = this.hitsTaken, starX = E.x + E.w - 30;
@@ -1767,7 +1768,7 @@ export class PlayScene extends Phaser.Scene {
         if (fresh) this.newTags.push(add(this.add.text(starX - 16, y + 6, 'New', { ...FONT, fontSize: C.smallPx + 'px', color: hex(P.orange), stroke: hex(P.shadow), strokeThickness: 0}).setOrigin(1, 0.5)));
         y += E.rowGap;
       });
-      add(this.add.rectangle(mid, y - 8, E.w - 40, 1, 0x9a6ad8));
+      add(this.add.rectangle(mid, y - 8, E.w - 2 * P0, 1, 0x9a6ad8));
       y += 8;
     }
     // the score and the saved coins, both counting up
@@ -1801,11 +1802,11 @@ export class PlayScene extends Phaser.Scene {
     this.bankDraw = () => { if (counting) counting.remove(); flying.forEach(f => { this.tweens.killTweensOf(f); f.setVisible(false); }); showTotal(loadBank()); };
     // the buttons
     const by = y + 34, art = this.textures.exists('ui_med-button');
-    this.endBtns = [['Again', mid - E.btnW / 2 - 4, () => this.scene.restart(this.startData)], ['Menu', mid + E.btnW / 2 + 4, () => this.scene.start('Menu')]].map(([label, x, action]) => {
-      if (art) add(addSlice(this, x - E.btnW / 2, by - 13, buttonKey(this), E.btnW, 26, 10, 10, 0, 0).setOrigin(0, 0));
-      else add(this.add.rectangle(x, by, E.btnW, 26, 0x3b1478));
-      const l = t(x, by - 1 + C.btnTextDy, label, 10, art ? BTN_INK : CR); if (art) l.setStroke(BTN_INK, 0);
-      return { x, y: by, w: E.btnW, h: 32, action };
+    this.endBtns = [['Again', left + E.againW / 2, E.againW, C.lightbox.playSize, () => this.scene.restart(this.startData)], ['Menu', right - E.btnW / 2, E.btnW, 10, () => this.scene.start('Menu')]].map(([label, x, w, size, action]) => { // Again is the main button: wider, bigger words
+      if (art) add(addSlice(this, x - w / 2, by - 13, buttonKey(this), w, 26, 10, 10, 0, 0).setOrigin(0, 0));
+      else add(this.add.rectangle(x, by, w, 26, 0x3b1478));
+      const l = t(x, by - 1 + C.btnTextDy, label, size, art ? BTN_INK : CR); if (art) l.setStroke(BTN_INK, 0);
+      return { x, y: by, w, h: 32, action };
     });
     const box = this.add.container(0, 0, parts).setDepth(61);
     if (live) {

@@ -1488,3 +1488,8 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 ## 2026-11-28 v1.9.217: new settings cog (branch settings-cog)
 - Omri picked the plain grey cog with the orange middle (same catau Fantasy UI pack), replacing the one with the gold ring.
 - Checked in the browser: menu and settings open. Not checked on the phone. To check: is the cog easy to see and tap?
+
+## 2026-11-28 v1.9.218: box tidy-up and purple pause (branch box-tidy)
+- Settings and credits titles sit a little higher and settings is a little shorter; stage box and end screen bottoms evened (they were already close). Stage name 36 to 30, "Paused" 36 to 30.
+- Again (end screen) and Continue (pause) are bigger. Pause: no box, purple tint over the stage instead of black.
+- Checked in the browser (canvas mode). Not checked on the phone: is the stage readable enough under the tint, are the buttons easy to tap?
