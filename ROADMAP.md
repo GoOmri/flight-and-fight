@@ -61,8 +61,9 @@ Decided 24 Nov, in this order. Each is taught alone in an easy wave first. Dange
 ### 4b. Swamp boss at the end of the stage (L, plan first)
 - Omri, 29 Nov: "we still have to add a boss to the end later". Noted as the Swamp (the Forest has none). Idea from 20 Nov: the Necromancer art, shot patterns (spirals and walls).
 - PLANNED (Omri's picks, 30 Nov), waits for "go": Necromancer; comes after wave 10; about 30 s, same all through; attacks A Rings, B Spiral, D Goo rain (moving sketches: art-packs/_tools/choose/boss.html). Replaces the 20 Nov "spirals and walls".
-- Build in two steps. 1: arrives, drifts, health bar, rings, dies with coins, stage clear. 2: spiral, goo rain, warning and polish.
+- Build in two steps. 1: arrives, drifts, vanishes and reappears elsewhere between attacks (Omri asked 30 Nov for it to change location), health bar, rings, dies with coins, stage clear. 2: spiral, goo rain, warning and polish.
 - Ask before step 1 is pushed: the Necromancer licence bans distributing the files, and this repo is public.
+- Omri asked 30 Nov whether the repo can stop being public. Not decided. The game is served from this repo by GitHub Pages: private needs a paid GitHub plan or another host, and the pictures stay downloadable from the live site either way.
 - Test panel "Start at wave" 11 should jump to the boss. Still no Swamp music.
 
 ### 5. Stage 3 (L)
