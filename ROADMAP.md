@@ -35,6 +35,8 @@ Sizes: **S** = small (one sitting), **M** = medium, **L** = large (plan first, s
 - Needed before new enemies or Stage 3.
 - DECIDED (Omri, 29 Nov): swamp waves enter from the top or upper sides (mostly top right) and cross over, not from the bottom. All six patterns: diagonal, swoop, take turns (right then left), big arc, S dive, stop-shoot-leave.
 - DONE (v1.9.226): swamp waves, swamp a bit harder (health x1.2, speed x1.1), own cat colours. Waits for Omri's phone check.
+- Omri, 29 Nov (after v1.9.226): swamp waves feel samey, too many come from the sides. Wants more variety. Not built yet.
+- Omri, 29 Nov: a new enemy with a new shot: comes down a bit and shoots a circle of round shots. Being planned (see step 4); picks open.
 - NEXT in this step: damage without a level cap and the new shop rows.
 - With it, the shop rows get rebuilt (see step 2): give the shop the same box spacing then.
 
