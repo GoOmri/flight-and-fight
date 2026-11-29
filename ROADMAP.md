@@ -23,6 +23,7 @@ Sizes: **S** = small (one sitting), **M** = medium, **L** = large (plan first, s
 
 ### 2. Fix what is already out
 - Shop prices and strength: **do not change yet** (Omri, 28 Nov): later stages may be harder. Look again after step 3.
+- Omri, 30 Nov: likes the number of coins; thinks prices should rise more sharply (this reopens the line above). Options being picked, not built. Same day: with 2 damage + 2 fire speed levels Omri got all 4 stars in the Swamp.
 - DECIDED (28 Nov), build with the stage work (step 3): **damage has no level cap** (prices keep rising). Fire speed and magnet keep a limit. The shop tube goes; each row shows name, level number, price (or Max).
 - DONE (v1.9.205): rescued cats drop 3 ordinary coins each; they count for the all-coins star (Omri, 28 Nov).
 - DONE (v1.9.206): credits screen in settings. A new picture, sound or font must be added to src/credits.js AND CREDITS.md.
