@@ -15,15 +15,15 @@ Sizes: **S** = small (one sitting), **M** = medium, **L** = large (plan first, s
 
 ### 1. Check what is built (Omri on the phone, no building)
 - Can a **new player with nothing bought** clear the Forest? (Asked for in PLAN-cauldron.md, never checked.) Note: TUNE > Reset all erases your progress.
-- Do coins come at a good speed for the shop prices? (All upgrades cost about 4200 coins, roughly 33 perfect runs.)
+- Do coins come at a good speed for the shop prices? (Since v1.9.236 all upgrades cost 7530 coins, roughly 55 perfect runs.)
 - White-ringed shots, bigger explosions, menu tilt, new "New" place on the end screen.
 - Why first: every later stage, enemy and spell is balanced on top of this.
 
 **Result (Omri on the phone, v1.9.204): step 1 DONE.** New player: challenging, which is good. Coins come maybe too fast: after the 4th attempt the upgrades make it really easy. Shots good, explosions good, menu tilt okay, "New" okay.
 
 ### 2. Fix what is already out
-- Shop prices and strength: **do not change yet** (Omri, 28 Nov): later stages may be harder. Look again after step 3.
-- Omri, 30 Nov: likes the number of coins; thinks prices should rise more sharply (this reopens the line above). Options being picked, not built. Same day: with 2 damage + 2 fire speed levels Omri got all 4 stars in the Swamp.
+- Shop prices: DONE (v1.9.236, Omri 30 Nov): the "medium" ladder 30, 50, 80, 120, 170, 230, 300, 390, 500, 640 for all three upgrades (replaces the 28 Nov "do not change yet").
+- 30 Nov: with 2 damage + 2 fire speed levels Omri got all 4 stars in the Swamp (the Swamp may be on the easy side; look after the price change).
 - DECIDED (28 Nov), build with the stage work (step 3): **damage has no level cap** (prices keep rising). Fire speed and magnet keep a limit. The shop tube goes; each row shows name, level number, price (or Max).
 - DONE (v1.9.205): rescued cats drop 3 ordinary coins each; they count for the all-coins star (Omri, 28 Nov).
 - DONE (v1.9.206): credits screen in settings. A new picture, sound or font must be added to src/credits.js AND CREDITS.md.

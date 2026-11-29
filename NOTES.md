@@ -1576,3 +1576,7 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 ## 2026-11-30 v1.9.235: easier forest (branch forest-easier)
 - config stageDifficulty.forest.hp 1 -> 0.75: bat 4, ghost 5, fire wisp 11 health (fresh witch: 2, 3, 6 hits; was 3, 4, 7).
 - Checked in the browser: forest enemies spawn with those numbers. NOT checked: how it feels.
+
+## 2026-11-30 v1.9.236: steeper shop prices (branch medium-prices)
+- All three upgrades: 30, 50, 80, 120, 170, 230, 300, 390, 500, 640 (was 30 ... 320). Bought levels stay.
+- Checked in the browser: the shop shows the new prices and 640 fits the button.

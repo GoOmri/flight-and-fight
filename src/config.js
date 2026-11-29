@@ -36,7 +36,7 @@ const shine = own => ({ ...SHINE, ...own, glow: { ...SHINE.glow, ...(own.glowOve
 const BTN = { big: 96 /* the main action: Play, Continue, Restart at the end */, normal: 64 /* other picture buttons */, corner: 26 /* X and the pause button; the menu cog picture is 26.7 */ };
 
 export const CONFIG = {
-  version: "1.9.235", // bump on every push so the player/Omri can see the build
+  version: "1.9.236", // bump on every push so the player/Omri can see the build
   // Start menu (src/scenes/MenuScene.js). All sizes are logical px (game is 240x427).
   menu: {
     // UI palette (purple / pink / cyan / cream on dark; flat, no glow). Used by the menu, the end screen and the plates.
@@ -101,9 +101,9 @@ export const CONFIG = {
   // Both multiply with the green potion levels of the stage (weaponLevels).
   shop: {
     upgrades: [
-      { id: 'magnet', name: 'Magnet', prices: [30, 45, 60, 80, 105, 135, 170, 210, 260, 320], top: 100 },
-      { id: 'damage', name: 'Damage', prices: [30, 45, 60, 80, 105, 135, 170, 210, 260, 320], top: 1.4 },
-      { id: 'fire', name: 'Fire speed', prices: [30, 45, 60, 80, 105, 135, 170, 210, 260, 320], top: 0.9 }
+      { id: 'magnet', name: 'Magnet', prices: [30, 50, 80, 120, 170, 230, 300, 390, 500, 640], top: 100 },
+      { id: 'damage', name: 'Damage', prices: [30, 50, 80, 120, 170, 230, 300, 390, 500, 640], top: 1.4 },
+      { id: 'fire', name: 'Fire speed', prices: [30, 50, 80, 120, 170, 230, 300, 390, 500, 640], top: 0.9 }
     ],
     buyGapMs: 450, // after a purchase, BUY ignores taps this long (a double tap buys only once)
     button: { x: 178, y: 365, w: 60, h: 62 }, // touch area of the cauldron (with SHOP on it) on the menu (keep it clear of UPDATE and the version text)
