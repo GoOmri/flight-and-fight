@@ -93,7 +93,7 @@ export const STAGE1 = [
       { type: 'zigzag', n: 3, gap: 0.8, at: 2.0, spd: 80, path: sway(120, 65, 220, 180), coinEvery: 2 },
       { ...gunner(70, 3.0, 5, FIRE(0.8, 1.4, 'player'), 60), drop: 'heart' },
       gunner(170, 3.0, 5, FIRE(0.8, 1.4, 'player'), 60),
-      { type: 'grunt', n: 6, gap: 0.35, at: 7.0, spd: 130, path: [['L', -20, 100], ['L', 260, 300]], coinEvery: 3, drop: 'weapon' }
+      { type: 'grunt', n: 6, gap: 0.35, at: 7.0, spd: 130, path: [['L', -20, 100], ['L', 260, 300]], coinEvery: 3 }
     ]
   },
   { // 10 Last Rush (crate 3 falls during the calm before it)
@@ -107,7 +107,7 @@ export const STAGE1 = [
       { type: 'grunt', n: 6, gap: 0.5, at: 5.0, spd: 110, path: LOOP, coinEvery: 3 },
       { type: 'grunt', n: 6, gap: 0.5, at: 8.0, spd: 110, mirror: true, path: LOOP, coinEvery: 3 },
       { type: 'grunt', n: 5, gap: 0.3, at: 12.0, spd: 150, path: DOWN(45), coinEvery: 2 },
-      { type: 'grunt', n: 5, gap: 0.3, at: 12.0, spd: 150, path: DOWN(195), coinEvery: 2, drop: 'weapon' }
+      { type: 'grunt', n: 5, gap: 0.3, at: 12.0, spd: 150, path: DOWN(195), coinEvery: 2 }
     ],
     crate: { at: 'clear', spd: 40, path: DOWN(120), hp: 10, coins: 10 }
   }

@@ -40,7 +40,8 @@ Sizes: **S** = small (one sitting), **M** = medium, **L** = large (plan first, s
 - DONE (v1.9.228), from Omri's play of v1.9.227: calmer swamp (73 enemies instead of 127, at most about two groups at a time, the same enemy not twice in a row), smaller jump from the Forest (health x1.05, no extra speed), slower ghosts, vulture as second flyer. Waits for Omri's phone check.
 - DONE (v1.9.228): the slime replaces the floating skull (Omri, 29 Nov). Sits on the ground, lobs goo that becomes a puddle (green, red edge). Alone in wave 1; waves 5 and 8; one pair in wave 9. The skull art and code are kept, unused (idea: later stage or boss).
 - DONE (v1.9.229), after Omri's play of v1.9.228: shop upgrades weaker (damage top x1.5, was x2.5; fire time top x0.85, was x0.65), vulture out and bats back, side waves stay in the mix, "Wave vocabulary" in DESIGN.md. Waits for Omri's phone check of BOTH stages.
-- NEXT, after that check (M): more variety so one spot does not clear a line. Ideas: Own lanes, Split, Dive at you (show Omri the moving pictures first).
+- DONE (v1.9.230), Omri 29 Nov ("still a little too easy"): bats in a line fly left and right in turn (both stages); the slime throws to the other side, lower, not at her; no potion in waves 9-10 (level bar now 8); shop weaker again (damage top x1.4, fire x0.9). Waits for Omri's phone check.
+- Still open (M): more wave variety. Ideas: Own lanes, Split, Dive at you (show Omri the moving pictures first).
 - NEXT in this step: damage without a level cap and the new shop rows.
 - When damage has no level cap, enemies die even faster: check the swamp again then.
 - With it, the shop rows get rebuilt (see step 2): give the shop the same box spacing then.

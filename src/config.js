@@ -36,7 +36,7 @@ const shine = own => ({ ...SHINE, ...own, glow: { ...SHINE.glow, ...(own.glowOve
 const BTN = { big: 96 /* the main action: Play, Continue, Restart at the end */, normal: 64 /* other picture buttons */, corner: 26 /* X and the pause button; the menu cog picture is 26.7 */ };
 
 export const CONFIG = {
-  version: "1.9.229", // bump on every push so the player/Omri can see the build
+  version: "1.9.230", // bump on every push so the player/Omri can see the build
   // Start menu (src/scenes/MenuScene.js). All sizes are logical px (game is 240x427).
   menu: {
     // UI palette (purple / pink / cyan / cream on dark; flat, no glow). Used by the menu, the end screen and the plates.
@@ -95,13 +95,13 @@ export const CONFIG = {
   // upgrades = ONE list, one row each in the shop: id (saved name, never change it), name, prices (price of level 1, 2, ... ; the number of prices = the top level),
   // top = the value at the top level. Level 0 is the game's normal number; the levels between go in even steps.
   // magnet: pull radius, from feel.magnetRadius (34) at level 0 to top (100).
-  // damage: shot damage multiplier, x1 at level 0 to x top (1.5 = +5% per level). fire: time between shots multiplier, x1 to x top (0.85 = 1.5% less per level).
+  // damage: shot damage multiplier, x1 at level 0 to x top (1.4 = +4% per level). fire: time between shots multiplier, x1 to x top (0.9 = 1% less per level).
   // Both multiply with the green potion levels of the stage (weaponLevels).
   shop: {
     upgrades: [
       { id: 'magnet', name: 'Magnet', prices: [30, 45, 60, 80, 105, 135, 170, 210, 260, 320], top: 100 },
-      { id: 'damage', name: 'Damage', prices: [30, 45, 60, 80, 105, 135, 170, 210, 260, 320], top: 1.5 },
-      { id: 'fire', name: 'Fire speed', prices: [30, 45, 60, 80, 105, 135, 170, 210, 260, 320], top: 0.85 }
+      { id: 'damage', name: 'Damage', prices: [30, 45, 60, 80, 105, 135, 170, 210, 260, 320], top: 1.4 },
+      { id: 'fire', name: 'Fire speed', prices: [30, 45, 60, 80, 105, 135, 170, 210, 260, 320], top: 0.9 }
     ],
     buyGapMs: 450, // after a purchase, BUY ignores taps this long (a double tap buys only once)
     button: { x: 178, y: 365, w: 60, h: 62 }, // touch area of the cauldron (with SHOP on it) on the menu (keep it clear of UPDATE and the version text)
@@ -243,6 +243,7 @@ export const CONFIG = {
     slime:   { hp: 14, score: 50, coins: 4, coinSpread: 110, coinHop: 75 }, // swamp: sits on the ground and lobs goo
     vulture: { hp: 10, score: 30, coins: 2, coinSpread: 50, coinHop: 50 }, // tier 2, swamp only: the second flyer
     poolSize: 40,
+    batStagger: 20, // bats in a line fly this far left / right of it in turn (px), so she has to move; 0 = single file
     hitFlashMs: 110,    // white flash of a hit enemy (ms)
     // Animated pictures. A type WITH an entry here uses its sheet (assets/enemies); a type WITHOUT one keeps its code-drawn picture (src/sprites.js).
     // file = sheet name, frameW/frameH = one frame in the sheet (sheet pixels), frames = frame numbers of ONE loop (never mix animations), fps = loop speed,
@@ -315,7 +316,7 @@ export const CONFIG = {
   stageDifficulty: { forest: { hp: 1, speed: 1 }, swamp: { hp: 1.05, speed: 1 } },
   // The slime's goo (src/goo.js): fly = seconds in the air, arc = how high it is lobbed, life / fadeS = how long a puddle stays and fades,
   // rx / ry = half size of the puddle picture, hitRx / hitRy = the part that hurts (smaller = fairer), maxThrowY = no throws when the slime is lower than this.
-  goo: { lead: 12, /* lands this far above her */ fly: 1.0, arc: 50, life: 5, fadeS: 0.6, rx: 22, ry: 12, hitRx: 17, hitRy: 9, depth: 33.1, maxThrowY: 220 },
+  goo: { farX: 65, lower: 120, /* it throws to the other side (this far from that edge), this much lower than itself */ fly: 1.0, arc: 50, life: 8, fadeS: 0.6, rx: 22, ry: 12, hitRx: 17, hitRy: 9, depth: 33.1, maxThrowY: 220 },
   difficulty: { enemyHp: 1, enemySpeed: 1, shotSpeed: 1, shotDelay: 1, myDamage: 1 }, // shotDelay: more = enemies shoot less often
   enemyBullet: { ball: { file: 'shots/fox-ball-red.png', scale: 1, hitSize: 6 }, /* the big round shot of the ring (FoX71) */ poolSize: 100, speed: 100, hitSize: 3, depth: 35, scale: 1.5, file: 'shots/orb-red.png' }, // the red orb of the "Shmup Shots, Explosions and Pickups 16x16" pack (16x16 drawn at 1.5x = 24 px, half of the 48 px it was shown at by mistake: the swell effect forced every shot to 3x). Remove `file` to get the code-drawn pink orb back (it then uses scale 2) // depth 35: above all effects (sparks 20, texts 30), below the HUD (50)
 
@@ -334,7 +335,7 @@ export const CONFIG = {
   // Pickup grab radius is coin.pickupRadius. heartScoreIfFull: score given for a heart when already at full hearts.
   pickup: {
     depth: 34, // coins, hearts and the potion (and their shine) draw above the colour wash (33) so the wash does not dim them; enemy shots are at 35
-    weaponFallSpeed: 67, heartFallSpeed: z(55), heartScoreIfFull: 50, maxLevel: 10,
+    weaponFallSpeed: 67, heartFallSpeed: z(55), heartScoreIfFull: 50, maxLevel: 8, /* green potions: one per wave in waves 1-8; the level bar has this many parts */
     weaponPoolSize: 4, heartPoolSize: 4, // pickups on screen at once
     haloPoolSize: 48,  // glow pictures alive at once (an animated carrier uses 4, a code-drawn one 1)
     haloPulseMs: 500    // one pulse of the carrier glow
