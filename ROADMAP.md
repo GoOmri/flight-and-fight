@@ -6,7 +6,7 @@ History is in NOTES.md. Where an older document disagrees with this file, THIS f
 Sizes: **S** = small (one sitting), **M** = medium, **L** = large (plan first, several steps).
 
 ## Where the game is today
-- 2 stages: Forest and Swamp. Each has its own 10 waves, difficulty and cat colours (v1.9.226). Same 3 enemies (bat, ghost, fire wisp). The Swamp has no music of its own.
+- 2 stages: Forest and Swamp. Each has its own 10 waves, difficulty and cat colours. Forest has 3 enemies (bat, ghost, fire wisp); the Swamp also has the floating skull (v1.9.227). The Swamp has no music of its own.
 - Stages 3, 4, 5 are locked placeholders. They ask for 5, 8, 11 stars; the two stages give 8.
 - 4 stars per stage (cats, coins, all enemies, no hit). Shop (the cauldron): magnet, damage, fire speed, 10 levels each.
 - No boss, no spells. Saves live only in the browser.
@@ -35,8 +35,8 @@ Sizes: **S** = small (one sitting), **M** = medium, **L** = large (plan first, s
 - Needed before new enemies or Stage 3.
 - DECIDED (Omri, 29 Nov): swamp waves enter from the top or upper sides (mostly top right) and cross over, not from the bottom. All six patterns: diagonal, swoop, take turns (right then left), big arc, S dive, stop-shoot-leave.
 - DONE (v1.9.226): swamp waves, swamp a bit harder (health x1.2, speed x1.1), own cat colours. Waits for Omri's phone check.
-- Omri, 29 Nov (after v1.9.226): swamp waves feel samey, too many come from the sides. Wants more variety. Not built yet.
-- DECIDED (29 Nov), waits for "go" (M): swamp circle shooter = purple floating skull (Will Tice, credit needed). Comes down a bit, stops, bursts a ring of 10 round shots (big white ball, red edge, FoX71 sheet). Same go: about 6 of the 10 swamp waves come straight from the top: columns, V shape, snake.
+- DONE (v1.9.227): after "swamp feels samey, too many come from the sides" (29 Nov): about 6 of the 10 waves now come from the top (columns, V shape, snake). Waits for Omri's phone check.
+- DONE (v1.9.227): swamp circle shooter = purple floating skull (Will Tice, credited). Comes down a bit, stops, bursts a ring of 10 big round shots (FoX71), goes back up. Taught alone in wave 3. Waits for Omri's phone check.
 - NEXT in this step: damage without a level cap and the new shop rows.
 - With it, the shop rows get rebuilt (see step 2): give the shop the same box spacing then.
 
@@ -44,7 +44,7 @@ Sizes: **S** = small (one sitting), **M** = medium, **L** = large (plan first, s
 Decided 24 Nov, in this order. Each is taught alone in an easy wave first. Danger stays red, hit area small. The three basic enemies keep the red orb.
 1. Light Forest enemy: fast thin needle.
 2. Heavy Forest enemy: big slow orb that splits into 3.
-3. Swamp enemy: circle shooter (purple skull). Replaces the curving spore (Omri, 29 Nov) and jumps ahead of 1 and 2.
+3. DONE (v1.9.227) Swamp enemy: circle shooter (purple skull). Replaced the curving spore (Omri, 29 Nov) and was built before 1 and 2.
 - Swamp music: still wanted, not part of the circle shooter work.
 
 ### 4b. Swamp boss at the end of the stage (L, plan first)
