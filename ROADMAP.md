@@ -6,7 +6,7 @@ History is in NOTES.md. Where an older document disagrees with this file, THIS f
 Sizes: **S** = small (one sitting), **M** = medium, **L** = large (plan first, several steps).
 
 ## Where the game is today
-- 2 stages: Forest and Swamp. **Both use the same 10 waves and the same 3 enemies** (bat, ghost, fire wisp). Only the pictures differ. The Swamp has no music of its own.
+- 2 stages: Forest and Swamp. Each has its own 10 waves, difficulty and cat colours (v1.9.226). Same 3 enemies (bat, ghost, fire wisp). The Swamp has no music of its own.
 - Stages 3, 4, 5 are locked placeholders. They ask for 5, 8, 11 stars; the two stages give 8.
 - 4 stars per stage (cats, coins, all enemies, no hit). Shop (the cauldron): magnet, damage, fire speed, 10 levels each.
 - No boss, no spells. Saves live only in the browser.
@@ -32,10 +32,10 @@ Sizes: **S** = small (one sitting), **M** = medium, **L** = large (plan first, s
 - DONE (v1.9.222): bigger picture buttons, play triangle on the stage box, back arrow in the pause options. No red on them (Omri, 28 Nov). v1.9.223: the arrow is gone, the pause options close with the X (Omri).
 
 ### 3. Give each stage its own wave list (S-M)
-- Needed **before** new enemies or Stage 3: today a change to the Forest waves also changes the Swamp.
-- Includes a difficulty setting per stage.
+- Needed before new enemies or Stage 3.
 - DECIDED (Omri, 29 Nov): swamp waves enter from the top or upper sides (mostly top right) and cross over, not from the bottom. All six patterns: diagonal, swoop, take turns (right then left), big arc, S dive, stop-shoot-leave.
-- DECIDED (29 Nov): swamp is a bit harder than the forest. Build waves and difficulty first; damage cap and shop rows right after. Waits for Omri's "go".
+- DONE (v1.9.226): swamp waves, swamp a bit harder (health x1.2, speed x1.1), own cat colours. Waits for Omri's phone check.
+- NEXT in this step: damage without a level cap and the new shop rows.
 - With it, the shop rows get rebuilt (see step 2): give the shop the same box spacing then.
 
 ### 4. New enemies, each with its own shot (M each)
@@ -43,6 +43,9 @@ Decided 24 Nov, in this order. Each is taught alone in an easy wave first. Dange
 1. Light Forest enemy: fast thin needle.
 2. Heavy Forest enemy: big slow orb that splits into 3.
 3. Swamp enemy: curving spore. (Add Swamp music in the same step.)
+
+### 4b. Swamp boss at the end of the stage (L, plan first)
+- Omri, 29 Nov: "we still have to add a boss to the end later". Noted as the Swamp (the Forest has none). Idea from 20 Nov: the Necromancer art, shot patterns (spirals and walls).
 
 ### 5. Stage 3 (L)
 - Needs: a theme (DESIGN.md idea: Dusk Sea), art, waves, cats, music.
@@ -62,7 +65,6 @@ Decided 24 Nov, in this order. Each is taught alone in an easy wave first. Dange
 
 ## Needs Omri's decision
 - New button icons: Omri does not like the drawn ones and will look in the gallery (slots "Button icons"). Check the pack licence before using one (Raven has no licence file).
-- **Bosses at all?** No boss in the Forest. For the Swamp: never answered (art picked 20 Nov if built: Necromancer; style: shot patterns, spirals and walls).
 - The name (see 7).
 - A visible change of her shot at damage level 5 and 10 (what should it look like?).
 

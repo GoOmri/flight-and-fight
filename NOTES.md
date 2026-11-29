@@ -1524,3 +1524,10 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 - Omri checked 1.9.224 on the phone: tilt, cog, shop line-up, stage name, Paused all good.
 - Picture buttons: big 96 (Play was 112, Restart at the end was 80), normal 64 (pause buttons were 72, Menu at the end was 60), corner 26 (X was 24, pause button was 20).
 - Not checked on the phone: the new sizes.
+
+## 2026-11-29 v1.9.226: swamp has its own waves (branch swamp-waves)
+- New src/waves-swamp.js: 10 waves entering from the top / upper sides (diagonal, take turns, S dive, stop-shoot-leave, swoop, big arc). Forest waves unchanged.
+- config stageDifficulty: swamp enemy health x1.2 (bat 6, ghost 8, wisp 17), flying speed x1.1.
+- Cats: forest = ginger, grey tabby, fluffy white; swamp = Siamese, black, sphynx.
+- Fixed an old crash: swamp, back to menu, then forest (the coin shine ran on the old stage's groups while loading).
+- Checked in the browser with god mode: all 10 swamp waves run to the end. NOT checked: whether it is fun and fair on the phone.
