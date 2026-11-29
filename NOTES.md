@@ -1553,3 +1553,8 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 - Slime throws to the other side, 120 px lower than itself (config goo.farX, lower); puddles last 8 s.
 - No potion in waves 9 and 10; pickup.maxLevel 10 -> 8. Shop top: damage 1.5 -> 1.4, fire 0.85 -> 0.9. Fully upgraded: about 2.9x a fresh start (was 3.8x).
 - Checked in the browser: both stages run to the end (god mode), bats alternate, puddle lands across. NOT checked: difficulty on the phone.
+
+## 2026-11-30 v1.9.231: straight bats in the forest, cats clear of slimes (branch cats-clear)
+- Zigzag bat lines are Swamp only (config stageDifficulty.batStagger).
+- Cats appear only at x at least 45 px away from every slime lane of the stage (config cats.keepClear); in the swamp that is the middle.
+- Checked in the browser. NOT checked on the phone.

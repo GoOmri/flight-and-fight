@@ -36,7 +36,7 @@ const shine = own => ({ ...SHINE, ...own, glow: { ...SHINE.glow, ...(own.glowOve
 const BTN = { big: 96 /* the main action: Play, Continue, Restart at the end */, normal: 64 /* other picture buttons */, corner: 26 /* X and the pause button; the menu cog picture is 26.7 */ };
 
 export const CONFIG = {
-  version: "1.9.230", // bump on every push so the player/Omri can see the build
+  version: "1.9.231", // bump on every push so the player/Omri can see the build
   // Start menu (src/scenes/MenuScene.js). All sizes are logical px (game is 240x427).
   menu: {
     // UI palette (purple / pink / cyan / cream on dark; flat, no glow). Used by the menu, the end screen and the plates.
@@ -117,7 +117,7 @@ export const CONFIG = {
   // Cat rescue (src/cats.js). atWave = the (0-based) stage waves at whose start the 3 cats appear; ringR = rescue ring radius (game px), fillS = seconds to fill, drainMul = drain speed (x the fill speed),
   // hitLoss = share of the ring lost when she is hit inside, scale = picture scale (art pixel = 2 game px), footY = where the cat's feet are in its 50 px picture (0..1), ringDy = ring centre above the stone,
   // meow*S = seconds between meows (empty ring / full ring), fxDx/fxDy = where the meow puff sits, jumpS/jumpPx = the two happy jumps, runSpeed = how fast the saved cat runs to the closest side edge. spark* = the colourful sparks rising from the rings (per second idle / hovering, rise speed px/s, life s, most at once).
-  cats: { stageColors: { forest: [3, 4, 5] /* ginger, grey tabby, fluffy white */, swamp: [1, 2, 6] /* Siamese, black, sphynx */ }, coins: 3, coinSpread: 60, coinHop: 75, /* a rescued cat drops this many coins (they count for the all-coins star) */ atWave: [0, 4, 8], ringRx: 9, ringRy: 9, ringW: 5, ringRxBig: 14, ringRyBig: 14, ringWBig: 7, ringGrowSpeed: 6, ringHitR: 24, fillS: 2.0, drainMul: 0.5, hitLoss: 0.25, scale: 1.5, stoneScale: 1.2, footY: 0.62, footDrop: 1.5, depth: 33.6, stoneDepth: 3, meowSlowS: 4, meowFastS: 1.2, fxDx: 10, fxDy: -20, headDy: -22, jumpS: 0.9, jumpPx: 12, runSpeed: 110, glowSize: 70, glowAlpha: 1, glowPulse: 4, sparkRate: 2.5, sparkRateHover: 9, sparkFillMul: 4, sparkFillLife: 0.8, shakeFrom: 0.25, shakePx: 2.5, catShake: 0.2, suckUpS: 0.22, suckUp: 650, suckSharp: 9000, fastShare: 0.35, farShare: 0.7, fastGrow: 1, riseFillMul: 5, sparkRise: 22, sparkLife: 1.2, sparkMax: 40, catDx: -2, catDy: 1, ringColors: [0xff7ad9, 0xc89cff, 0x8fb4ff, 0x5fe6d0, 0xb15bd6, 0xffffff], ringColorSpeed: 3 }, // catDx/catDy = the cat's offset from the ring's middle (px); ring fill colours (the trail particle colours) and how many colours per second pass // runSpeed = px/s of the run to the closest edge after a rescue
+  cats: { keepClear: 45, /* a cat never appears closer than this (sideways, px) to a lane where a slime sits in that stage */ stageColors: { forest: [3, 4, 5] /* ginger, grey tabby, fluffy white */, swamp: [1, 2, 6] /* Siamese, black, sphynx */ }, coins: 3, coinSpread: 60, coinHop: 75, /* a rescued cat drops this many coins (they count for the all-coins star) */ atWave: [0, 4, 8], ringRx: 9, ringRy: 9, ringW: 5, ringRxBig: 14, ringRyBig: 14, ringWBig: 7, ringGrowSpeed: 6, ringHitR: 24, fillS: 2.0, drainMul: 0.5, hitLoss: 0.25, scale: 1.5, stoneScale: 1.2, footY: 0.62, footDrop: 1.5, depth: 33.6, stoneDepth: 3, meowSlowS: 4, meowFastS: 1.2, fxDx: 10, fxDy: -20, headDy: -22, jumpS: 0.9, jumpPx: 12, runSpeed: 110, glowSize: 70, glowAlpha: 1, glowPulse: 4, sparkRate: 2.5, sparkRateHover: 9, sparkFillMul: 4, sparkFillLife: 0.8, shakeFrom: 0.25, shakePx: 2.5, catShake: 0.2, suckUpS: 0.22, suckUp: 650, suckSharp: 9000, fastShare: 0.35, farShare: 0.7, fastGrow: 1, riseFillMul: 5, sparkRise: 22, sparkLife: 1.2, sparkMax: 40, catDx: -2, catDy: 1, ringColors: [0xff7ad9, 0xc89cff, 0x8fb4ff, 0x5fe6d0, 0xb15bd6, 0xffffff], ringColorSpeed: 3 }, // catDx/catDy = the cat's offset from the ring's middle (px); ring fill colours (the trail particle colours) and how many colours per second pass // runSpeed = px/s of the run to the closest edge after a rescue
   // The stage box in the menu (tap a stage): purple parchment left edge and width; picW / picH = the stage picture tile on top (2x size, cut to a band; the full height would be 120 for the
   // 88 x 56 picture exactly 2x); row spacing of the goals, icon size, text size, how faded a goal not earned yet is; Play / Back button widths, Play text size, btnGap = space between the two buttons.
   lightbox: { x: 14, w: 212, picW: 184, picH: 80, rowGap: 24, iconBox: 18, textSize: 10, dim: 0.6, playW: BTN.big, playSize: 13, backW: 74, btnGap: 14, depth: 110, titleSize: 36 },
@@ -243,7 +243,6 @@ export const CONFIG = {
     slime:   { hp: 14, score: 50, coins: 4, coinSpread: 110, coinHop: 75 }, // swamp: sits on the ground and lobs goo
     vulture: { hp: 10, score: 30, coins: 2, coinSpread: 50, coinHop: 50 }, // tier 2, swamp only: the second flyer
     poolSize: 40,
-    batStagger: 20, // bats in a line fly this far left / right of it in turn (px), so she has to move; 0 = single file
     hitFlashMs: 110,    // white flash of a hit enemy (ms)
     // Animated pictures. A type WITH an entry here uses its sheet (assets/enemies); a type WITHOUT one keeps its code-drawn picture (src/sprites.js).
     // file = sheet name, frameW/frameH = one frame in the sheet (sheet pixels), frames = frame numbers of ONE loop (never mix animations), fps = loop speed,
@@ -313,7 +312,7 @@ export const CONFIG = {
   testing: { wave: 1, level: -1, god: 0 },
   // Difficulty dials (1 = normal). The tune panel (HARD tab) changes them. enemyHp / enemySpeed apply to enemies that spawn after the change; the rest apply at once.
   // How hard each stage is: multiplies enemy health and flying speed (on top of the dials below). Waves: src/waves.js (forest), src/waves-swamp.js (swamp).
-  stageDifficulty: { forest: { hp: 1, speed: 1 }, swamp: { hp: 1.05, speed: 1 } },
+  stageDifficulty: { forest: { hp: 1, speed: 1, batStagger: 0 }, swamp: { hp: 1.05, speed: 1, batStagger: 20 } }, // batStagger: bats in a line fly this far left / right of it in turn (px); 0 = single file
   // The slime's goo (src/goo.js): fly = seconds in the air, arc = how high it is lobbed, life / fadeS = how long a puddle stays and fades,
   // rx / ry = half size of the puddle picture, hitRx / hitRy = the part that hurts (smaller = fairer), maxThrowY = no throws when the slime is lower than this.
   goo: { farX: 65, lower: 120, /* it throws to the other side (this far from that edge), this much lower than itself */ fly: 1.0, arc: 50, life: 8, fadeS: 0.6, rx: 22, ry: 12, hitRx: 17, hitRy: 9, depth: 33.1, maxThrowY: 220 },

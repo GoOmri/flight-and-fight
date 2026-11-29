@@ -28,7 +28,7 @@ Moving pictures: art-packs/_tools/waves/index.html (local, opens while the previ
 
 | Name | What it does | In |
 |---|---|---|
-| **Zigzag line** | any line of bats: one a little left, the next a little right, so she has to move (all bat lines since v1.9.230) | both |
+| **Zigzag line** | any line of bats: one a little left, the next a little right, so she has to move. The Forest keeps straight lines (Omri, 30 Nov) | Swamp |
 | **Column** | straight down in a line | Swamp |
 | **V** | five in a V, straight down | Swamp |
 | **Snake** | one behind another, weaving down the middle | Swamp |

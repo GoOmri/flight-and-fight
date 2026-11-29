@@ -35,6 +35,7 @@ export class Cats {
     this.spawned = 0; this.saved = 0; this.lost = 0; this.clock = 0;
     this.parts = []; this.emit = 0; // colourful sparks rising from the rings
     this.colors = (CC.stageColors[scene.stageTheme] || CAT_COLORS).slice().sort(() => Math.random() - 0.5); // each stage has its own cats; their order is random
+    this.avoid = (scene.stageWaves || []).flatMap(w => w.groups.filter(g => g.type === 'slime').map(g => g.path[0][1])); // x of every slime of the stage: both ride on the ground, so a cat must not share a slime's lane
     this.makeArt();
   }
 
@@ -94,7 +95,9 @@ export class Cats {
   }
 
   spawn() {
-    const s = this.s, id = this.colors[this.spawned % this.colors.length], x = Phaser.Math.Between(CC.ringRx + 20, W - CC.ringRx - 20), y = -30;
+    const s = this.s, id = this.colors[this.spawned % this.colors.length], y = -30;
+    const free = []; for (let q = CC.ringRx + 20; q <= W - CC.ringRx - 20; q++) if (this.avoid.every(a => Math.abs(q - a) >= CC.keepClear)) free.push(q);
+    const x = free.length ? free[Math.floor(Math.random() * free.length)] : W / 2;
     const e = s.rockKit ? s.rockKit.rock() : null; // the cat sits on one of the game's own rocks
     const stone = e ? s.add.image(x, y, e.key, e.frame).setScale(CC.stoneScale).setFlipX(Math.random() < 0.5) : s.add.image(x, y, 'cat_stone').setScale(CC.scale);
     stone.setDepth(CC.stoneDepth); // the rock stays under the colour tint like the background; the cat, ring, glow and sparks are above it (so the tint does not dull them)
