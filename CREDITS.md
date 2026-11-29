@@ -15,7 +15,7 @@ The wisp, DungeonFont and meows are not on the in-game credits screen because th
   OpenGameArt: https://opengameart.org/node/86131
   Licence: CC BY 3.0 or later / OGA-BY 3.0 or later (texts in assets/witch). Changes: none (only the 24x32 sheets are used).
 - **Bat** sprites (assets/enemies/bat-S.png): Bat 1.3 by Svetlana Kushnariova and Jordan Irwin (same artists as the witch). OpenGameArt. Licence: CC BY 3.0 / OGA-BY 3.0, credit required (licence texts in assets/witch). Changes: only the purple bat, one row (the "south" row) cut out of the 48x64 sheet.
-- **Enemies Pack** (assets/enemies: dino-idle.png, vulture.png): by Luis Zuno (Ansimuz), CC0 (public domain). Changes: none.
+- **Enemies Pack** (assets/enemies: dino-idle.png, vulture.png, slime.png): by Luis Zuno (Ansimuz), CC0 (public domain). Changes: none.
 - **Phaser** 3.80.1 (lib/phaser.min.js): MIT licence, https://phaser.io
 - **Resurrected RPG** forest tileset (assets/forest: trees, bushes and the rocks cut from the props sheet): by Immunity, https://immunitys.itch.io/resurected-rpg-tile
   Licence (itch.io page): edit and use in personal and commercial projects, credit appreciated; no repackaging, redistribution or resale of the assets. Only the two images the game loads are in this repo (plants.png and a crop with just the rocks, rocks.png) (not the whole pack, no editor files).
@@ -49,5 +49,5 @@ The wisp, DungeonFont and meows are not on the in-game credits screen because th
 - **Flat parchment and scroll buttons** (assets/ui/regular-scroll-button*.png, ui-med-button*.png): made by Omri.
 - **Sounds, update 25 Nov** (picked by Omri): coin2, tap2 = Cosy UI Sound Pack free sampler by Leckie Pixel Studio (use in games; no re-sharing on their own). shoot2, enemy-die2 = Cartoon Sound Effects by Qvantor (CC0). box-open = Toolbox SFX Free, Arcade UI Forge. (coin, tap, shoot and rescue-a are no longer used.) meow-1, meow-2: two cat meows added by Omri; Omri confirmed they are free to use (source not recorded).
 - **Alagard** (assets/fonts/alagard.ttf): fantasy pixel font by Pix3M, https://opengameart.org/content/pixel-fonts-by-pix3m, listed there as CC-BY 3.0 (credit required; the download has no licence file). The text font of the game.
-- **Floating skull** (assets/enemies/skull.png, the swamp ring shooter): "Floating Skull Enemy" by Will Tice (unTied Games). Licence (assets/enemies/LICENSE-floating-skull.txt): use in free or paid games, credit required; the pack itself may not be shared except as part of a game. Changes: none (the sheet of colour style A).
+- **Floating skull** (assets/enemies/skull.png, the swamp ring shooter): "Floating Skull Enemy" by Will Tice (unTied Games). Licence (assets/enemies/LICENSE-floating-skull.txt): use in free or paid games, credit required; the pack itself may not be shared except as part of a game. Changes: none (the sheet of colour style A). Not in any wave since v1.9.228 (kept for later).
 - **Round enemy shot** (assets/shots/fox-ball-red.png): from the same shot sheet by FoX71 as the witch's shot; credit "FoX71" required. Changes: one shot (medium red ball) cut out of the sheet.

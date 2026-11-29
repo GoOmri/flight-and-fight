@@ -6,7 +6,7 @@ History is in NOTES.md. Where an older document disagrees with this file, THIS f
 Sizes: **S** = small (one sitting), **M** = medium, **L** = large (plan first, several steps).
 
 ## Where the game is today
-- 2 stages: Forest and Swamp. Each has its own 10 waves, difficulty and cat colours. Forest has 3 enemies (bat, ghost, fire wisp); the Swamp also has the floating skull (v1.9.227). The Swamp has no music of its own.
+- 2 stages: Forest and Swamp. Each has its own 10 waves, difficulty and cat colours. Forest has 3 enemies (bat, ghost, fire wisp); the Swamp has the slime (goo puddles) and the vulture too (v1.9.228). The Swamp has no music of its own.
 - Stages 3, 4, 5 are locked placeholders. They ask for 5, 8, 11 stars; the two stages give 8.
 - 4 stars per stage (cats, coins, all enemies, no hit). Shop (the cauldron): magnet, damage, fire speed, 10 levels each.
 - No boss, no spells. Saves live only in the browser.
@@ -37,16 +37,17 @@ Sizes: **S** = small (one sitting), **M** = medium, **L** = large (plan first, s
 - DONE (v1.9.226): swamp waves, swamp a bit harder (health x1.2, speed x1.1), own cat colours. Waits for Omri's phone check.
 - DONE (v1.9.227): after "swamp feels samey, too many come from the sides" (29 Nov): about 6 of the 10 waves now come from the top (columns, V shape, snake). Waits for Omri's phone check.
 - DONE (v1.9.227): swamp circle shooter = purple floating skull (Will Tice, credited). Comes down a bit, stops, bursts a ring of 10 big round shots (FoX71), goes back up. Taught alone in wave 3. Waits for Omri's phone check.
-- Omri, 29 Nov (after playing v1.9.227), waits for "go": swamp a bit too hard. Too many enemies and waves on top of each other; too many bats and repeats, wants another flying enemy; make the jump from the Forest smaller; the skull should be the first enemy; ghosts too fast. (Omri is well upgraded: enemies die quickly but the screen gets busy.)
-- IDEA (Omri, 29 Nov), being discussed, waits for "go": use the slime (Ansimuz, CC0) instead of the floating skull. It sits on the ground and scrolls with the stage, and spits a blob that becomes a puddle of green goo to steer around. One on the left, one on the right; a pair at once only sometimes (maybe once).
+- DONE (v1.9.228), from Omri's play of v1.9.227: calmer swamp (73 enemies instead of 127, at most about two groups at a time, the same enemy not twice in a row), smaller jump from the Forest (health x1.05, no extra speed), slower ghosts, vulture as second flyer. Waits for Omri's phone check.
+- DONE (v1.9.228): the slime replaces the floating skull (Omri, 29 Nov). Sits on the ground, lobs goo that becomes a puddle (green, red edge). Alone in wave 1; waves 5 and 8; one pair in wave 9. The skull art and code are kept, unused (idea: later stage or boss).
 - NEXT in this step: damage without a level cap and the new shop rows.
+- When damage has no level cap, enemies die even faster: check the swamp again then.
 - With it, the shop rows get rebuilt (see step 2): give the shop the same box spacing then.
 
 ### 4. New enemies, each with its own shot (M each)
 Decided 24 Nov, in this order. Each is taught alone in an easy wave first. Danger stays red, hit area small. The three basic enemies keep the red orb.
 1. Light Forest enemy: fast thin needle.
 2. Heavy Forest enemy: big slow orb that splits into 3.
-3. DONE (v1.9.227) Swamp enemy: circle shooter (purple skull). Replaced the curving spore (Omri, 29 Nov) and was built before 1 and 2.
+3. DONE (v1.9.228) Swamp enemy: the slime with goo puddles. (Replaced the curving spore, then the floating skull; built before 1 and 2.)
 - Swamp music: still wanted, not part of the circle shooter work.
 
 ### 4b. Swamp boss at the end of the stage (L, plan first)

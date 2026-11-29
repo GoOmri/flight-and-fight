@@ -36,7 +36,7 @@ const shine = own => ({ ...SHINE, ...own, glow: { ...SHINE.glow, ...(own.glowOve
 const BTN = { big: 96 /* the main action: Play, Continue, Restart at the end */, normal: 64 /* other picture buttons */, corner: 26 /* X and the pause button; the menu cog picture is 26.7 */ };
 
 export const CONFIG = {
-  version: "1.9.227", // bump on every push so the player/Omri can see the build
+  version: "1.9.228", // bump on every push so the player/Omri can see the build
   // Start menu (src/scenes/MenuScene.js). All sizes are logical px (game is 240x427).
   menu: {
     // UI palette (purple / pink / cyan / cream on dark; flat, no glow). Used by the menu, the end screen and the plates.
@@ -240,7 +240,8 @@ export const CONFIG = {
     zigzag:  { hp: 7, score: 20, coins: 2, coinSpread: 50, coinHop: 50 }, // tier 2
     shooter: { hp: 14, score: 50, coins: 4, coinSpread: 110, coinHop: 75 }, // tier 3
     skull:   { hp: 24, score: 60, coins: 4, coinSpread: 110, coinHop: 75 }, // swamp: comes down a bit and bursts a ring of shots
-    vulture: { hp: 10, score: 30, coins: 2, coinSpread: 50, coinHop: 50 }, // tier 2, not in any wave yet
+    slime:   { hp: 14, score: 50, coins: 4, coinSpread: 110, coinHop: 75 }, // swamp: sits on the ground and lobs goo
+    vulture: { hp: 10, score: 30, coins: 2, coinSpread: 50, coinHop: 50 }, // tier 2, swamp only: the second flyer
     poolSize: 40,
     hitFlashMs: 110,    // white flash of a hit enemy (ms)
     // Animated pictures. A type WITH an entry here uses its sheet (assets/enemies); a type WITHOUT one keeps its code-drawn picture (src/sprites.js).
@@ -256,8 +257,10 @@ export const CONFIG = {
     shooter: { file: 'wisp.png', frameW: 96, frameH: 96, frames: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], fps: 12, scale: 0.5, hitW: 44, hitH: 52, faceVelocity: false }, // fire wisp (10 frames of 96 px, drawn at half size)
       // Floating skull (Will Tice). The sheet is a 4x4 grid of 40 px cells with 2 px gaps; `frames` lists them in play order.
       skull:   { file: 'skull.png', frameW: 40, frameH: 40, spacing: 2, frames: [0, 1, 4, 5, 2, 8, 9, 6, 10, 3, 12, 13, 7, 14, 11, 15], fps: 10, scale: 1.25, hitW: 22, hitH: 24, faceVelocity: false },
-      // Vulture (not used in waves yet). Frames of vulture.png: 0 = folded, 1 = wings up, 2 = wings flat/low, 3 = half. Flap loop: up, half, low, half. (Cleanest guess; check it.)
-      vulture: { file: 'vulture.png', frameW: 39, frameH: 39, frames: [1, 3, 2, 3], fps: 8, scale: 0.8, hitW: 22, hitH: 22, faceVelocity: true }
+      // Slime (Ansimuz, the idle sheet, 8 frames). Faces left; the game flips it on the left side of the screen.
+      slime:   { file: 'slime.png', frameW: 41, frameH: 38, frames: [0, 1, 2, 3, 4, 5, 6, 7], fps: 8, scale: 1.25, hitW: 28, hitH: 24, faceVelocity: false },
+      // Vulture. Frames of vulture.png: 0 = folded, 1 = wings up, 2 = wings flat/low, 3 = half. Flap loop: up, half, low, half. (Cleanest guess; check it.)
+      vulture: { file: 'vulture.png', frameW: 39, frameH: 39, frames: [1, 3, 2, 3], fps: 8, scale: 1.2, hitW: 22, hitH: 22, faceVelocity: true }
     },
     haloTint: { weapon: 0x4f9bff, heart: 0xffc9e3 }, haloPx: 2, // outline thickness of a carrier in game px (4 shifted copies of its frame); weapon carriers are BLUE like the potion they carry
     // Soft aura behind every enemy (not bosses: an enemy type with noGlow: true has none): flat rings of one warm dark colour (rust-maroon, so it never reads as a red shot), alpha = strength,
@@ -309,7 +312,10 @@ export const CONFIG = {
   testing: { wave: 1, level: -1, god: 0 },
   // Difficulty dials (1 = normal). The tune panel (HARD tab) changes them. enemyHp / enemySpeed apply to enemies that spawn after the change; the rest apply at once.
   // How hard each stage is: multiplies enemy health and flying speed (on top of the dials below). Waves: src/waves.js (forest), src/waves-swamp.js (swamp).
-  stageDifficulty: { forest: { hp: 1, speed: 1 }, swamp: { hp: 1.2, speed: 1.1 } },
+  stageDifficulty: { forest: { hp: 1, speed: 1 }, swamp: { hp: 1.05, speed: 1 } },
+  // The slime's goo (src/goo.js): fly = seconds in the air, arc = how high it is lobbed, life / fadeS = how long a puddle stays and fades,
+  // rx / ry = half size of the puddle picture, hitRx / hitRy = the part that hurts (smaller = fairer), maxThrowY = no throws when the slime is lower than this.
+  goo: { lead: 12, /* lands this far above her */ fly: 1.0, arc: 50, life: 5, fadeS: 0.6, rx: 22, ry: 12, hitRx: 17, hitRy: 9, depth: 33.1, maxThrowY: 220 },
   difficulty: { enemyHp: 1, enemySpeed: 1, shotSpeed: 1, shotDelay: 1, myDamage: 1 }, // shotDelay: more = enemies shoot less often
   enemyBullet: { ball: { file: 'shots/fox-ball-red.png', scale: 1, hitSize: 6 }, /* the big round shot of the ring (FoX71) */ poolSize: 100, speed: 100, hitSize: 3, depth: 35, scale: 1.5, file: 'shots/orb-red.png' }, // the red orb of the "Shmup Shots, Explosions and Pickups 16x16" pack (16x16 drawn at 1.5x = 24 px, half of the 48 px it was shown at by mistake: the swell effect forced every shot to 3x). Remove `file` to get the code-drawn pink orb back (it then uses scale 2) // depth 35: above all effects (sparks 20, texts 30), below the HUD (50)
 
@@ -345,7 +351,7 @@ export const CONFIG = {
   // spread = how far the extra ones sit (px), gapMs = delay between them, fps = puff speed (usual 60), depth = above enemies (33.5),
   // under coins (34) and enemy shots (35). flashR / flashMs = white flash, bits* / gravity = falling sparks, ring* = our ring,
   // smoke* = lingering smoke, pool = most puffs at once.
-  boom: { kinds: ['grunt', 'zigzag', 'shooter', 'skull', 'vulture'], bigMul: 1.35, puffs: 3, mainScale: 1.6, sideScale: 1.1, coreScale: 0.8, spread: 14, gapMs: 70, fps: 40, depth: 33.6,
+  boom: { kinds: ['grunt', 'zigzag', 'shooter', 'skull', 'slime', 'vulture'], bigMul: 1.35, puffs: 3, mainScale: 1.6, sideScale: 1.1, coreScale: 0.8, spread: 14, gapMs: 70, fps: 40, depth: 33.6,
     flashR: 15, flashMs: 120, bits: 18, bitSpeed: 150, bitLife: 0.8, gravity: 260, ringScale: 2.2, ringMs: 300,
     smoke: 3, smokeR: 8, smokeDrift: 34, smokeMs: 900, pool: 16 },
   particles: { poolSize: 140, perExplosion: 8, speed: z(140), lifeMs: 450 },

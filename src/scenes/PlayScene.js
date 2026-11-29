@@ -6,6 +6,7 @@ import { CONFIG as C, z, hex, snap4 } from '../config.js';
 import { makeAllTextures, makeGoalIcons, loadGoalArt, goalScale, PX } from '../sprites.js';
 import { STAGE1 } from '../waves.js';
 import { STAGE2 } from '../waves-swamp.js';
+import { Goo } from '../goo.js';
 import { WaveRunner, initPath, followPath } from '../waves-runner.js';
 import { Cats, loadCatArt } from '../cats.js';
 import { Hud, FONT, FONT_TITLE, titleShadow, titleCase, fpx, drawPlate } from '../hud.js';
@@ -32,6 +33,7 @@ const DEATH_TINTS = {
   shooter: [0x8a1f6b, 0xe0369e, 0xffffff], // dino: magenta
   vulture: [0x8a5a2b, 0xc58f4f, 0xe0369e], // vulture: brown + pink
   skull: [0x5a2a8a, 0xc06bff, 0xffffff],   // floating skull: purple
+  slime: [0x2f7a1e, 0x6fd83a, 0xffffff],   // slime: green
   crate: [0xc58f4f, 0x8a5a2b, 0x8a93a6]    // chest: wood + steel
 };
 const WITCH_TINTS = [0xff7ad9, 0xb15bd6, 0xffffff], SHOT_TINTS = [0xffffff, 0x7fe0ff], TRAIL_TINTS = [0xff7ad9, 0xc89cff, 0xffffff];
@@ -587,6 +589,7 @@ export class PlayScene extends Phaser.Scene {
     this.bullets = mk('pbullet', C.bullet.poolSize);
     this.enemyBullets = mk('ebullet', C.enemyBullet.poolSize);
     this.enemies = mk('grunt', C.enemies.poolSize);
+    this.goo = new Goo(this); // the slime's blobs and puddles
     this.coins = mk('coin', C.coin.poolSize);
     if (this.shinePost) this.events.off('postupdate', this.shinePost); // (never call off() without the function: it would remove EVERY postupdate listener, physics included)
     // the shine follows its coin / potion / heart AFTER physics moved them (before, it was one frame behind: visible on fast coins)
@@ -964,6 +967,8 @@ export class PlayScene extends Phaser.Scene {
     if (this.over) { // game over: the world keeps scrolling, so chests (not pickups, not enemies) keep moving with it too
       const ground = this.bgF.scroll * this.cloudMul * dt;
       this.crates.children.iterate(c => { if (c && c.active) { c.y += ground; c.body.reset(c.x, c.y); } });
+      this.enemies.children.iterate(e => { if (e && e.active && e.ground) { e.y += ground; e.body.reset(e.x, e.y); } }); // the slime stays on its ground
+      this.goo.update(dt, ground);
       this.enemies.children.iterate(e => { if (e && e.active) this.decorEnemy(e, time); }); // outlines and flash copies keep following their enemies
       this.cats.update(dt); // cats and their rocks keep scrolling with the ground too (a cat that scrolls off now is not counted as lost)
       this.updateFx(dt); return;
@@ -976,6 +981,8 @@ export class PlayScene extends Phaser.Scene {
     this.runner.update(dt, this.enemyCount, this.hooks);
     this.cats.update(dt);
     this.updateEnemies(time, dt);
+    const feet = this.ship.body.center;
+    if (this.goo.update(dt, this.bgF.scroll * this.cloudMul * dt, feet.x, feet.y)) this.hurtPlayer();
     this.updateCrates(time, dt);
     this.updateCoins(dt);
     this.cullOffscreen(time);
@@ -999,6 +1006,7 @@ export class PlayScene extends Phaser.Scene {
     this.vx = this.vy = 0; this.recoil = 0;
     this.muzzle.forEach(m => m.setVisible(false));
     this.enemyBullets.children.iterate(b => { if (b && b.active) this.kill(b); }); // nothing can hit her now
+    this.goo.clear();
     this.ship.setAlpha(1).clearTint().setFrame(1).setAngle(0).setScale(C.ship.spriteScale);
   }
 
@@ -1120,10 +1128,12 @@ export class PlayScene extends Phaser.Scene {
       e.play('en_' + g.type + '_loop');
     } else e.anims.stop(); // pooled sprite may still hold an animation from an earlier life
     const hard = C.stageDifficulty[this.stageTheme];
-    initPath(e, cg.p, g.spd * hard.speed * C.difficulty.enemySpeed);
+    e.ground = g.type === 'slime'; e.squash = 0; // a ground enemy rides on the ground like a chest
+    initPath(e, cg.p, e.ground ? this.bgF.scroll : g.spd * hard.speed * C.difficulty.enemySpeed);
+    if (e.ground) e.setFlipX(cg.p.sx < W / 2); // look to the middle
     e.kind = g.type; e.hp = Math.max(1, Math.round(cfg.hp * hard.hp * C.difficulty.enemyHp)); e.flashUntil = 0; e.flashSpr = null; e.onScreen = false;
     e.fire = g.fire || null; e.armed = false; e.fireT = 0; e.volley = 0;
-    e.coin = g.type === 'shooter' || g.type === 'skull' || (g.coinEvery > 0 && (i + 1) % g.coinEvery === 0); // shooters always drop coins; how many is in config enemies
+    e.coin = g.type === 'shooter' || g.type === 'skull' || g.type === 'slime' || (g.coinEvery > 0 && (i + 1) % g.coinEvery === 0); // shooters always drop coins; how many is in config enemies
     e.wave = cg.w;
     e.drop = g.drop && i === g.n - 1 ? g.drop : null; // the last enemy of a marked group is the carrier
     e.halo = null; e.halos = null; e.glow = null;
@@ -1406,9 +1416,15 @@ export class PlayScene extends Phaser.Scene {
   updateEnemies(time, dt) {
     this.enemies.children.iterate(e => {
       if (!e || !e.active) return;
+      if (e.ground) e.spd = this.bgF.scroll * this.cloudMul; // exactly the ground's speed right now
       if (!this.kickMove(e, dt)) { this.enemyLost(e); return; } // flew away
       e.onScreen = this.inside(e);
-      if (e.fire && e.wait > 0 && e.onScreen) { // shooters fire only while stopped
+      if (e.ground) { // the squash after a throw
+        e.squash = Math.max(0, e.squash - dt * 4);
+        e.setScale(e.sp.scale * (1 + 0.25 * e.squash), e.sp.scale * (1 - 0.3 * e.squash));
+      }
+      const canFire = e.ground ? e.y < C.goo.maxThrowY && e.y < this.ship.y - 60 : e.wait > 0; // shooters fire only while stopped, the slime while it is high enough above her
+      if (e.fire && canFire && e.onScreen) {
         if (!e.armed) { e.armed = true; e.fireT = e.fire.first * C.difficulty.shotDelay; }
         e.fireT -= dt;
         if (e.fireT <= 0) { this.enemyShoot(e); e.fireT += e.fire.every * C.difficulty.shotDelay; }
@@ -1449,6 +1465,8 @@ export class PlayScene extends Phaser.Scene {
 
   enemyShoot(e) {
     const f = e.fire, n = f.shots;
+    if (f.goo) { const G = C.goo, ride = this.bgF.scroll * this.cloudMul * G.fly; // the mark rides on the ground: aim so it lands just ahead of her and then drifts into her
+      this.goo.spit(e.x, e.y - 8, this.ship.x, Math.max(20, this.ship.y - G.lead - ride)); e.squash = 1; return; }
     const ball = f.ball && this.textures.exists('eb_ball') ? C.enemyBullet.ball : null; // the big round shot
     const oy = f.ball ? 0 : 14; // a ring starts at the enemy's middle, other shots a bit below it
     let base = f.aim === 'player' ? Math.atan2(this.ship.y - (e.y + oy), this.ship.x - e.x) : Math.PI / 2;
@@ -1563,7 +1581,7 @@ export class PlayScene extends Phaser.Scene {
     e.hp -= dmg;
     sfx(e.hp > 0 ? 'enemyHit' : 'enemyDie');
     if (e.hp > 0) { if (flash) { e.flashUntil = this.time.now + C.enemies.hitFlashMs; if (e.sp) this.syncFlash(e); else e.setTintFill(0xffffff); } if (C.feel.hitKickPx > 0) e.kick = 1; return; } // white at once, not only on the next update
-    const big = e.kind === 'shooter' || e.kind === 'skull';
+    const big = e.kind === 'shooter' || e.kind === 'skull' || e.kind === 'slime';
     this.explode(e.x, e.y, big, DEATH_TINTS[e.kind], true, e.kind);
     this.pop(e.x, e.y - 6, '+' + C.enemies[e.kind].score);
     if (big) this.bigShake();

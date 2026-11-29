@@ -1537,3 +1537,8 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 - Swamp waves rewritten: columns, V shape, snake from the top; side patterns kept in waves 5, 7, 9, 10. Skull alone in wave 3, again in 7-10.
 - Enemy shot pool 30 -> 100. Credits updated (Will Tice, FoX71).
 - Checked in the browser (god mode): all 10 waves run to the end, the skull can be killed, forest still starts, no errors. NOT checked: fair and fun on the phone, phone speed with many shots.
+
+## 2026-11-29 v1.9.228: slime with goo, vulture, calmer swamp (branch swamp-slime)
+- New: slime (rides on the ground, lobs goo; src/goo.js, numbers in config goo) and the vulture as second flyer. The floating skull left the waves.
+- Swamp waves rewritten: 73 enemies (was 127), total health 551 (was 1025, forest 791). Health x1.05, speed x1. Coins about as before.
+- Checked in the browser: all 10 waves run to the end (god mode), goo hits a witch who stands still, game over, restart, forest. NOT checked: fair and fun on the phone; the swamp may now be too easy.
