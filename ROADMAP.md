@@ -39,6 +39,7 @@ Sizes: **S** = small (one sitting), **M** = medium, **L** = large (plan first, s
 - DONE (v1.9.227): swamp circle shooter = purple floating skull (Will Tice, credited). Comes down a bit, stops, bursts a ring of 10 big round shots (FoX71), goes back up. Taught alone in wave 3. Waits for Omri's phone check.
 - DONE (v1.9.228), from Omri's play of v1.9.227: calmer swamp (73 enemies instead of 127, at most about two groups at a time, the same enemy not twice in a row), smaller jump from the Forest (health x1.05, no extra speed), slower ghosts, vulture as second flyer. Waits for Omri's phone check.
 - DONE (v1.9.228): the slime replaces the floating skull (Omri, 29 Nov). Sits on the ground, lobs goo that becomes a puddle (green, red edge). Alone in wave 1; waves 5 and 8; one pair in wave 9. The skull art and code are kept, unused (idea: later stage or boss).
+- Omri, 29 Nov (after v1.9.228), not built yet, waits for "go": the vulture does not fit the swamp (said to bring back "the past": read as the bats, to confirm). Enemies crossing in one line are easy to pick off from one spot: more variety in the waves. Shop upgrades are too strong, everything dies fast: make each level weaker. Do the upgrades BEFORE more swamp tuning.
 - NEXT in this step: damage without a level cap and the new shop rows.
 - When damage has no level cap, enemies die even faster: check the swamp again then.
 - With it, the shop rows get rebuilt (see step 2): give the shop the same box spacing then.
