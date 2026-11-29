@@ -37,6 +37,7 @@ Sizes: **S** = small (one sitting), **M** = medium, **L** = large (plan first, s
 - DONE (v1.9.226): swamp waves, swamp a bit harder (health x1.2, speed x1.1), own cat colours. Waits for Omri's phone check.
 - DONE (v1.9.227): after "swamp feels samey, too many come from the sides" (29 Nov): about 6 of the 10 waves now come from the top (columns, V shape, snake). Waits for Omri's phone check.
 - DONE (v1.9.227): swamp circle shooter = purple floating skull (Will Tice, credited). Comes down a bit, stops, bursts a ring of 10 big round shots (FoX71), goes back up. Taught alone in wave 3. Waits for Omri's phone check.
+- Omri, 29 Nov (after playing v1.9.227), waits for "go": swamp a bit too hard. Too many enemies and waves on top of each other; too many bats and repeats, wants another flying enemy; make the jump from the Forest smaller; the skull should be the first enemy; ghosts too fast. (Omri is well upgraded: enemies die quickly but the screen gets busy.)
 - NEXT in this step: damage without a level cap and the new shop rows.
 - With it, the shop rows get rebuilt (see step 2): give the shop the same box spacing then.
 
