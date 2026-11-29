@@ -1547,3 +1547,9 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 - Shop: damage +5% per level (was +15%), fire time -1.5% per level (was -3.5%). Bought levels stay but are weaker; prices unchanged. Both stages are harder for an upgraded player.
 - Swamp: vultures out, bats and wisps in their place (86 enemies, coins 130). New DESIGN.md "Wave vocabulary"; moving pictures in art-packs/_tools/waves (local).
 - Checked in the browser: swamp runs to the end (god mode), upgrade values are 1.5 / 0.85. NOT checked: how strong it feels on the phone.
+
+## 2026-11-30 v1.9.230: zigzag bats, slime throws across, fewer potions (branch zigzag-bats)
+- Bats in a line fly 20 px left / right of it in turn (config enemies.batStagger), both stages.
+- Slime throws to the other side, 120 px lower than itself (config goo.farX, lower); puddles last 8 s.
+- No potion in waves 9 and 10; pickup.maxLevel 10 -> 8. Shop top: damage 1.5 -> 1.4, fire 0.85 -> 0.9. Fully upgraded: about 2.9x a fresh start (was 3.8x).
+- Checked in the browser: both stages run to the end (god mode), bats alternate, puddle lands across. NOT checked: difficulty on the phone.

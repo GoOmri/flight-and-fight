@@ -1128,6 +1128,7 @@ export class PlayScene extends Phaser.Scene {
       e.play('en_' + g.type + '_loop');
     } else e.anims.stop(); // pooled sprite may still hold an animation from an earlier life
     const hard = C.stageDifficulty[this.stageTheme];
+    e.side = g.type === 'grunt' && g.n > 1 ? (i % 2 ? 1 : -1) * C.enemies.batStagger : 0; e.nx = -1; e.ny = 0; // bats in a line: one left of it, the next right
     e.ground = g.type === 'slime'; e.squash = 0; // a ground enemy rides on the ground like a chest
     initPath(e, cg.p, e.ground ? this.bgF.scroll : g.spd * hard.speed * C.difficulty.enemySpeed);
     if (e.ground) e.setFlipX(cg.p.sx < W / 2); // look to the middle
@@ -1423,7 +1424,7 @@ export class PlayScene extends Phaser.Scene {
         e.squash = Math.max(0, e.squash - dt * 4);
         e.setScale(e.sp.scale * (1 + 0.25 * e.squash), e.sp.scale * (1 - 0.3 * e.squash));
       }
-      const canFire = e.ground ? e.y < C.goo.maxThrowY && e.y < this.ship.y - 60 : e.wait > 0; // shooters fire only while stopped, the slime while it is high enough above her
+      const canFire = e.ground ? e.y < C.goo.maxThrowY : e.wait > 0; // shooters fire only while stopped, the slime while it is high enough above her
       if (e.fire && canFire && e.onScreen) {
         if (!e.armed) { e.armed = true; e.fireT = e.fire.first * C.difficulty.shotDelay; }
         e.fireT -= dt;
@@ -1441,11 +1442,19 @@ export class PlayScene extends Phaser.Scene {
   kickMove(o, dt) {
     const F = C.feel;
     o.x -= o.ox; o.y -= o.oy;
+    const px = o.x, py = o.y;
     const ok = followPath(o, dt);
+    let sx = 0, sy = 0;
+    if (o.side) { // beside its path, at a right angle to where it is going
+      const dx = o.x - px, dy = o.y - py, d = Math.hypot(dx, dy);
+      if (d > 0.01) { o.nx = -dy / d; o.ny = dx / d; }
+      sx = o.nx * o.side; sy = o.ny * o.side;
+    }
     if (o.kick > 0 && ok) {
       o.kick = Math.max(0, o.kick - dt * 1000 / F.hitKickMs);
       o.ox = (Math.random() - 0.5) * F.hitKickPx * o.kick; o.oy = -F.hitKickPx * o.kick;
     } else { o.ox = 0; o.oy = 0; }
+    o.ox += sx; o.oy += sy;
     o.x += o.ox; o.y += o.oy;
     return ok;
   }
@@ -1465,8 +1474,8 @@ export class PlayScene extends Phaser.Scene {
 
   enemyShoot(e) {
     const f = e.fire, n = f.shots;
-    if (f.goo) { const G = C.goo, ride = this.bgF.scroll * this.cloudMul * G.fly; // the mark rides on the ground: aim so it lands just ahead of her and then drifts into her
-      this.goo.spit(e.x, e.y - 8, this.ship.x, Math.max(20, this.ship.y - G.lead - ride)); e.squash = 1; return; }
+    if (f.goo) { const G = C.goo; // not at her: across to the other side and a bit lower, where the puddle stays as an obstacle
+      this.goo.spit(e.x, e.y - 8, e.x < W / 2 ? W - G.farX : G.farX, e.y + G.lower); e.squash = 1; return; }
     const ball = f.ball && this.textures.exists('eb_ball') ? C.enemyBullet.ball : null; // the big round shot
     const oy = f.ball ? 0 : 14; // a ring starts at the enemy's middle, other shots a bit below it
     let base = f.aim === 'player' ? Math.atan2(this.ship.y - (e.y + oy), this.ship.x - e.x) : Math.PI / 2;

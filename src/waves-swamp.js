@@ -75,7 +75,7 @@ export const STAGE2 = [
     groups: [
       slime(RIGHT, 0, { drop: 'heart' }),
       slime(LEFT, 2.5),
-      { type: 'grunt', n: 6, gap: 0.5, at: 8.0, spd: 100, path: SWOOP, coinEvery: 2, drop: 'weapon' }
+      { type: 'grunt', n: 6, gap: 0.5, at: 8.0, spd: 100, path: SWOOP, coinEvery: 2 }
     ]
   },
   { // 10 Last rush, one thing after another (crate 3 falls during the calm before it)
@@ -85,7 +85,7 @@ export const STAGE2 = [
       ...VEE(3.0),
       SIDE(7.0), SIDE(8.5, { mirror: true }),
       SNAKE(12.0, 6),
-      COLUMN(60, 16.0), COLUMN(180, 16.0, 4, { drop: 'weapon' })
+      COLUMN(60, 16.0), COLUMN(180, 16.0, 4)
     ],
     crate: { at: 'clear', spd: 40, path: [['L', 120, -20], ['L', 120, 447]], hp: 10, coins: 10 }
   }
