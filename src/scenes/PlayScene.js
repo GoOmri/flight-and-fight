@@ -5,6 +5,7 @@ import { drawVolBar, volFrom, volHit, VOL_W } from '../volbar.js';
 import { CONFIG as C, z, hex, snap4 } from '../config.js';
 import { makeAllTextures, makeGoalIcons, loadGoalArt, goalScale, PX } from '../sprites.js';
 import { STAGE1 } from '../waves.js';
+import { STAGE2 } from '../waves-swamp.js';
 import { WaveRunner, initPath, followPath } from '../waves-runner.js';
 import { Cats, loadCatArt } from '../cats.js';
 import { Hud, FONT, FONT_TITLE, titleShadow, titleCase, fpx, drawPlate } from '../hud.js';
@@ -42,6 +43,7 @@ export class PlayScene extends Phaser.Scene {
     this.startData = data && data.theme ? { theme: data.theme } : undefined; // passed again on restart
     this.bg = bgName(this.startData && this.startData.theme);
     this.stageTheme = this.bg === 'swamp' ? 'swamp' : 'forest'; // which saved medals / best score belong to this run
+    this.stageWaves = this.stageTheme === 'swamp' ? STAGE2 : STAGE1; // every stage has its own wave list
   }
 
   // Loads the witch sheet (assets/witch, art by Svetlana Kushnariova and Jordan Irwin, see CREDITS.md).
@@ -122,9 +124,9 @@ export class PlayScene extends Phaser.Scene {
     // Debug helpers (type them after the web address): ?wave=N starts the stage at wave N (1-10); ?god=1 = no damage (hits still counted).
     const q = new URLSearchParams(window.location.search);
     this.god = q.get('god') === '1';
-    const startWave = Phaser.Math.Clamp(parseInt(q.get('wave'), 10) || C.testing.wave, 1, STAGE1.length) - 1; // ?wave=N, or the tune panel's TEST tab
+    const startWave = Phaser.Math.Clamp(parseInt(q.get('wave'), 10) || C.testing.wave, 1, this.stageWaves.length) - 1; // ?wave=N, or the tune panel's TEST tab
     this.weaponLevel = C.testing.level >= 0 ? Math.min(C.pickup.maxLevel, C.testing.level) : Math.min(C.pickup.maxLevel, startWave); // wave=N starts with weapon level N-1 so later waves can be tried fairly
-    this.runner = new WaveRunner(STAGE1, startWave, C.stage.firstWaveDelay);
+    this.runner = new WaveRunner(this.stageWaves, startWave, C.stage.firstWaveDelay);
     this.hooks = { enemy: (cg, i) => { if (this.cats) this.cats.onWave(cg.w); this.spawnEnemy(cg, i); }, // a cat appears when the first enemy of its wave spawns
        crate: cc => this.spawnCrate(cc) };
     this.enemyCount = 0;  // enemies alive now
@@ -139,7 +141,7 @@ export class PlayScene extends Phaser.Scene {
     this.makeLanterns();
     this.makePools();
     this.makeShip();
-    const waveTotals = STAGE1.map(w => w.groups.reduce((n, g) => n + g.n, 0));
+    const waveTotals = this.stageWaves.map(w => w.groups.reduce((n, g) => n + g.n, 0));
     this.goalKeys = goalsOf(this.stageTheme).filter(k => k !== 'cats' || C.cats.atWave.some(w => w >= startWave)); // the goals (stars) of this stage (a run that starts late, by the tune jump, has no cats)
     this.medals = new Medals(waveTotals.slice(startWave).reduce((a, b) => a + b, 0), this.goalKeys);
     makeGoalIcons(this); // goal pictures (after the coin and heart sheets are loaded)
@@ -586,7 +588,8 @@ export class PlayScene extends Phaser.Scene {
     this.coins = mk('coin', C.coin.poolSize);
     if (this.shinePost) this.events.off('postupdate', this.shinePost); // (never call off() without the function: it would remove EVERY postupdate listener, physics included)
     // the shine follows its coin / potion / heart AFTER physics moved them (before, it was one frame behind: visible on fast coins)
-    this.shinePost = () => { if (!this.coins) return; const t = this.time.now; this.updateShine(t); this.updateHeartShine(t); };
+    // no children = the groups of the last run, while the next stage still loads (this crashed: swamp, menu, forest)
+    this.shinePost = () => { if (!this.coins || !this.coins.children) return; const t = this.time.now; this.updateShine(t); this.updateHeartShine(t); };
     this.events.on('postupdate', this.shinePost);
     this.shinePools = { coin: [], heart: [], potion: [] }; this.heartShineSp = null; // beams + glow + twinkle for every drop, made on demand
     this.crates = mk('crate', C.crate.poolSize);
@@ -1114,8 +1117,9 @@ export class PlayScene extends Phaser.Scene {
       e.body.setSize(sp.hitW, sp.hitH);
       e.play('en_' + g.type + '_loop');
     } else e.anims.stop(); // pooled sprite may still hold an animation from an earlier life
-    initPath(e, cg.p, g.spd * C.difficulty.enemySpeed);
-    e.kind = g.type; e.hp = Math.max(1, Math.round(cfg.hp * C.difficulty.enemyHp)); e.flashUntil = 0; e.flashSpr = null; e.onScreen = false;
+    const hard = C.stageDifficulty[this.stageTheme];
+    initPath(e, cg.p, g.spd * hard.speed * C.difficulty.enemySpeed);
+    e.kind = g.type; e.hp = Math.max(1, Math.round(cfg.hp * hard.hp * C.difficulty.enemyHp)); e.flashUntil = 0; e.flashSpr = null; e.onScreen = false;
     e.fire = g.fire || null; e.armed = false; e.fireT = 0;
     e.coin = g.type === 'shooter' || (g.coinEvery > 0 && (i + 1) % g.coinEvery === 0); // shooters always drop coins; how many is in config enemies
     e.wave = cg.w;

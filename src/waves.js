@@ -1,4 +1,4 @@
-// Stage 1 wave DATA only (see DESIGN.md "Stage 1 waves"). Positions are logical px on the 240x427 screen.
+// Stage 1 (Forest) wave DATA only; the swamp has its own list in waves-swamp.js (see DESIGN.md "Stage 1 waves"). Positions are logical px on the 240x427 screen.
 // The code that runs this data is src/waves-runner.js. Change numbers here to tune the stage.
 //
 // Wave:  { start:{after:'clear'|'spawnEnd', delay:s}, groups:[...], crate? }
