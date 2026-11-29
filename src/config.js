@@ -36,7 +36,7 @@ const shine = own => ({ ...SHINE, ...own, glow: { ...SHINE.glow, ...(own.glowOve
 const BTN = { big: 96 /* the main action: Play, Continue, Restart at the end */, normal: 64 /* other picture buttons */, corner: 26 /* X and the pause button; the menu cog picture is 26.7 */ };
 
 export const CONFIG = {
-  version: "1.9.233", // bump on every push so the player/Omri can see the build
+  version: "1.9.234", // bump on every push so the player/Omri can see the build
   // Start menu (src/scenes/MenuScene.js). All sizes are logical px (game is 240x427).
   menu: {
     // UI palette (purple / pink / cyan / cream on dark; flat, no glow). Used by the menu, the end screen and the plates.
@@ -61,6 +61,8 @@ export const CONFIG = {
     // Stage path (the main menu): a line up the middle, a bubble left or right of it. nodes go from the LOWEST stage up (stage 1 first); bubble i sits step px above the one below,
     // starting at bottomCy. A node with locked: true is faded, says SOON and takes no taps. With more nodes than fit the path scrolls (drag up / down, mouse wheel): topStop = where the highest bubble
     // stops, friction = how fast it stops gliding. Bubbles and line fade out below fadeStart (to nothing at lineBottom = about the witch's hat) and at the top (fadeTop px / fadeTopBubble px).
+    openAllStages: true, // TESTING (Omri, 30 Nov: no players yet): every built stage is open. Set false before release, then stars open them again.
+
     path: { x: 120, lineColor: 0xf2b632, lineW: 4, lineTop: 0, lineBottom: 258, fadeStart: 226, fadeTop: 6, fadeTopBubble: 14, viewBottom: 250, gap: 8, bubbleW: 100, bubbleH: 68,
       lookAhead: 3, overMax: 40, step: 71, bottomCy: 192, topStop: 50, friction: 4, nodes: [
       { theme: 'forest', name: 'Forest', side: 'L' },

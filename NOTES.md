@@ -1568,3 +1568,7 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 ## 2026-11-30 v1.9.233: test panel gets +5000 coins and All stages (branch test-coins-unlock)
 - Test panel (5 taps on the version number, then Tune inside a stage): new "+5000 coins" and "All stages: on/off" (counts only while the panel is on; takes effect when the menu is next shown). "Reset all" was already there.
 - Checked in the browser: coins added, Swamp opens with the switch on, locked again with the panel off, reset clears coins and keeps the switch.
+
+## 2026-11-30 v1.9.234: all stages open while testing (branch open-stages)
+- config menu.openAllStages: true. Stage 3 (not built) stays shut. The "All stages" switch of v1.9.233 is removed. Set false before release.
+- Checked in the browser with an empty save: Forest and Swamp open.

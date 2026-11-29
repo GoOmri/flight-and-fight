@@ -1,7 +1,7 @@
 // The test panel (phone friendly). Only exists when it is switched on: 5 taps on the version number in the menu, or ?tune=1 in the
 // web address. A small button sits under the hearts; a tap opens the panel and PAUSES the game.
-// Kept small on purpose (Omri, 2026-11-27): jump to a wave, no damage, finish / lose the run, reset all progress, +5000 coins,
-// open all stages. Balance numbers are changed in src/config.js.
+// Kept small on purpose (Omri, 2026-11-27): jump to a wave, no damage, finish / lose the run, reset all progress, +5000 coins.
+// Balance numbers are changed in src/config.js.
 import { CONFIG as C, hex } from './config.js';
 import { FONT } from './hud.js';
 import { addBank, resetBank, resetUpgrades } from './bank.js';
@@ -32,12 +32,6 @@ export function tuneEnabled() {
     return t === '1' || (t !== '0' && localStorage.getItem('ff_tune') === '1');
   } catch (e) { return new URLSearchParams(window.location.search).get('tune') === '1'; }
 }
-// "Open all stages": remembered, and only counts while the test panel is on, so a normal player is never affected.
-const UNLOCK = 'ff_unlock';
-const unlockChosen = () => { try { return localStorage.getItem(UNLOCK) === '1'; } catch (e) { return false; } };
-export const stagesUnlocked = () => tuneEnabled() && unlockChosen();
-function toggleUnlock() { try { if (unlockChosen()) localStorage.removeItem(UNLOCK); else localStorage.setItem(UNLOCK, '1'); } catch (e) { /* not saved */ } }
-
 export function toggleTune() {
   try { const on = localStorage.getItem('ff_tune') === '1'; if (on) localStorage.removeItem('ff_tune'); else localStorage.setItem('ff_tune', '1'); return !on; } catch (e) { return false; }
 }
@@ -114,9 +108,8 @@ export class Tune {
     button(x2, y1, CHEAT.w, CHEAT.h, 'Lose now', () => this.endRun(false));
     button(x1, y2, CHEAT.w, CHEAT.h, 'Restart stage', () => this.restart());
     button(x2, y2, CHEAT.w, CHEAT.h, sure ? 'Sure? Tap again' : 'Reset all', () => this.resetAll(), sure ? P.pink : P.purple);
-    const y3 = y2 + CHEAT.h + CHEAT.gap, open = unlockChosen();
+    const y3 = y2 + CHEAT.h + CHEAT.gap;
     button(x1, y3, CHEAT.w, CHEAT.h, '+5000 coins', () => { addBank(5000); this.scene.refreshBank(); });
-    button(x2, y3, CHEAT.w, CHEAT.h, open ? 'All stages: on' : 'All stages: off', () => { toggleUnlock(); this.draw(); }, open ? P.pink : P.purple);
   }
 
   toggle() {
