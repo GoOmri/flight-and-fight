@@ -36,7 +36,7 @@ const shine = own => ({ ...SHINE, ...own, glow: { ...SHINE.glow, ...(own.glowOve
 const BTN = { big: 96 /* the main action: Play, Continue, Restart at the end */, normal: 64 /* other picture buttons */, corner: 26 /* X and the pause button; the menu cog picture is 26.7 */ };
 
 export const CONFIG = {
-  version: "1.9.228", // bump on every push so the player/Omri can see the build
+  version: "1.9.229", // bump on every push so the player/Omri can see the build
   // Start menu (src/scenes/MenuScene.js). All sizes are logical px (game is 240x427).
   menu: {
     // UI palette (purple / pink / cyan / cream on dark; flat, no glow). Used by the menu, the end screen and the plates.
@@ -95,13 +95,13 @@ export const CONFIG = {
   // upgrades = ONE list, one row each in the shop: id (saved name, never change it), name, prices (price of level 1, 2, ... ; the number of prices = the top level),
   // top = the value at the top level. Level 0 is the game's normal number; the levels between go in even steps.
   // magnet: pull radius, from feel.magnetRadius (34) at level 0 to top (100).
-  // damage: shot damage multiplier, x1 at level 0 to x top (2.5 = +15% per level). fire: time between shots multiplier, x1 to x top (0.65 = 3.5% less per level).
+  // damage: shot damage multiplier, x1 at level 0 to x top (1.5 = +5% per level). fire: time between shots multiplier, x1 to x top (0.85 = 1.5% less per level).
   // Both multiply with the green potion levels of the stage (weaponLevels).
   shop: {
     upgrades: [
       { id: 'magnet', name: 'Magnet', prices: [30, 45, 60, 80, 105, 135, 170, 210, 260, 320], top: 100 },
-      { id: 'damage', name: 'Damage', prices: [30, 45, 60, 80, 105, 135, 170, 210, 260, 320], top: 2.5 },
-      { id: 'fire', name: 'Fire speed', prices: [30, 45, 60, 80, 105, 135, 170, 210, 260, 320], top: 0.65 }
+      { id: 'damage', name: 'Damage', prices: [30, 45, 60, 80, 105, 135, 170, 210, 260, 320], top: 1.5 },
+      { id: 'fire', name: 'Fire speed', prices: [30, 45, 60, 80, 105, 135, 170, 210, 260, 320], top: 0.85 }
     ],
     buyGapMs: 450, // after a purchase, BUY ignores taps this long (a double tap buys only once)
     button: { x: 178, y: 365, w: 60, h: 62 }, // touch area of the cauldron (with SHOP on it) on the menu (keep it clear of UPDATE and the version text)

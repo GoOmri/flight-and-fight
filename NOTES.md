@@ -1542,3 +1542,8 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 - New: slime (rides on the ground, lobs goo; src/goo.js, numbers in config goo) and the vulture as second flyer. The floating skull left the waves.
 - Swamp waves rewritten: 73 enemies (was 127), total health 551 (was 1025, forest 791). Health x1.05, speed x1. Coins about as before.
 - Checked in the browser: all 10 waves run to the end (god mode), goo hits a witch who stands still, game over, restart, forest. NOT checked: fair and fun on the phone; the swamp may now be too easy.
+
+## 2026-11-29 v1.9.229: weaker shop upgrades, bats back, wave vocabulary (branch weaker-upgrades)
+- Shop: damage +5% per level (was +15%), fire time -1.5% per level (was -3.5%). Bought levels stay but are weaker; prices unchanged. Both stages are harder for an upgraded player.
+- Swamp: vultures out, bats and wisps in their place (86 enemies, coins 130). New DESIGN.md "Wave vocabulary"; moving pictures in art-packs/_tools/waves (local).
+- Checked in the browser: swamp runs to the end (god mode), upgrade values are 1.5 / 0.85. NOT checked: how strong it feels on the phone.

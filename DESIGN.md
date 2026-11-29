@@ -22,6 +22,28 @@ Colour rules (already in src/sprites.js): player bullets are a cyan-white bolt, 
 **Controls**
 - Relative drag by default: touch anywhere, she moves by the finger's movement. Soft walls. Mouse on a computer.
 
+## Wave vocabulary (agreed names, started 29 Nov 2026)
+Use these names when talking about waves. A stage mixes them; the same shape or enemy does not come twice in a row.
+Moving pictures: art-packs/_tools/waves/index.html (local, opens while the preview server runs). Add new shapes here AND there.
+
+| Name | What it does | In |
+|---|---|---|
+| **Column** | straight down in a line | Swamp |
+| **V** | five in a V, straight down | Swamp |
+| **Snake** | one behind another, weaving down the middle | Swamp |
+| **S dive** | down in an S curve on one side | both |
+| **Side sweep** | a line crosses from the upper right or left. KEEP these in the mix (Omri, 29 Nov) | both |
+| **Take turns** | a side sweep from one side, then from the other | both |
+| **Swoop** | dips down, curves and leaves upward on the other side | Swamp |
+| **Big arc** | a wide curve down and out the other side | built, not used now |
+| **Horseshoe** | comes up from below, over the top and back down | Forest |
+| **Loop** | flies a loop, then leaves sideways | Forest |
+| **Stop-and-shoot** | comes in, stops, shoots, leaves | both |
+| **Ground** | rides on the ground with the stage (slime) | Swamp |
+| Own lanes (idea) | arrive spread out, not behind each other | not built |
+| Split (idea) | come down the middle, then peel left and right | not built |
+| Dive at you (idea) | swoop at where the witch is | not built |
+
 ---
 
 ## World guide (theme: a cute witch on a broom)
