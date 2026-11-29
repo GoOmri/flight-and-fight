@@ -1128,7 +1128,7 @@ export class PlayScene extends Phaser.Scene {
       e.play('en_' + g.type + '_loop');
     } else e.anims.stop(); // pooled sprite may still hold an animation from an earlier life
     const hard = C.stageDifficulty[this.stageTheme];
-    e.side = g.type === 'grunt' && g.n > 1 ? (i % 2 ? 1 : -1) * C.enemies.batStagger : 0; e.nx = -1; e.ny = 0; // bats in a line: one left of it, the next right
+    e.side = g.type === 'grunt' && g.n > 1 ? (i % 2 ? 1 : -1) * C.stageDifficulty[this.stageTheme].batStagger : 0; e.nx = -1; e.ny = 0; // bats in a line: one left of it, the next right
     e.ground = g.type === 'slime'; e.squash = 0; // a ground enemy rides on the ground like a chest
     initPath(e, cg.p, e.ground ? this.bgF.scroll : g.spd * hard.speed * C.difficulty.enemySpeed);
     if (e.ground) e.setFlipX(cg.p.sx < W / 2); // look to the middle
