@@ -1564,3 +1564,7 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 - Boxes are drawn above the colour wash with a gold glow and rising sparks (config crate.glow); coloured pieces burst when opened.
 - Menu tilt: follows slowly (menu.tilt.ease), sensor flips and big leaps ignored (menu.tilt.jump).
 - Checked in the browser (canvas): coins wait then are taken, glow and pieces show, tilt values stay smooth across a flip. NOT checked: tilt and box look on the phone.
+
+## 2026-11-30 v1.9.233: test panel gets +5000 coins and All stages (branch test-coins-unlock)
+- Test panel (5 taps on the version number, then Tune inside a stage): new "+5000 coins" and "All stages: on/off" (counts only while the panel is on; takes effect when the menu is next shown). "Reset all" was already there.
+- Checked in the browser: coins added, Swamp opens with the switch on, locked again with the panel off, reset clears coins and keeps the switch.
