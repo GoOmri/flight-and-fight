@@ -34,6 +34,8 @@ Sizes: **S** = small (one sitting), **M** = medium, **L** = large (plan first, s
 ### 3. Give each stage its own wave list (S-M)
 - Needed **before** new enemies or Stage 3: today a change to the Forest waves also changes the Swamp.
 - Includes a difficulty setting per stage.
+- DECIDED (Omri, 29 Nov): swamp waves enter from the top or upper sides (mostly top right) and cross over, not from the bottom. All six patterns: diagonal, swoop, take turns (right then left), big arc, S dive, stop-shoot-leave.
+- DECIDED (29 Nov): swamp is a bit harder than the forest. Build waves and difficulty first; damage cap and shop rows right after. Waits for Omri's "go".
 - With it, the shop rows get rebuilt (see step 2): give the shop the same box spacing then.
 
 ### 4. New enemies, each with its own shot (M each)
