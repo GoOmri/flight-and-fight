@@ -7,7 +7,7 @@ import { FONT, FONT_TITLE, FONT_MONO, titleShadow, titleCase, fpx, drawPlate } f
 import { goalsOf, loadMedals, loadBest, totalStars, isCleared } from '../medals.js';
 import { loadBank, loadLevel, nextPrice, buyUpgrade, canBuyAny } from '../bank.js';
 import { latestVersion, refreshFiles } from '../update.js';
-import { toggleTune } from '../tune.js';
+import { toggleTune, stagesUnlocked } from '../tune.js';
 import { CREDITS } from '../credits.js';
 
 const W = C.game.width, H = C.game.height, R = C.game.render;
@@ -57,7 +57,8 @@ export class MenuScene extends Phaser.Scene {
 
     // ---- the path: a line up the middle, bubbles left and right of it. Stage 1 is at the bottom; with more stages than fit, drag up / down to scroll (applyScroll).
     const PA = M.path, bw = PA.bubbleW, bh = PA.bubbleH, stars = totalStars();
-    const nodes = PA.nodes.map((nd, i) => ({ ...nd, locked: !!nd.locked || stars < (nd.need || 0), named: i === 0 || isCleared(PA.nodes[i - 1].theme) })); // a stage shows its name once the stage before it was finished (before that: ???) // a stage opens when the stars of all stages together reach its need
+    const allOpen = stagesUnlocked(); // test panel: "All stages: on" (a stage that is not built yet stays shut)
+    const nodes = PA.nodes.map((nd, i) => ({ ...nd, locked: !!nd.locked || (!allOpen && stars < (nd.need || 0)), named: i === 0 || allOpen || isCleared(PA.nodes[i - 1].theme) })); // a stage shows its name once the stage before it was finished (before that: ???) // a stage opens when the stars of all stages together reach its need
     const lastOpen = nodes.reduce((m, nd, i) => (nd.locked ? m : i), 0), farthest = Math.min(nodes.length - 1, lastOpen + PA.lookAhead); // a player can look PA.lookAhead stages beyond the highest open one, no further
     this.scrollMax = Math.max(0, PA.topStop - (PA.bottomCy - farthest * PA.step)); // how far the path can be pulled down (0 = everything fits, no scrolling)
     this.scroll = 0; this.scrollV = 0; this.drag = null;

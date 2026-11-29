@@ -43,7 +43,7 @@ Sizes: **S** = small (one sitting), **M** = medium, **L** = large (plan first, s
 - DONE (v1.9.230), Omri 29 Nov ("still a little too easy"): bats in a line fly left and right in turn (both stages); the slime throws to the other side, lower, not at her; no potion in waves 9-10 (level bar now 8); shop weaker again (damage top x1.4, fire x0.9). Waits for Omri's phone check.
 - DONE (v1.9.231), Omri 30 Nov: the Forest keeps straight bat lines (zigzag lines are Swamp only); cats no longer appear in a slime's lane.
 - DONE (v1.9.232), Omri 30 Nov: coins from cats and boxes wait 0.6 s before pickup; boxes glow and sparkle, coloured pieces when opened; menu tilt follows slowly, no jump. Waits for phone check.
-- OPEN (Omri, 30 Nov): is the difficulty too hard for a NEW player? Omri is well upgraded. Proposal: a "new player" switch in the test panel (ignores bought upgrades). Do not retune before it is tried.
+- OPEN (Omri, 30 Nov): is the difficulty too hard for a NEW player? DONE (v1.9.233) the tools to try it: test panel has Reset all, +5000 coins and "All stages: on/off" (Omri said no to a "new player" switch). Do not retune before Omri has played from a reset.
 - Still open (M): more wave variety. Ideas: Own lanes, Split, Dive at you (show Omri the moving pictures first).
 - NEXT in this step: damage without a level cap and the new shop rows.
 - When damage has no level cap, enemies die even faster: check the swamp again then.
