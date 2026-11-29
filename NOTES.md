@@ -1531,3 +1531,9 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 - Cats: forest = ginger, grey tabby, fluffy white; swamp = Siamese, black, sphynx.
 - Fixed an old crash: swamp, back to menu, then forest (the coin shine ran on the old stage's groups while loading).
 - Checked in the browser with god mode: all 10 swamp waves run to the end. NOT checked: whether it is fun and fair on the phone.
+
+## 2026-11-29 v1.9.227: floating skull and more waves from the top (branch swamp-skull)
+- New swamp enemy: purple floating skull (health 24, x1.2 in the swamp). Comes down, stops, bursts rings of 10 big round shots (every second ring turned), goes back up. New files: assets/enemies/skull.png, assets/shots/fox-ball-red.png.
+- Swamp waves rewritten: columns, V shape, snake from the top; side patterns kept in waves 5, 7, 9, 10. Skull alone in wave 3, again in 7-10.
+- Enemy shot pool 30 -> 100. Credits updated (Will Tice, FoX71).
+- Checked in the browser (god mode): all 10 waves run to the end, the skull can be killed, forest still starts, no errors. NOT checked: fair and fun on the phone, phone speed with many shots.

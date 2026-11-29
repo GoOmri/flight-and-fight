@@ -31,6 +31,7 @@ const DEATH_TINTS = {
   zigzag: [0xc9c3e8, 0xffffff, 0xd98fb8],  // ghost: lavender
   shooter: [0x8a1f6b, 0xe0369e, 0xffffff], // dino: magenta
   vulture: [0x8a5a2b, 0xc58f4f, 0xe0369e], // vulture: brown + pink
+  skull: [0x5a2a8a, 0xc06bff, 0xffffff],   // floating skull: purple
   crate: [0xc58f4f, 0x8a5a2b, 0x8a93a6]    // chest: wood + steel
 };
 const WITCH_TINTS = [0xff7ad9, 0xb15bd6, 0xffffff], SHOT_TINTS = [0xffffff, 0x7fe0ff], TRAIL_TINTS = [0xff7ad9, 0xc89cff, 0xffffff];
@@ -50,7 +51,7 @@ export class PlayScene extends Phaser.Scene {
   preload() {
     const w = new URLSearchParams(window.location.search).get('witch') === '1' ? 1 : (new URLSearchParams(window.location.search).get('witch') === '2' ? 2 : C.ship.witch);
     const SP = C.enemies.sprites; // animated enemy sheets (assets/enemies); types without an entry keep the code-drawn picture
-    for (const t in SP) this.load.spritesheet('en_' + t, 'assets/enemies/' + SP[t].file, { frameWidth: SP[t].frameW, frameHeight: SP[t].frameH });
+    for (const t in SP) this.load.spritesheet('en_' + t, 'assets/enemies/' + SP[t].file, { frameWidth: SP[t].frameW, frameHeight: SP[t].frameH, spacing: SP[t].spacing || 0 });
     this.load.spritesheet('witch', 'assets/witch/witch-' + w + '.png', { frameWidth: 24, frameHeight: 32 });
     loadCatArt(this, C.version); // the cats (assets/cats)
     loadGoalArt(this, C.version); // goal icons and the star (the menu loads them too)
@@ -69,6 +70,7 @@ export class PlayScene extends Phaser.Scene {
     if (K.stunned) strip('sp_stunned', K.stunned);
     if (C.bullet.fire) strip('sp_fire', C.bullet.fire);
     if (C.enemyBullet.file) this.load.image('eb_pic', 'assets/' + C.enemyBullet.file); // enemy shot picture (shmup pack, capttainjack); without it the code-drawn orb is used
+    if (C.enemyBullet.ball) this.load.image('eb_ball', 'assets/' + C.enemyBullet.ball.file); // the ring shooter's shot
     const LN = this.bg === 'swamp' ? C.background.swamp.lanterns : null; // swamp lanterns (8-frame strips, see makeLanterns)
     if (LN) LN.files.forEach((f, i) => this.load.spritesheet('lan_' + i, 'assets/swamp/' + f.file + '.png', { frameWidth: f.w, frameHeight: f.h }));
     if (this.bg === 'swamp') { // swamp pictures (assets/swamp, pack "Murky Swamp", see CREDITS.md): only the ones listed in config are loaded
@@ -1120,8 +1122,8 @@ export class PlayScene extends Phaser.Scene {
     const hard = C.stageDifficulty[this.stageTheme];
     initPath(e, cg.p, g.spd * hard.speed * C.difficulty.enemySpeed);
     e.kind = g.type; e.hp = Math.max(1, Math.round(cfg.hp * hard.hp * C.difficulty.enemyHp)); e.flashUntil = 0; e.flashSpr = null; e.onScreen = false;
-    e.fire = g.fire || null; e.armed = false; e.fireT = 0;
-    e.coin = g.type === 'shooter' || (g.coinEvery > 0 && (i + 1) % g.coinEvery === 0); // shooters always drop coins; how many is in config enemies
+    e.fire = g.fire || null; e.armed = false; e.fireT = 0; e.volley = 0;
+    e.coin = g.type === 'shooter' || g.type === 'skull' || (g.coinEvery > 0 && (i + 1) % g.coinEvery === 0); // shooters always drop coins; how many is in config enemies
     e.wave = cg.w;
     e.drop = g.drop && i === g.n - 1 ? g.drop : null; // the last enemy of a marked group is the carrier
     e.halo = null; e.halos = null; e.glow = null;
@@ -1447,11 +1449,15 @@ export class PlayScene extends Phaser.Scene {
 
   enemyShoot(e) {
     const f = e.fire, n = f.shots;
-    const base = f.aim === 'player' ? Math.atan2(this.ship.y - (e.y + 14), this.ship.x - e.x) : Math.PI / 2;
-    const hit = C.enemyBullet.hitSize;
-    if (C.feel.fireFlashScale > 0) this.ring(e.x, e.y + 14, 0xffffff, C.feel.fireFlashScale, C.feel.fireFlashMs, C.feel.fireFlashAlpha); // telegraph
+    const ball = f.ball && this.textures.exists('eb_ball') ? C.enemyBullet.ball : null; // the big round shot
+    const oy = f.ball ? 0 : 14; // a ring starts at the enemy's middle, other shots a bit below it
+    let base = f.aim === 'player' ? Math.atan2(this.ship.y - (e.y + oy), this.ship.x - e.x) : Math.PI / 2;
+    if (f.turn && e.volley % 2) base += Phaser.Math.DegToRad(f.turn); // every second volley is turned, so its shots fill the gaps of the one before
+    e.volley++;
+    const hit = ball ? ball.hitSize : C.enemyBullet.hitSize;
+    if (C.feel.fireFlashScale > 0) this.ring(e.x, e.y + oy, 0xffffff, C.feel.fireFlashScale, C.feel.fireFlashMs, C.feel.fireFlashAlpha); // telegraph
     for (let i = 0; i < n; i++) {
-      const b = this.spawn(this.enemyBullets, this.textures.exists('eb_pic') ? (this.textures.exists('eb_bold') ? 'eb_bold' : 'eb_pic') : 'ebullet', e.x, e.y + 14, this.textures.exists('eb_pic') ? C.enemyBullet.scale : 2);
+      const b = this.spawn(this.enemyBullets, ball ? 'eb_ball' : this.textures.exists('eb_pic') ? (this.textures.exists('eb_bold') ? 'eb_bold' : 'eb_pic') : 'ebullet', e.x, e.y + oy, ball ? ball.scale : this.textures.exists('eb_pic') ? C.enemyBullet.scale : 2);
       if (!b) return;
       b.setDepth(C.enemyBullet.depth); // above all play effects, below the HUD
       b.body.setSize(hit, hit); // only the bright core hurts
@@ -1532,7 +1538,8 @@ export class PlayScene extends Phaser.Scene {
     this.bullets.children.iterate(b => { if (b && b.active && b.y < -20) this.kill(b); });
     const bold = this.textures.exists('eb_bold'), pulse = C.feel.enemyShotPulse, pm = C.feel.enemyShotPulseMs; // the shot picture beats between two sizes (shots.js), the code-drawn orb swells
     this.enemyBullets.children.iterate(b => {
-      if (b && b.active && bold) b.setScale(boldScale(this, C.enemyBullet.scale, time, b.x * 3));
+      if (b && b.active && b.texture.key === 'eb_ball') { /* keeps its own size */ }
+      else if (b && b.active && bold) b.setScale(boldScale(this, C.enemyBullet.scale, time, b.x * 3));
       else if (b && b.active && pulse > 0) b.setScale((this.textures.exists('eb_pic') ? C.enemyBullet.scale : PX) * (1 + pulse * Math.sin(time * TAU / pm + b.x * 0.2))); // gentle swell around the shot's OWN size (it used to reset every shot to 3x)
       if (b && b.active && (b.y > H + 20 || b.y < -20 || b.x < -20 || b.x > W + 20)) this.kill(b);
     });
@@ -1556,7 +1563,7 @@ export class PlayScene extends Phaser.Scene {
     e.hp -= dmg;
     sfx(e.hp > 0 ? 'enemyHit' : 'enemyDie');
     if (e.hp > 0) { if (flash) { e.flashUntil = this.time.now + C.enemies.hitFlashMs; if (e.sp) this.syncFlash(e); else e.setTintFill(0xffffff); } if (C.feel.hitKickPx > 0) e.kick = 1; return; } // white at once, not only on the next update
-    const big = e.kind === 'shooter';
+    const big = e.kind === 'shooter' || e.kind === 'skull';
     this.explode(e.x, e.y, big, DEATH_TINTS[e.kind], true, e.kind);
     this.pop(e.x, e.y - 6, '+' + C.enemies[e.kind].score);
     if (big) this.bigShake();
