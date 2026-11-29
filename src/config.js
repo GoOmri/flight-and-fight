@@ -36,7 +36,7 @@ const shine = own => ({ ...SHINE, ...own, glow: { ...SHINE.glow, ...(own.glowOve
 const BTN = { big: 96 /* the main action: Play, Continue, Restart at the end */, normal: 64 /* other picture buttons */, corner: 26 /* X and the pause button; the menu cog picture is 26.7 */ };
 
 export const CONFIG = {
-  version: "1.9.234", // bump on every push so the player/Omri can see the build
+  version: "1.9.235", // bump on every push so the player/Omri can see the build
   // Start menu (src/scenes/MenuScene.js). All sizes are logical px (game is 240x427).
   menu: {
     // UI palette (purple / pink / cyan / cream on dark; flat, no glow). Used by the menu, the end screen and the plates.
@@ -314,7 +314,7 @@ export const CONFIG = {
   testing: { wave: 1, level: -1, god: 0 },
   // Difficulty dials (1 = normal). The tune panel (HARD tab) changes them. enemyHp / enemySpeed apply to enemies that spawn after the change; the rest apply at once.
   // How hard each stage is: multiplies enemy health and flying speed (on top of the dials below). Waves: src/waves.js (forest), src/waves-swamp.js (swamp).
-  stageDifficulty: { forest: { hp: 1, speed: 1, batStagger: 0 }, swamp: { hp: 1.05, speed: 1, batStagger: 20 } }, // batStagger: bats in a line fly this far left / right of it in turn (px); 0 = single file
+  stageDifficulty: { forest: { hp: 0.75, speed: 1, batStagger: 0 }, swamp: { hp: 1.05, speed: 1, batStagger: 20 } }, // batStagger: bats in a line fly this far left / right of it in turn (px); 0 = single file
   // The slime's goo (src/goo.js): fly = seconds in the air, arc = how high it is lobbed, life / fadeS = how long a puddle stays and fades,
   // rx / ry = half size of the puddle picture, hitRx / hitRy = the part that hurts (smaller = fairer), maxThrowY = no throws when the slime is lower than this.
   goo: { farX: 65, lower: 120, /* it throws to the other side (this far from that edge), this much lower than itself */ fly: 1.0, arc: 50, life: 8, fadeS: 0.6, rx: 22, ry: 12, hitRx: 17, hitRy: 9, depth: 33.1, maxThrowY: 220 },

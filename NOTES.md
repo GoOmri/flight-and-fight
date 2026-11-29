@@ -1572,3 +1572,7 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 ## 2026-11-30 v1.9.234: all stages open while testing (branch open-stages)
 - config menu.openAllStages: true. Stage 3 (not built) stays shut. The "All stages" switch of v1.9.233 is removed. Set false before release.
 - Checked in the browser with an empty save: Forest and Swamp open.
+
+## 2026-11-30 v1.9.235: easier forest (branch forest-easier)
+- config stageDifficulty.forest.hp 1 -> 0.75: bat 4, ghost 5, fire wisp 11 health (fresh witch: 2, 3, 6 hits; was 3, 4, 7).
+- Checked in the browser: forest enemies spawn with those numbers. NOT checked: how it feels.
