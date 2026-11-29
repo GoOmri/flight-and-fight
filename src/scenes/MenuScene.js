@@ -789,14 +789,19 @@ export class MenuScene extends Phaser.Scene {
   // ---- tilt parallax: when the phone is tilted the friends and the sky shift a few pixels (near ones more, and the other way)
   setupTilt() {
     const T = M.tilt;
-    this.tilt = { x: 0, y: 0 }; this.tiltTarget = { x: 0, y: 0 }; this.tiltRef = null;
+    this.tilt = { x: 0, y: 0 }; this.tiltTarget = { x: 0, y: 0 }; this.tiltLast = null;
     if (!T.on || this.fxLow || typeof window === 'undefined' || !window.addEventListener) return;
+    // Only CHANGES count (how the phone is held does not matter) and the shift drifts back to the middle. The angles wrap around
+    // when the phone is tipped far (e.g. 89 becomes -89): that is taken the short way, and a sudden big leap is ignored.
+    const short = (d, span) => ((d + span / 2) % span + span) % span - span / 2;
     const on = e => {
       if (e.gamma == null || e.beta == null) return;
-      if (!this.tiltRef) this.tiltRef = { g: e.gamma, b: e.beta };
-      this.tiltRef.g += (e.gamma - this.tiltRef.g) * 0.02; this.tiltRef.b += (e.beta - this.tiltRef.b) * 0.02; // the reference follows slowly: how the phone is held does not matter, only the tilting
-      this.tiltTarget.x = Phaser.Math.Clamp((e.gamma - this.tiltRef.g) / T.range, -1, 1);
-      this.tiltTarget.y = Phaser.Math.Clamp((e.beta - this.tiltRef.b) / T.range, -1, 1);
+      const last = this.tiltLast; this.tiltLast = { g: e.gamma, b: e.beta };
+      if (!last) return;
+      const dg = short(e.gamma - last.g, 180), db = short(e.beta - last.b, 360);
+      if (Math.abs(dg) > T.jump || Math.abs(db) > T.jump) return;
+      this.tiltTarget.x = Phaser.Math.Clamp(this.tiltTarget.x * 0.98 + dg / T.range, -1, 1);
+      this.tiltTarget.y = Phaser.Math.Clamp(this.tiltTarget.y * 0.98 + db / T.range, -1, 1);
     };
     window.addEventListener('deviceorientation', on);
     if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') this.input.once('pointerdown', () => { try { DeviceOrientationEvent.requestPermission().catch(() => {}); } catch (e) { /* no permission */ } }); // iPhones ask once
@@ -805,7 +810,7 @@ export class MenuScene extends Phaser.Scene {
 
   tiltStep(delta) {
     if (!this.tilt || !this.decorItems) return;
-    const T = M.tilt, k = 1 - Math.exp(-6 * Math.min(delta, 50) / 1000);
+    const T = M.tilt, k = 1 - Math.exp(-T.ease * Math.min(delta, 50) / 1000);
     this.tilt.x += (this.tiltTarget.x - this.tilt.x) * k; this.tilt.y += (this.tiltTarget.y - this.tilt.y) * k;
     for (const it of this.decorItems) it.s.setPosition(it.pos.x - this.tilt.x * it.par, it.pos.y - this.tilt.y * it.par);
     if (this.skySprite) this.skySprite.setPosition(W / 2 + this.tilt.x * T.sky, H / 2 + this.tilt.y * T.sky + this.scroll * M.sky.scrollPar); // the sky follows the stage scroll, slowly: parallax

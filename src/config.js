@@ -36,7 +36,7 @@ const shine = own => ({ ...SHINE, ...own, glow: { ...SHINE.glow, ...(own.glowOve
 const BTN = { big: 96 /* the main action: Play, Continue, Restart at the end */, normal: 64 /* other picture buttons */, corner: 26 /* X and the pause button; the menu cog picture is 26.7 */ };
 
 export const CONFIG = {
-  version: "1.9.231", // bump on every push so the player/Omri can see the build
+  version: "1.9.232", // bump on every push so the player/Omri can see the build
   // Start menu (src/scenes/MenuScene.js). All sizes are logical px (game is 240x427).
   menu: {
     // UI palette (purple / pink / cyan / cream on dark; flat, no glow). Used by the menu, the end screen and the plates.
@@ -54,7 +54,7 @@ export const CONFIG = {
       star: { everyMs: [8000, 14000], x: [130, 250], y: [8, 80], dx: -110, dy: 55, ms: 650 },
       tap: { count: 9, dist: [12, 26], ms: 420, tints: [0xf2b632, 0xff5ac8, 0xfff3c4] }
     },
-    tilt: { on: true, range: 20, sky: 8 },
+    tilt: { on: true, range: 20, sky: 8, ease: 2, /* how fast the picture follows (higher = snappier) */ jump: 15 /* a bigger change between two readings is the sensor flipping: ignored */ },
     intro: { bubbles: false }, // true: the stage bubbles slide in from the sides when the menu opens (the witch does it with decor witch introX, a number of px to fly in from, 0 = off). Off: only the logo moves in; everything else is just there
     logoShine: { on: false, frames: 14, band: 26, strength: 0.45, frameMs: 45, everyMs: 4200, firstMs: 2600, float: 2, floatMs: 2800 }, // glint sweep over the logo (frames, band width in art px, brightness 0..1, ms per frame, ms between sweeps, ms until the first one) and the float (px, ms for a full swing)
     // Stage path (the main menu): a line up the middle, a bubble left or right of it at height cy. side L / R. A node with locked: true is faded, says SOON and takes no taps.
@@ -286,7 +286,7 @@ export const CONFIG = {
     heartHud: { scale: 0.6, desync: 8, emptyTint: 0x4a4f63, emptyAlpha: 0.6 },
     // Chest: Idle loops while it falls; Break plays once at its place when it is destroyed (coins burst at the same moment).
     // tint: the pack chest is yellow-orange, which looks like a coin, so it is multiplied toward muted brown (0xffffff = untouched, null = no tint). hit = trimmed body.
-    crate: { scale: 0.75, tint: 0x9a98a8, hitW: 24, hitH: 28, breakDepth: -8.1, // breakDepth: the bursting chest is drawn just under the coins and enemies (0)
+    crate: { scale: 0.75, tint: 0x9a98a8, hitW: 24, hitH: 28, breakDepth: 33.4, // breakDepth: the bursting chest is drawn just under the coins and enemies (0)
       idle:  { file: 'pickups/crate-idle.png',  frameW: 88, frameH: 40, frames: 18, fps: 12 },
       break: { file: 'pickups/crate-break.png', frameW: 88, frameH: 40, frames: 15, fps: 20 } },
     // Death puff under the sparks: 30 frames of the pack's "poof" (white pop, smoke balls, thinning; the thin tail was left out) played once.
@@ -322,12 +322,13 @@ export const CONFIG = {
   // pickupRadius: how close the ship must be to grab a coin (logical px). Bigger than the ship hitbox on purpose.
   // Scatter of enemy coins: scatterFadeSec = the sideways speed fades to 0 in this time; scatterJitter = random part (0.2 = up to 20% more or less);
   // hopGravity = how fast the hop turns back into a fall (px/s per s). poolSize = coins on screen at once (more are not made, so keep it generous).
-  coin: { fallSpeed: 50, value: 5, poolSize: 64, pickupRadius: 10, scatterFadeSec: 0.6, scatterJitter: 0.2, hopGravity: 160 },
+  coin: { thankDelayMs: 600, /* coins from a rescued cat or an opened box cannot be picked up this long, so she sees them pop out */ fallSpeed: 50, value: 5, poolSize: 64, pickupRadius: 10, scatterFadeSec: 0.6, scatterJitter: 0.2, hopGravity: 160 },
 
   // Crates: hp, coins and speed are set per crate in src/waves.js. coinSpread / coinHop = the fan of coins from an opened box,
   // same meaning as for enemies (see config enemies and coin.scatterFadeSec). poolSize: max crates at once.
   crate: { coinSpread: 130, coinHop: 75, poolSize: 4,
-    depth: -8.2, onGround: true, // depth: under the tree tops, above shadows and rocks. onGround: the chest scrolls at the ground speed (false = its own speed from waves.js)
+    glow: { r: 40, color: 0xffb030, alpha: 1, pulseMs: 700, sparkEvery: 0.09, sparkColors: [0xffffff, 0xffe9a8, 0xffc2ea] }, // soft light behind a box and little sparks rising from it
+    depth: 33.4, onGround: true, // depth: above the colour wash, so the box is easy to see (was under the tree tops). onGround: the chest scrolls at the ground speed (false = its own speed from waves.js)
     fadeHoldMs: 150, fadeMs: 600 }, // opened chest: stays on its last frame this long, then fades out over fadeMs (0 = vanish at once) // (crate size = its art in src/sprites.js, CRATE, 7x7 art px = 21 px)
 
   // Pickups dropped by marked carrier enemies (drop: 'weapon' / 'heart' in src/waves.js).

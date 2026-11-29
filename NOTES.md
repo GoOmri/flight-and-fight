@@ -1558,3 +1558,9 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 - Zigzag bat lines are Swamp only (config stageDifficulty.batStagger).
 - Cats appear only at x at least 45 px away from every slime lane of the stage (config cats.keepClear); in the swamp that is the middle.
 - Checked in the browser. NOT checked on the phone.
+
+## 2026-11-30 v1.9.232: coin delay, box glow, slow menu tilt (branch coins-crate-tilt)
+- Cat and box coins cannot be picked up or pulled for 600 ms (config coin.thankDelayMs).
+- Boxes are drawn above the colour wash with a gold glow and rising sparks (config crate.glow); coloured pieces burst when opened.
+- Menu tilt: follows slowly (menu.tilt.ease), sensor flips and big leaps ignored (menu.tilt.jump).
+- Checked in the browser (canvas): coins wait then are taken, glow and pieces show, tilt values stay smooth across a flip. NOT checked: tilt and box look on the phone.
