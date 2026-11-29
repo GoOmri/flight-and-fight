@@ -225,7 +225,7 @@ export class PlayScene extends Phaser.Scene {
       addBank(1); this.coinsBanked++; // saved at once, so dying or leaving keeps it
       this.pop(c.x, c.y, '+' + C.coin.value);
       this.burst(c.x, c.y, C.feel.coinSparkCount, COIN_TINTS, C.feel.coinSparkSpeedMul, 3); // coin pop
-    }, (s, c) => this.pulledIn(c));
+    }, (s, c) => !(c.wait > 0) && this.pulledIn(c));
     this.physics.add.overlap(this.ship, this.weaponUps, (s, p) => { this.kill(p); this.weaponUp(); }, (s, p) => this.pulledIn(p));
     this.physics.add.overlap(this.ship, this.heartUps, (s, p) => { this.kill(p); this.heartUp(p.x, p.y); }, (s, p) => this.hearts < C.ship.hearts && this.pulledIn(p)); // with all hearts full the heart is not picked up: it keeps falling and can be caught after a hit
     // (crates are in no ship overlap: the ship flies through them)
@@ -971,6 +971,7 @@ export class PlayScene extends Phaser.Scene {
       this.goo.update(dt, ground);
       this.enemies.children.iterate(e => { if (e && e.active) this.decorEnemy(e, time); }); // outlines and flash copies keep following their enemies
       this.cats.update(dt); // cats and their rocks keep scrolling with the ground too (a cat that scrolls off now is not counted as lost)
+      this.updateCrateGlow(time, dt);
       this.updateFx(dt); return;
     }
 
@@ -984,6 +985,7 @@ export class PlayScene extends Phaser.Scene {
     const feet = this.ship.body.center;
     if (this.goo.update(dt, this.bgF.scroll * this.cloudMul * dt, feet.x, feet.y)) this.hurtPlayer();
     this.updateCrates(time, dt);
+    this.updateCrateGlow(time, dt);
     this.updateCoins(dt);
     this.cullOffscreen(time);
     if (!this.clearAt && this.runner.finished && this.cats.idle() && this.enemyCount === 0 && this.crates.countActive(true) === 0 && this.coins.countActive(true) === 0 && this.weaponUps.countActive(true) === 0 && this.heartUps.countActive(true) === 0) this.clearAt = time + C.stage.endDelayMs;
@@ -1064,6 +1066,7 @@ export class PlayScene extends Phaser.Scene {
   // Coins, potions and (when a heart is missing) hearts close to the witch fly to her (magnet).
   updateCoins(dt) {
     const F = C.feel, R = this.magnetRadius();
+    this.coins.children.iterate(c => { if (c && c.active && c.wait > 0) c.wait -= dt * 1000; }); // a cat's or box's coins: not yet pickable
     this.coins.children.iterate(c => { // the little hop of scattered coins turns back into the normal fall
       if (!c || !c.active || !c.hopping || c.mag) return;
       const vy = Math.min(C.coin.fallSpeed, c.body.velocity.y + C.coin.hopGravity * dt);
@@ -1074,7 +1077,7 @@ export class PlayScene extends Phaser.Scene {
     const sh = this.ship;
     const need = this.hearts < C.ship.hearts;
     for (const grp of [this.coins, this.weaponUps, this.heartUps]) grp.children.iterate(c => {
-      if (!c || !c.active) return;
+      if (!c || !c.active || (grp === this.coins && c.wait > 0)) return;
       if (grp === this.heartUps && !need) { // all hearts full: no pull; one already on its way falls on again
         if (c.mag) { c.mag = false; c.setScale(c.s0); c.body.setVelocity(0, c.baseV); }
         return;
@@ -1459,6 +1462,29 @@ export class PlayScene extends Phaser.Scene {
     return ok;
   }
 
+  // A soft pulsing light behind every box and little sparks rising from it, so it is noticed.
+  updateCrateGlow(time, dt) {
+    const G = C.crate.glow;
+    if (!this.textures.exists('crate_glow')) {
+      const cv = this.textures.createCanvas('crate_glow', 64, 64), cx = cv.getContext(), g = cx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      const rgb = [16, 8, 0].map(b => (G.color >> b) & 255).join(','); // the colour is painted in: a tint does nothing in CANVAS mode
+      g.addColorStop(0, 'rgba(' + rgb + ',1)'); g.addColorStop(0.5, 'rgba(' + rgb + ',0.5)'); g.addColorStop(1, 'rgba(' + rgb + ',0)');
+      cx.fillStyle = g; cx.fillRect(0, 0, 64, 64); cv.refresh(); cv.setFilter(Phaser.Textures.FilterMode.LINEAR);
+    }
+    const list = this.crates.children.entries;
+    list.forEach(c => {
+      if (!c.aura || c.aura.scene !== this) c.aura = this.add.image(0, 0, 'crate_glow').setScale(G.r / 32).setDepth(C.crate.depth - 0.02).setBlendMode(Phaser.BlendModes.ADD);
+      c.aura.setVisible(c.active);
+      if (!c.active) return;
+      c.aura.setPosition(c.x, c.y).setAlpha(G.alpha * (0.7 + 0.3 * Math.sin(time * TAU / G.pulseMs / 2)));
+      c.sparkT = (c.sparkT || 0) - dt;
+      if (c.sparkT <= 0) {
+        c.sparkT = G.sparkEvery;
+        this.emit(this.sparks, c.x + (Math.random() - 0.5) * 30, c.y + (Math.random() - 0.5) * 16, 0, -22, 0.8, 3, G.sparkColors[(Math.random() * G.sparkColors.length) | 0], C.crate.depth + 0.05, true, 0, true);
+      }
+    });
+  }
+
   updateCrates(time, dt) {
     const ground = this.bgF.scroll * this.cloudMul; // the ground's speed right now (it rushes when she flies up)
     const tint = C.sprites.crate ? C.sprites.crate.tint : null;
@@ -1504,11 +1530,11 @@ export class PlayScene extends Phaser.Scene {
     const maxHop = Math.sqrt(2 * K.hopGravity * Math.max(0, y - m)); // never hop out of the top
     for (let i = 0; i < n; i++) {
       const vx = n > 1 ? cfg.coinSpread * (2 * i / (n - 1) - 1) * rnd() + shift : 0;
-      this.dropCoin(x, y, vx, fade, Math.min(cfg.coinHop * rnd(), maxHop));
+      this.dropCoin(x, y, vx, fade, Math.min(cfg.coinHop * rnd(), maxHop), cfg.delay || 0);
     }
   }
 
-  dropCoin(x, y, vx, fadeSec, hop = 0) {
+  dropCoin(x, y, vx, fadeSec, hop = 0, wait = 0) {
     const m = C.ship.margin;
     const sp = C.sprites.coin;
     const c = this.spawn(this.coins, sp ? 'sp_coin' : 'coin', Phaser.Math.Clamp(x, m, W - m), y, sp ? sp.scale : PX);
@@ -1518,7 +1544,7 @@ export class PlayScene extends Phaser.Scene {
     const hb = 2 * C.coin.pickupRadius / (sp ? sp.scale : PX); // generous pickup area (same size on screen whatever the picture)
     c.body.setSize(hb, hb);
     c.body.setVelocity(vx, hop > 0 ? -hop : C.coin.fallSpeed);
-    c.mag = false; c.hopping = hop > 0;
+    c.mag = false; c.hopping = hop > 0; c.wait = wait;
     c.body.setDragX(Math.abs(vx) / fadeSec); // sideways speed fades to 0 in fadeSec
     this.coinsSpawned++;
   }
@@ -1615,7 +1641,11 @@ export class PlayScene extends Phaser.Scene {
     const cs = C.sprites.crate;
     if (cs) this.playFx(this.fxPool, 'sp_crate_break', 'crate_break', c.x, c.y, cs.scale, cs.breakDepth, cs.tint); // chest bursts at the same moment as the coins
     this.bigShake();
-    this.dropEnemyCoins(c.x, c.y, { coins: c.coins, coinSpread: C.crate.coinSpread, coinHop: C.crate.coinHop });
+    this.dropEnemyCoins(c.x, c.y, { coins: c.coins, coinSpread: C.crate.coinSpread, coinHop: C.crate.coinHop, delay: C.coin.thankDelayMs });
+    for (let i = 0; i < 30; i++) { // colourful pieces fly out of the opened box
+      const a = Math.random() * TAU, v = 50 + Math.random() * 110, col = C.cats.ringColors[i % C.cats.ringColors.length];
+      this.emit(this.sparks, c.x, c.y, Math.cos(a) * v, Math.sin(a) * v - 40, 0.6 + Math.random() * 0.5, 2 + Math.random() * 2, col, 33.8, true, 140, true);
+    }
     this.kill(c);
   }
 
@@ -1714,9 +1744,14 @@ export class PlayScene extends Phaser.Scene {
   }
 
   // A tiny square particle from a pool. shrink = it shrinks as it fades.
-  emit(group, x, y, vx, vy, life, scale, tint, depth, shrink, g = 0) {
+  emit(group, x, y, vx, vy, life, scale, tint, depth, shrink, g = 0, painted = false) {
     const s = group.get(x, y, 'square');
     if (!s) return;
+    if (painted) { // a square of that colour (a tint does nothing in CANVAS mode)
+      const key = 'sq_' + tint.toString(16);
+      if (!this.textures.exists(key)) { const src = this.textures.get('square').getSourceImage(), cv = this.textures.createCanvas(key, src.width, src.height), cx = cv.getContext(); cx.fillStyle = '#' + tint.toString(16).padStart(6, '0'); cx.fillRect(0, 0, src.width, src.height); cv.refresh(); }
+      s.setTexture(key); tint = 0xffffff;
+    } else s.setTexture('square');
     s.setActive(true).setVisible(true).setScale(scale).setPosition(x, y).setTint(tint).setAlpha(1).setDepth(depth);
     s.vx = vx; s.vy = vy; s.life = s.max = life; s.s0 = scale; s.shrink = shrink; s.g = g;
   }
