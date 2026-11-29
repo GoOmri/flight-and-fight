@@ -36,7 +36,7 @@ Sizes: **S** = small (one sitting), **M** = medium, **L** = large (plan first, s
 - DECIDED (Omri, 29 Nov): swamp waves enter from the top or upper sides (mostly top right) and cross over, not from the bottom. All six patterns: diagonal, swoop, take turns (right then left), big arc, S dive, stop-shoot-leave.
 - DONE (v1.9.226): swamp waves, swamp a bit harder (health x1.2, speed x1.1), own cat colours. Waits for Omri's phone check.
 - Omri, 29 Nov (after v1.9.226): swamp waves feel samey, too many come from the sides. Wants more variety. Not built yet.
-- Omri, 29 Nov: a new enemy with a new shot: comes down a bit and shoots a circle of round shots. Being planned (see step 4); picks open.
+- DECIDED (29 Nov), waits for "go" (M): swamp circle shooter = purple floating skull (Will Tice, credit needed). Comes down a bit, stops, bursts a ring of 10 round shots (big white ball, red edge, FoX71 sheet). Same go: about 6 of the 10 swamp waves come straight from the top: columns, V shape, snake.
 - NEXT in this step: damage without a level cap and the new shop rows.
 - With it, the shop rows get rebuilt (see step 2): give the shop the same box spacing then.
 
@@ -44,7 +44,8 @@ Sizes: **S** = small (one sitting), **M** = medium, **L** = large (plan first, s
 Decided 24 Nov, in this order. Each is taught alone in an easy wave first. Danger stays red, hit area small. The three basic enemies keep the red orb.
 1. Light Forest enemy: fast thin needle.
 2. Heavy Forest enemy: big slow orb that splits into 3.
-3. Swamp enemy: curving spore. (Add Swamp music in the same step.)
+3. Swamp enemy: circle shooter (purple skull). Replaces the curving spore (Omri, 29 Nov) and jumps ahead of 1 and 2.
+- Swamp music: still wanted, not part of the circle shooter work.
 
 ### 4b. Swamp boss at the end of the stage (L, plan first)
 - Omri, 29 Nov: "we still have to add a boss to the end later". Noted as the Swamp (the Forest has none). Idea from 20 Nov: the Necromancer art, shot patterns (spirals and walls).
