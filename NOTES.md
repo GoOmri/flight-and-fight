@@ -1607,3 +1607,7 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 ## 2026-11-30: quicker boss arrival, mirrored on the right, steeper death jumps (v1.9.242)
 - Omri: death jumps speed up exponentially (1.15 s down to 0.09 s, about 3.15 s together); the health bar wipes in while the boss comes down (no wait after); on the right half of the screen the boss is mirrored so the staff points inward (its shots still leave from the staff tip).
 - UNVERIFIED (phone): all three.
+
+## 2026-11-30: clearer version number on the menu (v1.9.243)
+- Omri: "more opaque". The version text at the bottom of the menu went from 0.4 to 0.85 (1 = solid).
+- UNVERIFIED (phone): whether it is now strong enough.

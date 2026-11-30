@@ -36,7 +36,7 @@ const shine = own => ({ ...SHINE, ...own, glow: { ...SHINE.glow, ...(own.glowOve
 const BTN = { big: 96 /* the main action: Play, Continue, Restart at the end */, normal: 64 /* other picture buttons */, corner: 26 /* X and the pause button; the menu cog picture is 26.7 */ };
 
 export const CONFIG = {
-  version: "1.9.242", // bump on every push so the player/Omri can see the build
+  version: "1.9.243", // bump on every push so the player/Omri can see the build
   // Start menu (src/scenes/MenuScene.js). All sizes are logical px (game is 240x427).
   menu: {
     // UI palette (purple / pink / cyan / cream on dark; flat, no glow). Used by the menu, the end screen and the plates.
@@ -80,7 +80,7 @@ export const CONFIG = {
     medalScale: 2, medalGap: 8,   // medal icons in the row (scale of the art, px between icons)
     updateBtn: { w: 80, textColor: 0xfff3c4 }, // UPDATE button: the button of the Medieval UI pack (recoloured to the game's purple and pink) (assets/ui), 25 px high, w px wide (the middle stretches), dark brown text
     updateW: 120, updateH: 26, updateSize: 8, updateColor: 0x3b1478, updateHotColor: 0xff9a2e, updateHotBorder: 0x1a0830, // UPDATE button (in the settings): size, text size, plate colour, plate colour + border when a newer version is waiting
-    versionSize: 8, versionAlpha: 0.4, versionBottom: 9, // version text: distance of its middle from the bottom edge
+    versionSize: 8, versionAlpha: 0.85, versionBottom: 9, // version text: distance of its middle from the bottom edge
     bankX: 6, bankY: 8, bankSize: 8, // saved coin total (top left): left edge, middle height, text size
     // Halloween menu art (assets/menu, Spooktober set). Sky = animated background (cells in a grid of `cols`), scaled to cover the screen width.
     sky: { file: 'menu/sky.png', frameW: 202, frameH: 360, frames: 18, cols: 6, fps: 5, cover: 1.123, scrollPar: 0.1, moon: { box: [86, 45, 30, 30], x: 62, y: 119 } }, // moon = the orange moon painted in the sky: box = where it is in one frame (art px: left, top, w, h), x / y = where its middle sits on screen (between the Forest and the third stage). cover = how much bigger than the screen (room to shift), scrollPar = how far the sky moves per px the stage path is scrolled (0.08 = slow)
