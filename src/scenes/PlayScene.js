@@ -7,6 +7,7 @@ import { makeAllTextures, makeGoalIcons, loadGoalArt, goalScale, PX } from '../s
 import { STAGE1 } from '../waves.js';
 import { STAGE2 } from '../waves-swamp.js';
 import { Goo } from '../goo.js';
+import { Boss, loadBossArt } from '../boss.js';
 import { WaveRunner, initPath, followPath } from '../waves-runner.js';
 import { Cats, loadCatArt } from '../cats.js';
 import { Hud, FONT, FONT_TITLE, titleShadow, titleCase, fpx, drawPlate } from '../hud.js';
@@ -56,6 +57,7 @@ export class PlayScene extends Phaser.Scene {
     for (const t in SP) this.load.spritesheet('en_' + t, 'assets/enemies/' + SP[t].file, { frameWidth: SP[t].frameW, frameHeight: SP[t].frameH, spacing: SP[t].spacing || 0 });
     this.load.spritesheet('witch', 'assets/witch/witch-' + w + '.png', { frameWidth: 24, frameHeight: 32 });
     loadCatArt(this, C.version); // the cats (assets/cats)
+    if (this.stageTheme === C.boss.stage) loadBossArt(this);
     loadGoalArt(this, C.version); // goal icons and the star (the menu loads them too)
     if (!this.textures.exists('stage_' + this.stageTheme)) this.load.image('stage_' + this.stageTheme, 'assets/ui/stage-' + this.stageTheme + '.png?v=' + C.version); // its picture, on top of the end screen
     if (!this.textures.exists('ui_panel-parchment')) this.load.image('ui_panel-parchment', 'assets/ui/ui-panel-parchment.png?v=' + C.version); // the box of the end screen
@@ -128,7 +130,7 @@ export class PlayScene extends Phaser.Scene {
     // Debug helpers (type them after the web address): ?wave=N starts the stage at wave N (1-10); ?god=1 = no damage (hits still counted).
     const q = new URLSearchParams(window.location.search);
     this.god = q.get('god') === '1';
-    const startWave = Phaser.Math.Clamp(parseInt(q.get('wave'), 10) || C.testing.wave, 1, this.stageWaves.length) - 1; // ?wave=N, or the tune panel's TEST tab
+    const startWave = Phaser.Math.Clamp(parseInt(q.get('wave'), 10) || C.testing.wave, 1, this.stageWaves.length + (this.stageTheme === C.boss.stage ? 1 : 0)) - 1; // ?wave=N, or the tune panel's TEST tab (one past the last wave = straight to the boss)
     this.weaponLevel = C.testing.level >= 0 ? Math.min(C.pickup.maxLevel, C.testing.level) : Math.min(C.pickup.maxLevel, startWave); // wave=N starts with weapon level N-1 so later waves can be tried fairly
     this.runner = new WaveRunner(this.stageWaves, startWave, C.stage.firstWaveDelay);
     this.hooks = { enemy: (cg, i) => { if (this.cats) this.cats.onWave(cg.w); this.spawnEnemy(cg, i); }, // a cat appears when the first enemy of its wave spawns
@@ -147,11 +149,13 @@ export class PlayScene extends Phaser.Scene {
     this.makeShip();
     const waveTotals = this.stageWaves.map(w => w.groups.reduce((n, g) => n + g.n, 0));
     this.goalKeys = goalsOf(this.stageTheme).filter(k => k !== 'cats' || C.cats.atWave.some(w => w >= startWave)); // the goals (stars) of this stage (a run that starts late, by the tune jump, has no cats)
-    this.medals = new Medals(waveTotals.slice(startWave).reduce((a, b) => a + b, 0), this.goalKeys);
+    const bossCount = this.stageTheme === C.boss.stage ? 1 : 0; // the boss counts for the kill-all star
+    this.medals = new Medals(waveTotals.slice(startWave).reduce((a, b) => a + b, 0) + bossCount, this.goalKeys);
     makeGoalIcons(this); // goal pictures (after the coin and heart sheets are loaded)
     this.hud = new Hud(this, waveTotals, startWave);
     this.hud.setLevel(this.weaponLevel);
     this.cats = new Cats(this, startWave); // 3 cats to rescue (src/cats.js)
+    this.boss = bossCount ? new Boss(this) : null; // after the last wave (src/boss.js)
 
     // Input: relative drag. The ship moves by the same amount as the finger (or held mouse) moves.
     // Touching somewhere else does not move the ship. Only one pointer steers; others are ignored.
@@ -982,13 +986,14 @@ export class PlayScene extends Phaser.Scene {
     this.runner.update(dt, this.enemyCount, this.hooks);
     this.cats.update(dt);
     this.updateEnemies(time, dt);
+    if (this.boss) this.boss.update(dt, time);
     const feet = this.ship.body.center;
     if (this.goo.update(dt, this.bgF.scroll * this.cloudMul * dt, feet.x, feet.y)) this.hurtPlayer();
     this.updateCrates(time, dt);
     this.updateCrateGlow(time, dt);
     this.updateCoins(dt);
     this.cullOffscreen(time);
-    if (!this.clearAt && this.runner.finished && this.cats.idle() && this.enemyCount === 0 && this.crates.countActive(true) === 0 && this.coins.countActive(true) === 0 && this.weaponUps.countActive(true) === 0 && this.heartUps.countActive(true) === 0) this.clearAt = time + C.stage.endDelayMs;
+    if (!this.clearAt && this.runner.finished && (!this.boss || this.boss.done) && this.cats.idle() && this.enemyCount === 0 && this.crates.countActive(true) === 0 && this.coins.countActive(true) === 0 && this.weaponUps.countActive(true) === 0 && this.heartUps.countActive(true) === 0) this.clearAt = time + C.stage.endDelayMs;
     if (this.clearAt && time >= this.clearAt) this.startFlyOff();
     this.updateFx(dt);
 

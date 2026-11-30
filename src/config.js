@@ -36,7 +36,7 @@ const shine = own => ({ ...SHINE, ...own, glow: { ...SHINE.glow, ...(own.glowOve
 const BTN = { big: 96 /* the main action: Play, Continue, Restart at the end */, normal: 64 /* other picture buttons */, corner: 26 /* X and the pause button; the menu cog picture is 26.7 */ };
 
 export const CONFIG = {
-  version: "1.9.236", // bump on every push so the player/Omri can see the build
+  version: "1.9.237", // bump on every push so the player/Omri can see the build
   // Start menu (src/scenes/MenuScene.js). All sizes are logical px (game is 240x427).
   menu: {
     // UI palette (purple / pink / cyan / cream on dark; flat, no glow). Used by the menu, the end screen and the plates.
@@ -312,6 +312,21 @@ export const CONFIG = {
   tint: { on: true, depth: 33, forest: { color: 0x8440e8, alpha: 0.5, blend: 2 }, swamp: { color: 0x2a9a8a, alpha: 0.12, blend: 0 } }, // blend: 0 = normal paint, 2 = MULTIPLY (darkens and colours like a filter); the forest uses multiply since v1.9.103
   // Test helpers of the tune panel (TEST tab). wave = stage starts at this wave (1-10), level = weapon level at the start (-1 = by wave), god = 1: no damage taken. Normal play: 1, -1, 0.
   testing: { wave: 1, level: -1, god: 0 },
+  // The stage boss (src/boss.js): the Necromancer, after the last wave of the Swamp. file = assets sheet with frames of frameW x frameH,
+  // centreY = the middle of the figure inside a frame, scale = size. hp: with a fresh witch at full weapon level about 30 seconds.
+  // It appears (appearS), waits (waitS), casts one attack (rings, spiral, goo in turn), rests (restS), breaks apart (vanishS) and
+  // appears in another of the spots. y = height of its middle. arriveDelayS = after the field is empty.
+  boss: { stage: 'swamp', file: 'enemies/necromancer.png', frameW: 108, frameH: 105, centreY: 73, scale: 2, hitW: 30, hitH: 50,
+    hp: 420, score: 1000, arriveDelayS: 1.5, spots: [58, 118, 180], y: 112, yJitter: 18, bob: 4,
+    appearS: 0.6, waitS: 0.5, restS: 1.1, vanishS: 0.5, pieces: 26, pieceColors: [0xb15bd6, 0xc89cff, 0xffffff],
+    glowColor: 0xb98cff, glowR: 78, glowAlpha: 0.95, flashAlpha: 0.18, flashMs: 40,
+    // firstS = time into the attack of the first shot (the staff goes up first), everyS = between shots, lastS = length of the attack
+    rings: { count: 3, shots: 14, speed: 78, firstS: 0.55, everyS: 0.75, lastS: 2.6 },
+    spiral: { shots: 28, step: 0.44, speed: 78, firstS: 0.6, everyS: 0.09, lastS: 3.3 },
+    goo: { lanes: [50, 120, 190], y: [195, 290], drift: 50, /* how far the ground carries a landing spot while the blob flies */ clear: 50, firstS: 0.6, everyS: 0.45, lastS: 2.2 },
+    bar: { w: 160, h: 5, y: 40, color: 0xc06bff },
+    dieS: 1.3, blasts: 6,
+    coinFans: [{ coins: 10, coinSpread: 70, coinHop: 60 }, { coins: 10, coinSpread: 140, coinHop: 100 }, { coins: 10, coinSpread: 210, coinHop: 135 }] },
   // Difficulty dials (1 = normal). The tune panel (HARD tab) changes them. enemyHp / enemySpeed apply to enemies that spawn after the change; the rest apply at once.
   // How hard each stage is: multiplies enemy health and flying speed (on top of the dials below). Waves: src/waves.js (forest), src/waves-swamp.js (swamp).
   stageDifficulty: { forest: { hp: 0.75, speed: 1, batStagger: 0 }, swamp: { hp: 1.05, speed: 1, batStagger: 20 } }, // batStagger: bats in a line fly this far left / right of it in turn (px); 0 = single file

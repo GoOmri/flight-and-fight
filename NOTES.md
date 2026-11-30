@@ -1580,3 +1580,9 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 ## 2026-11-30 v1.9.236: steeper shop prices (branch medium-prices)
 - All three upgrades: 30, 50, 80, 120, 170, 230, 300, 390, 500, 640 (was 30 ... 320). Bought levels stay.
 - Checked in the browser: the shop shows the new prices and 640 fits the button.
+
+## 2026-11-30: swamp boss (v1.9.237)
+- New src/boss.js (numbers: config boss), assets/enemies/necromancer.png. After wave 10 of the Swamp: Necromancer, size x2, soft violet glow, health bar, attacks rings / spiral / goo rain in turn, relocates between attacks, dies with 30 coins, stage clear. Test panel / ?wave=11 starts at the boss.
+- Checked in the browser (canvas mode, god mode): arrives, attacks, death, coins, stage clear, game over during the fight, forest unchanged. A simple automatic player at full weapon level, no upgrades, needed about 25 s without dodging.
+- UNVERIFIED (phone): how hard and how long it feels, bullet gaps, size, readability, sounds (reuses old ones; no swamp music).
+- Repo stays public for now (Omri); the Necromancer licence forbids distributing its files.

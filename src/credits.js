@@ -7,7 +7,7 @@ export const CREDITS = [
     ['Floating skull', ['Will Tice']],
     ['Cats', ['Pet Cats Pack (CC0)']],
     ['Forest', ['Immunity']],
-    ['Swamp', ['frodigefrodo']],
+    ['Swamp, swamp boss', ['frodigefrodo, CreativeKind']],
     ['Menu night scene', ['Pekschi']],
     ['Chest, hearts, stars, potion', ['Frakassets (CC BY 4.0)']],
     ['Witch shot, round shot', ['FoX71']],
