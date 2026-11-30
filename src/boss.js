@@ -1,7 +1,7 @@
 // The stage boss (Swamp: the Necromancer). Comes after the last wave. It floats down from above and its health bar wipes in.
 // Then it casts one of its attacks while sliding sideways, rests, and teleports (a white streak shows where to), again and
 // again. Attacks in turn: rings, spiral, goo rain. Every shot leaves from the tip of its staff, which glows first. Dying:
-// quick jumps, back to the middle, then a long finale, whiter and shakier all the way. Numbers: config.js (boss).
+// jumps that get quicker while it turns white, all white in the middle, it shakes, explodes and crumbles. Numbers: config.js (boss).
 import { CONFIG as C } from './config.js';
 import { sfx } from './sound.js';
 import { FONT } from './hud.js';
@@ -33,7 +33,7 @@ export class Boss {
     this.scene = scene;
     this.state = 'waiting'; this.t = 0; this.done = false; this.spr = null;
     this.turn = 0; this.hp = this.max = C.boss.hp; this.flashUntil = 0;
-    this.dir = 0; this.lines = []; this.deadFor = 0;
+    this.dir = 0; this.lines = []; this.deadFor = 0; this.bits = 0;
     scene.makeWhiteSheet('boss');
     for (const [name, [first, n, fps, repeat]] of Object.entries(ANIMS)) {
       const key = 'boss_' + name;
@@ -167,21 +167,27 @@ export class Boss {
     } else if (this.state === 'flee') {
       alpha = this.flee();
     }
-    let x = this.x, y = this.y + (this.state === 'flee' ? 0 : bob), white = time < this.flashUntil ? B.flashAlpha : 0, pulse = 0.8 + 0.2 * Math.sin(time / 300);
+    let x = this.x, y = this.y + (this.state === 'flee' || this.state === 'crumble' ? 0 : bob), white = time < this.flashUntil ? B.flashAlpha : 0, pulse = 0.8 + 0.2 * Math.sin(time / 300);
     if (this.state === 'dying') {
       const k = this.dying(dt); // 0..1 how far through the finale
-      if (this.state === 'gone') return;
-      pulse = 1 + 0.7 * k + 0.25 * Math.sin(time / 50);
+      pulse = 1 + 0.9 * k + 0.25 * Math.sin(time / 50);
     }
-    if (this.state === 'flee' || this.state === 'dying') { // whiter and shakier from the first jump to the end
+    if (this.state === 'crumble') {
+      const k = this.crumble(dt); // 0..1 how far fallen apart
+      if (this.state === 'gone') return;
+      white = Math.max(0, 1 - this.t / 0.4); // the white drains away as the pieces start to fall
+      alpha = Math.min(1, (1 - k) * 2.5);
+      pulse = 1 - k;
+    }
+    if (this.state === 'flee' || this.state === 'dying') { // whiter during the jumps (flickering faster and faster), shakier all the way
       this.deadFor += dt;
-      const d = Math.min(1, this.deadFor / (this.hops.length * B.hopS + B.shakeS)); // full strength just before it breaks up
-      const amp = B.shake[0] + (B.shake[1] - B.shake[0]) * d;
+      const jumpS = B.hopS.reduce((a, b) => a + b, 0), d = Math.min(1, this.deadFor / jumpS), h = Math.min(1, Math.max(0, this.deadFor - jumpS) / B.shakeS);
+      const amp = B.shake[0] + (B.shake[1] - B.shake[0]) * d + (B.shake[2] - B.shake[1]) * h;
       x += (Math.random() - 0.5) * amp; y += (Math.random() - 0.5) * amp * 0.7;
-      white = (B.white[0] + (B.white[1] - B.white[0]) * d) * (Math.floor(this.deadFor * (8 + 16 * d)) % 2 ? 1 : 0.7); // flickers faster and faster
+      white = (B.white[0] + (B.white[1] - B.white[0]) * d) * (d < 1 && Math.floor(this.deadFor * (8 + 16 * d)) % 2 === 0 ? 0.7 : 1);
     }
     this.spr.setPosition(x, y).setAlpha(alpha);
-    this.glow.setPosition(x, y).setScale(B.glowR / 32 * Math.max(1, pulse)).setAlpha(alpha * B.glowAlpha * Math.min(1, pulse));
+    this.glow.setPosition(x, y).setScale(B.glowR / 32 * Math.max(1, pulse)).setAlpha(alpha * B.glowAlpha * Math.max(0, Math.min(1, pulse)));
     this.white.setVisible(white > 0 && alpha > 0);
     if (white > 0) this.white.setFrame(this.spr.frame.name).setPosition(x, y).setAlpha(white * alpha);
     this.chargeUpdate(time);
@@ -277,22 +283,24 @@ export class Boss {
     this.hop = -1; this.moved = false;
   }
 
-  // each hop: break apart where it is, appear at the next spot. Returns how visible it is.
+  // each hop: break apart where it is, appear at the next spot; every hop is quicker than the one before. Returns how visible it is.
   flee() {
-    const B = C.boss, half = B.hopS / 2, n = Math.floor(this.t / B.hopS);
+    const B = C.boss;
+    let n = 0, from = 0; // the hop going on now, and when it began
+    while (n < this.hops.length && this.t >= from + B.hopS[n]) from += B.hopS[n++];
     if (n >= this.hops.length) { this.go('dying'); this.nextBlast = 0.1; this.rays = this.scene.add.graphics().setDepth(C.enemies.depth - 0.4); return 1; }
+    const half = B.hopS[n] / 2;
     if (n !== this.hop) { this.hop = n; this.moved = false; this.pieces(false, half); this.streak(...this.hops[n], half); }
-    const into = this.t - n * B.hopS;
+    const into = this.t - from;
     if (into < half) return 1 - into / half;
     if (!this.moved) { this.moved = true; [this.x, this.y] = this.hops[n]; this.pieces(true, half); sfx('enemyHit'); }
     return (into - half) / half;
   }
 
-  // shakeS: it shudders, light breaks out of it, blasts come faster; then it breaks up (death animation) and the finale
+  // all white in the middle: it shudders harder, light breaks out of it, the rumble comes faster; then the explosion
   dying(dt) {
-    const s = this.scene, B = C.boss, end = B.shakeS + B.breakS, k = Math.min(1, this.t / end);
-    if (this.t >= end) { this.finale(); return 1; }
-    if (this.t >= B.shakeS && this.shots === 0) { this.shots = 1; this.spr.play('boss_death'); }
+    const s = this.scene, B = C.boss, k = Math.min(1, this.t / B.shakeS);
+    if (this.t >= B.shakeS) { this.finale(); return 1; }
     const g = this.rays, len = 45 + 130 * k * k, turn = this.t * (0.8 + 2 * k);
     g.clear();
     for (let i = 0; i < B.rays; i++) { // beams of light turning behind it
@@ -302,19 +310,9 @@ export class Boss {
     this.nextBlast -= dt;
     if (this.nextBlast <= 0) {
       this.nextBlast = 0.34 - 0.24 * k;
-      this.blast(this.x + Phaser.Math.Between(-30, 30), this.y + Phaser.Math.Between(-45, 45));
       s.cameras.main.shake(90, 0.003 + 0.006 * k); sfx('enemyDie');
     }
     return k;
-  }
-
-  // a burst of purple and white squares (painted: they keep their colour in CANVAS mode)
-  blast(x, y) {
-    const s = this.scene, B = C.boss;
-    for (let i = 0; i < 16; i++) {
-      const a = Math.random() * TAU, v = 40 + Math.random() * 110;
-      s.emit(s.sparks, x, y, Math.cos(a) * v, Math.sin(a) * v, 0.25 + Math.random() * 0.3, 2 + Math.random() * 3, B.pieceColors[i % B.pieceColors.length], C.enemies.depth + 0.07, true, 0, true);
-    }
   }
 
   // white flash, rings, a shower of sparks, the coins burst out
@@ -336,8 +334,23 @@ export class Boss {
     for (const f of B.coinFans) s.dropEnemyCoins(x, y, { ...f, delay: C.coin.thankDelayMs });
     const rays = this.rays;
     s.tweens.add({ targets: rays, alpha: 0, duration: 500, onComplete: () => rays.destroy() });
-    this.spr.destroy(); this.glow.destroy(); this.white.destroy(); this.charge.destroy(); this.bar.destroy(); this.name.destroy();
-    this.state = 'gone'; this.done = true;
+    this.go('crumble'); // what is left of it falls apart
+    this.spr.play('boss_death');
+  }
+
+  // after the explosion: the figure comes apart (death animation) and its pieces drop. Returns how far (0..1).
+  crumble(dt) {
+    const s = this.scene, B = C.boss, k = Math.min(1, this.t / B.crumbleS);
+    if (k >= 1) {
+      this.spr.destroy(); this.glow.destroy(); this.white.destroy(); this.charge.destroy(); this.bar.destroy(); this.name.destroy();
+      this.state = 'gone'; this.done = true;
+      return 1;
+    }
+    for (this.bits += B.crumbleBits * dt; this.bits >= 1; this.bits--) { // from the top first, lower and lower
+      const x = this.x + Phaser.Math.Between(-28, 28), y = this.y - 55 + 100 * k + Phaser.Math.Between(-14, 14);
+      s.emit(s.sparks, x, y, Math.random() * 30 - 15, Math.random() * 30, 0.5 + Math.random() * 0.5, 2 + Math.random() * 3, B.pieceColors[(Math.random() * B.pieceColors.length) | 0], C.enemies.depth + 0.05, true, 220, true);
+    }
+    return k;
   }
 
   // shown = how much of the bar is wiped in so far, from the left (1 = all of it)
