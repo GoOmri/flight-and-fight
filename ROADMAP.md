@@ -58,7 +58,8 @@ Decided 24 Nov, in this order. Each is taught alone in an easy wave first. Dange
 3. DONE (v1.9.228) Swamp enemy: the slime with goo puddles. (Replaced the curving spore, then the floating skull; built before 1 and 2.)
 - Swamp music: still wanted, not part of the circle shooter work.
 
-### 4b. Swamp boss: BUILT (v1.9.237), phone check next
+### 4b. Swamp boss: BUILT (v1.9.237), felt good on the phone (Omri, 30 Nov)
+- v1.9.238 (Omri, 30 Nov): stronger hit flash; Swamp enemy health about 20% lower (stage multiplier 0.85), boss unchanged. Phone check next.
 - Built 30 Nov: the Necromancer, a little larger than the sketches (Omri). After wave 10; appears, casts rings / spiral / goo rain in turn, breaks apart and reappears elsewhere; health bar; dies with 30 coins, then stage clear. Counts for the kill-all star. Test panel "Start at wave" goes one past 10 = "Boss".
 - To tune after Omri plays it: length of the fight (health 420), size, bullet speed, glow, hit flash.
 - Later: Swamp music, boss sounds of its own, an angrier second half (not asked for).

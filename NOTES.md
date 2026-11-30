@@ -1586,3 +1586,7 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 - Checked in the browser (canvas mode, god mode): arrives, attacks, death, coins, stage clear, game over during the fight, forest unchanged. A simple automatic player at full weapon level, no upgrades, needed about 25 s without dodging.
 - UNVERIFIED (phone): how hard and how long it feels, bullet gaps, size, readability, sounds (reuses old ones; no swamp music).
 - Repo stays public for now (Omri); the Necromancer licence forbids distributing its files.
+
+## 2026-11-30: swamp health and boss flash (v1.9.238)
+- Omri: boss felt good; its hit flash too faint; swamp enemies spongy. Swamp enemy health 1.05 -> 0.85 (forest 0.75; boss unchanged), boss hit flash stronger and a little longer.
+- UNVERIFIED (phone): both. All 4 swamp stars are now a bit easier too.
