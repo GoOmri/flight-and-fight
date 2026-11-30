@@ -1603,3 +1603,7 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 ## 2026-11-30: new boss death (v1.9.241)
 - Omri's description: 7 jumps that get quicker (0.7 s down to 0.2 s, 3.2 s together) while it turns white; all white when it arrives in the middle; 1.5 s of glow, light beams and harder shaking; the big explosion; then it crumbles (1.25 s) and the stage is cleared. The small blasts are gone (their rumble sound and screen shake stay).
 - UNVERIFIED (phone): timing, brightness, sound, how the crumble looks.
+
+## 2026-11-30: quicker boss arrival, mirrored on the right, steeper death jumps (v1.9.242)
+- Omri: death jumps speed up exponentially (1.15 s down to 0.09 s, about 3.15 s together); the health bar wipes in while the boss comes down (no wait after); on the right half of the screen the boss is mirrored so the staff points inward (its shots still leave from the staff tip).
+- UNVERIFIED (phone): all three.
