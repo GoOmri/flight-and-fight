@@ -1590,3 +1590,7 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 ## 2026-11-30: swamp health and boss flash (v1.9.238)
 - Omri: boss felt good; its hit flash too faint; swamp enemies spongy. Swamp enemy health 1.05 -> 0.85 (forest 0.75; boss unchanged), boss hit flash stronger and a little longer.
 - UNVERIFIED (phone): both. All 4 swamp stars are now a bit easier too.
+
+## 2026-11-30: boss name, staff shots, bigger death (v1.9.239)
+- Omri: white name "Necromancer" above a health bar half as high; every shot leaves from the staff tip, which glows first (about 0.9 s warning); on death 3 quick jumps, back to the middle, shudder with light beams and blasts, break up, white flash, circles, sparks, coins. Boss sits a bit lower (y 138) so the raised staff stays under the bar.
+- UNVERIFIED (phone): how the warning, the lower position and the death feel; the flash strength.
