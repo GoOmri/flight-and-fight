@@ -294,7 +294,7 @@ export class Boss {
     const B = C.boss;
     let n = 0, from = 0; // the hop going on now, and when it began
     while (n < this.hops.length && this.t >= from + B.hopS[n]) from += B.hopS[n++];
-    if (n >= this.hops.length) { this.go('dying'); this.nextBlast = 0.1; this.rays = this.scene.add.graphics().setDepth(C.enemies.depth - 0.4); return 1; }
+    if (n >= this.hops.length) { [this.x, this.y] = B.dieAt; this.face(); /* a slow frame can skip the very short last jump */ this.go('dying'); this.nextBlast = 0.1; this.rays = this.scene.add.graphics().setDepth(C.enemies.depth - 0.4); return 1; }
     const half = B.hopS[n] / 2;
     if (n !== this.hop) { this.hop = n; this.moved = false; this.pieces(false, half); this.streak(...this.hops[n], half); }
     const into = this.t - from;
