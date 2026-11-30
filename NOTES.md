@@ -1611,3 +1611,6 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 ## 2026-11-30: clearer version number on the menu (v1.9.243)
 - Omri: "more opaque". The version text at the bottom of the menu went from 0.4 to 0.85 (1 = solid).
 - UNVERIFIED (phone): whether it is now strong enough.
+
+## 2026-11-30: roadmap made linear (no game change)
+- Omri: the name is Fight and Flight; polish what we have and fix the main loop first, then expand. ROADMAP.md is now one numbered line. The name in the game is not changed yet.
