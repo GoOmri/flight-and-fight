@@ -1,4 +1,4 @@
-// The stage boss (Swamp: the Necromancer). Comes after the last wave. It floats down from above and its health bar wipes in.
+// The stage boss (Swamp: the Necromancer). Comes after the last wave. It floats down from above while its health bar wipes in.
 // Then it casts one of its attacks while sliding sideways, rests, and teleports (a white streak shows where to), again and
 // again. Attacks in turn: rings, spiral, goo rain. Every shot leaves from the tip of its staff, which glows first. Dying:
 // jumps that get quicker while it turns white, all white in the middle, it shakes, explodes and crumbles. Numbers: config.js (boss).
@@ -65,6 +65,7 @@ export class Boss {
     s.enemiesSpawned++;
     this.name.setAlpha(0);
     this.spr.play('boss_idle');
+    this.startDrift(); this.face(); // which way it will slide, and so which way round it comes down
     this.go('enter');
   }
 
@@ -72,6 +73,13 @@ export class Boss {
     this.go('appear');
     this.spr.play('boss_idle');
     this.pieces(true);
+  }
+
+  // the staff is on the picture's right side: on the right half of the screen it is mirrored, so the staff points inward.
+  // Decided when it arrives somewhere, by where it will be a little way into its slide (it does not turn while sliding)
+  face() {
+    const left = this.x + this.dir * C.boss.driftEdge > W / 2;
+    this.spr.setFlipX(left); this.white.setFlipX(left);
   }
 
   // slide toward the witch's side, so she cannot stay in one place; at the edge it turns back
@@ -131,18 +139,15 @@ export class Boss {
     const bob = Math.sin(time / 420) * B.bob;
     let alpha = 1;
     if (this.state === 'wait' || this.state === 'attack' || this.state === 'rest') this.drift(dt);
-    if (this.state === 'enter') { // floats down from above the screen, slowing as it arrives
-      const k = Math.min(1, this.t / B.enterS);
+    if (this.state === 'enter') { // floats down from above, slowing as it arrives; on the way the name fades in and the bar wipes in
+      const k = Math.min(1, this.t / B.enterS), shown = Math.min(1, this.t / B.barS);
       this.y = B.enterY + (B.y - B.enterY) * Math.sin(k * Math.PI / 2);
-      if (k >= 1) this.go('bar');
-    } else if (this.state === 'bar') { // the name fades in, the health bar wipes in from left to right
-      const k = Math.min(1, this.t / B.barS);
-      this.name.setAlpha(Math.min(1, k * 2));
-      this.drawBar(k);
-      if (k >= 1) { this.startDrift(); this.go('wait'); }
+      this.name.setAlpha(Math.min(1, shown * 2));
+      this.drawBar(shown);
+      if (k >= 1 && shown >= 1) this.go('wait');
     } else if (this.state === 'appear') {
       alpha = Math.min(1, this.t / B.appearS);
-      if (this.t >= B.appearS) { this.startDrift(); this.go('wait'); }
+      if (this.t >= B.appearS) this.go('wait');
     } else if (this.state === 'wait') {
       if (this.t >= B.waitS) {
         this.attack = ATTACKS[this.turn++ % ATTACKS.length];
@@ -162,6 +167,7 @@ export class Boss {
       alpha = Math.max(0, 1 - this.t / B.vanishS);
       if (this.t >= B.vanishS) {
         [this.x, this.y] = this.next;
+        this.startDrift(); this.face();
         this.appear(); alpha = 0;
       }
     } else if (this.state === 'flee') {
@@ -196,7 +202,7 @@ export class Boss {
   // where the end of the staff is right now
   tip() {
     const B = C.boss, p = TIP[this.spr.frame.name] || TIP[0];
-    return { x: this.spr.x + (p[0] - B.frameW / 2) * B.scale, y: this.spr.y + (p[1] - B.centreY) * B.scale };
+    return { x: this.spr.x + (p[0] - B.frameW / 2) * B.scale * (this.spr.flipX ? -1 : 1), y: this.spr.y + (p[1] - B.centreY) * B.scale };
   }
 
   // the light on the staff: grows before the first shot (sparks are drawn into it), beats while it shoots, then fades
@@ -280,7 +286,7 @@ export class Boss {
     s.addScore(B.score);
     s.enemiesKilled++; s.medals.onKill(s.enemiesKilled); s.syncMedals();
     this.hops = [...Phaser.Utils.Array.Shuffle(B.fleeSpots.slice()), B.dieAt]; // quick jumps, then the middle
-    this.hop = -1; this.moved = false;
+    this.hop = -1; this.moved = false; this.dir = 0; // no sliding while dying
   }
 
   // each hop: break apart where it is, appear at the next spot; every hop is quicker than the one before. Returns how visible it is.
@@ -293,7 +299,7 @@ export class Boss {
     if (n !== this.hop) { this.hop = n; this.moved = false; this.pieces(false, half); this.streak(...this.hops[n], half); }
     const into = this.t - from;
     if (into < half) return 1 - into / half;
-    if (!this.moved) { this.moved = true; [this.x, this.y] = this.hops[n]; this.pieces(true, half); sfx('enemyHit'); }
+    if (!this.moved) { this.moved = true; [this.x, this.y] = this.hops[n]; this.face(); this.pieces(true, half); sfx('enemyHit'); }
     return (into - half) / half;
   }
 
