@@ -52,7 +52,7 @@ export class Tune {
     this.texts.push(t); return t;
   }
 
-  change(r, dir) { setp(r[1], Math.min(r[4], Math.max(r[3], getp(r[1]) + dir * r[2]))); this.draw(); }
+  change(r, dir) { const max = r[1] === 'testing.wave' && this.scene.boss ? this.scene.stageWaves.length + 1 : r[4]; /* one past the last wave = the boss */ setp(r[1], Math.min(max, Math.max(r[3], getp(r[1]) + dir * r[2]))); this.draw(); }
 
   restart() { this.scene.physics.world.resume(); this.scene.scene.restart(this.scene.startData); } // play again with the numbers above
 
@@ -98,7 +98,7 @@ export class Tune {
     ROWS.forEach((r, i) => {
       const y = PANEL.y + PANEL.top + i * PANEL.rowH, cy = y + PANEL.rowH / 2;
       T(PANEL.x + 8, cy, r[0], 0);
-      T(PANEL.x + 150, cy, String(getp(r[1])), 1);
+      T(PANEL.x + 150, cy, r[1] === 'testing.wave' && this.scene.boss && getp(r[1]) > this.scene.stageWaves.length ? 'Boss' : String(getp(r[1])), 1);
       button(PANEL.x + 158, y + 2, BTN.w, BTN.h, '-', () => this.change(r, -1));
       button(PANEL.x + 192, y + 2, BTN.w, BTN.h, '+', () => this.change(r, 1));
     });

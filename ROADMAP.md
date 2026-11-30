@@ -9,7 +9,7 @@ Sizes: **S** = small (one sitting), **M** = medium, **L** = large (plan first, s
 - 2 stages: Forest and Swamp. Each has its own 10 waves, difficulty and cat colours. Forest has 3 enemies (bat, ghost, fire wisp); the Swamp has the slime (goo puddles) and the vulture too (v1.9.228). The Swamp has no music of its own.
 - Stages 3, 4, 5 are locked placeholders. They ask for 5, 8, 11 stars; the two stages give 8.
 - 4 stars per stage (cats, coins, all enemies, no hit). Shop (the cauldron): magnet, damage, fire speed, 10 levels each.
-- No boss, no spells. Saves live only in the browser.
+- One boss (Swamp, v1.9.237), no spells. Saves live only in the browser.
 
 ## The order (AGREED by Omri, 28 Nov 2026)
 
@@ -58,13 +58,11 @@ Decided 24 Nov, in this order. Each is taught alone in an easy wave first. Dange
 3. DONE (v1.9.228) Swamp enemy: the slime with goo puddles. (Replaced the curving spore, then the floating skull; built before 1 and 2.)
 - Swamp music: still wanted, not part of the circle shooter work.
 
-### 4b. Swamp boss at the end of the stage (L, plan first)
-- Omri, 29 Nov: "we still have to add a boss to the end later". Noted as the Swamp (the Forest has none). Idea from 20 Nov: the Necromancer art, shot patterns (spirals and walls).
-- PLANNED (Omri's picks, 30 Nov), waits for "go": Necromancer; comes after wave 10; about 30 s, same all through; attacks A Rings, B Spiral, D Goo rain (moving sketches: art-packs/_tools/choose/boss.html). Replaces the 20 Nov "spirals and walls".
-- Build in two steps. 1: arrives, drifts, vanishes and reappears elsewhere between attacks (Omri asked 30 Nov for it to change location), health bar, rings, dies with coins, stage clear. 2: spiral, goo rain, warning and polish.
-- Ask before step 1 is pushed: the Necromancer licence bans distributing the files, and this repo is public.
-- URGENT, Omri to choose (30 Nov): several art and sound packs already in this repo do not allow redistribution, and the repo is public. Fix the repo (private with GitHub Pro, or private with another host) BEFORE adding the Necromancer art. Checked 30 Nov: 0 forks.
-- Test panel "Start at wave" 11 should jump to the boss. Still no Swamp music.
+### 4b. Swamp boss: BUILT (v1.9.237), phone check next
+- Built 30 Nov: the Necromancer, a little larger than the sketches (Omri). After wave 10; appears, casts rings / spiral / goo rain in turn, breaks apart and reappears elsewhere; health bar; dies with 30 coins, then stage clear. Counts for the kill-all star. Test panel "Start at wave" goes one past 10 = "Boss".
+- To tune after Omri plays it: length of the fight (health 420), size, bullet speed, glow, hit flash.
+- Later: Swamp music, boss sounds of its own, an angrier second half (not asked for).
+- Repository: Omri, 30 Nov: "Keep it public for now". Known risk: several packs in it (the Necromancer too) forbid redistributing their files. Ask again before release.
 
 ### 5. Stage 3 (L)
 - Needs: a theme (DESIGN.md idea: Dusk Sea), art, waves, cats, music.

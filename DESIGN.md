@@ -106,7 +106,7 @@ Lightning and glowing cracks stay dull so they never look like red shots or coin
 | Crates | Treasure chests | brown wood, light lid, shine; open and spill coins |
 | Medals | Medals | round badge with a small picture, grey until won |
 | Wave pips | Tiny moons | hollow = coming, full = done; the last one is a big moon |
-| Boss | Guardian | see 4 |
+| Boss | Guardian | see 4 (Swamp: the Necromancer, built v1.9.237: rings, spiral, goo rain) |
 | Result screen | "Back at the hut" | the witch sits with her cats; medals pop onto a shelf |
 | Hangar | Hut + cauldron | cosy room, cauldron in the middle, shelves |
 | Stage select | Map | old parchment map, a broom trail joins the places |
