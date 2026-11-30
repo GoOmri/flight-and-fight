@@ -36,7 +36,7 @@ const shine = own => ({ ...SHINE, ...own, glow: { ...SHINE.glow, ...(own.glowOve
 const BTN = { big: 96 /* the main action: Play, Continue, Restart at the end */, normal: 64 /* other picture buttons */, corner: 26 /* X and the pause button; the menu cog picture is 26.7 */ };
 
 export const CONFIG = {
-  version: "1.9.239", // bump on every push so the player/Omri can see the build
+  version: "1.9.240", // bump on every push so the player/Omri can see the build
   // Start menu (src/scenes/MenuScene.js). All sizes are logical px (game is 240x427).
   menu: {
     // UI palette (purple / pink / cyan / cream on dark; flat, no glow). Used by the menu, the end screen and the plates.
@@ -318,7 +318,10 @@ export const CONFIG = {
   // appears in another of the spots. y = height of its middle. arriveDelayS = after the field is empty.
   boss: { stage: 'swamp', file: 'enemies/necromancer.png', frameW: 108, frameH: 105, centreY: 73, scale: 2, hitW: 30, hitH: 50,
     hp: 420, score: 1000, arriveDelayS: 1.5, name: 'Necromancer', spots: [58, 118, 180], y: 138, /* low enough that the raised staff stays under the health bar */ yJitter: 18, bob: 4,
-    appearS: 0.6, waitS: 0.5, restS: 1.1, vanishS: 0.5, pieces: 26, pieceColors: [0xb15bd6, 0xc89cff, 0xffffff],
+    appearS: 0.22, waitS: 0.5, restS: 1.1, vanishS: 0.18, /* the two halves of a mid-fight teleport */
+    enterY: -80, enterS: 2.2, barS: 0.9, /* arrival: from this y above the screen down to y, then the health bar wipes in from the left */
+    drift: 14, driftX: [42, 198], /* from appearing to teleporting it slides sideways (px/s) toward the witch's side, inside these x */
+    line: { fadeS: 0.28, w: 5, color: 0xc89cff }, /* the white streak from where it was to where it goes (color = its soft edge) */ pieces: 26, pieceColors: [0xb15bd6, 0xc89cff, 0xffffff],
     glowColor: 0xb98cff, glowR: 78, glowAlpha: 0.95, flashAlpha: 0.32, flashMs: 55,
     // firstS = time into the attack of the first shot (the staff goes up first), everyS = between shots, lastS = length of the attack
     rings: { count: 3, shots: 14, speed: 78, firstS: 0.9, everyS: 0.75, lastS: 2.95 },
@@ -326,8 +329,9 @@ export const CONFIG = {
     goo: { lanes: [50, 120, 190], y: [195, 290], drift: 50, /* how far the ground carries a landing spot while the blob flies */ clear: 50, firstS: 0.9, everyS: 0.45, lastS: 2.5 },
     charge: { r: 21, colors: [0xffffff, 0xff8a8a, 0xe0243c] }, // the light on the staff tip before and while it shoots (r = its size)
     bar: { w: 160, h: 2.5, y: 46, nameUp: 8, color: 0xc06bff }, // nameUp: the name sits this far above the bar
-    // dying: 3 jumps to places of fleeSpots (hopS each), a last one to dieAt, shakeS of shuddering with light beams, breakS of breaking up
-    fleeSpots: [[45, 100], [195, 100], [55, 235], [185, 235]], dieAt: [120, 165], hopS: 0.34, shakeS: 1.5, breakS: 1.2, rays: 10, finaleBits: 70,
+    // dying: a jump to every place of fleeSpots in random order (hopS each), a last one to dieAt, shakeS of shuddering with light beams, breakS of breaking up.
+    // All through it gets whiter (white: from, to) and shakes harder (shake: from, to px)
+    fleeSpots: [[45, 100], [195, 100], [55, 235], [185, 235], [120, 95], [75, 175]], dieAt: [120, 165], hopS: 0.2, white: [0.1, 1], shake: [1, 9], shakeS: 1.5, breakS: 1.2, rays: 10, finaleBits: 70,
     coinFans: [{ coins: 10, coinSpread: 70, coinHop: 60 }, { coins: 10, coinSpread: 140, coinHop: 100 }, { coins: 10, coinSpread: 210, coinHop: 135 }] },
   // Difficulty dials (1 = normal). The tune panel (HARD tab) changes them. enemyHp / enemySpeed apply to enemies that spawn after the change; the rest apply at once.
   // How hard each stage is: multiplies enemy health and flying speed (on top of the dials below). Waves: src/waves.js (forest), src/waves-swamp.js (swamp).

@@ -1,6 +1,7 @@
-// The stage boss (Swamp: the Necromancer). Comes after the last wave. It appears, casts one of its attacks, rests, breaks
-// apart and appears somewhere else, again and again. Attacks in turn: rings, spiral, goo rain. Every shot leaves from the tip
-// of its staff, which glows first. Dying: three quick jumps, back to the middle, then a long finale. Numbers: config.js (boss).
+// The stage boss (Swamp: the Necromancer). Comes after the last wave. It floats down from above and its health bar wipes in.
+// Then it casts one of its attacks while sliding sideways, rests, and teleports (a white streak shows where to), again and
+// again. Attacks in turn: rings, spiral, goo rain. Every shot leaves from the tip of its staff, which glows first. Dying:
+// quick jumps, back to the middle, then a long finale, whiter and shakier all the way. Numbers: config.js (boss).
 import { CONFIG as C } from './config.js';
 import { sfx } from './sound.js';
 import { FONT } from './hud.js';
@@ -31,7 +32,8 @@ export class Boss {
   constructor(scene) {
     this.scene = scene;
     this.state = 'waiting'; this.t = 0; this.done = false; this.spr = null;
-    this.turn = 0; this.spot = 1; this.hp = this.max = C.boss.hp; this.flashUntil = 0;
+    this.turn = 0; this.hp = this.max = C.boss.hp; this.flashUntil = 0;
+    this.dir = 0; this.lines = []; this.deadFor = 0;
     scene.makeWhiteSheet('boss');
     for (const [name, [first, n, fps, repeat]] of Object.entries(ANIMS)) {
       const key = 'boss_' + name;
@@ -49,7 +51,7 @@ export class Boss {
 
   start() {
     const s = this.scene, B = C.boss;
-    this.x = B.spots[this.spot]; this.y = B.y;
+    this.x = B.spots[1]; this.y = B.enterY;
     this.glow = s.add.image(this.x, this.y, 'boss_glow').setScale(B.glowR / 32).setDepth(C.enemies.depth - 0.5); // normal paint: the ADD blend washed the figure out in CANVAS mode
     const spr = this.spr = s.physics.add.sprite(this.x, this.y, 'boss', 0).setOrigin(0.5, B.centreY / B.frameH).setScale(B.scale).setDepth(C.enemies.depth);
     spr.body.setSize(B.hitW, B.hitH, false).setOffset(B.frameW / 2 - B.hitW / 2, B.centreY - B.hitH / 2);
@@ -61,14 +63,48 @@ export class Boss {
     s.physics.add.overlap(spr, s.bullets, (boss, b) => this.hit(b));
     s.physics.add.overlap(s.ship, spr, () => { if (this.solid) s.hurtPlayer(); });
     s.enemiesSpawned++;
-    this.drawBar();
-    this.appear();
+    this.name.setAlpha(0);
+    this.spr.play('boss_idle');
+    this.go('enter');
   }
 
   appear() {
     this.go('appear');
     this.spr.play('boss_idle');
     this.pieces(true);
+  }
+
+  // slide toward the witch's side, so she cannot stay in one place; at the edge it turns back
+  startDrift() {
+    const [lo, hi] = C.boss.driftX;
+    this.dir = this.scene.ship.x < this.x ? -1 : 1;
+    if (this.x + this.dir * 30 < lo || this.x + this.dir * 30 > hi) this.dir = -this.dir;
+  }
+
+  drift(dt) {
+    const B = C.boss, [lo, hi] = B.driftX;
+    this.x += this.dir * B.drift * dt;
+    if (this.x <= lo || this.x >= hi) { this.x = Math.max(lo, Math.min(hi, this.x)); this.dir = -this.dir; }
+  }
+
+  // a streak from where it is to where it is going: it shoots out in growS, then thins away
+  streak(x, y, growS) {
+    this.lines.push({ g: this.scene.add.graphics().setDepth(C.enemies.depth + 0.04), a: [this.x, this.y], b: [x, y], growS, t: 0 });
+  }
+
+  updateLines(dt) {
+    const L = C.boss.line;
+    for (let i = this.lines.length - 1; i >= 0; i--) {
+      const l = this.lines[i];
+      l.t += dt;
+      const head = Math.min(1, l.t / l.growS), k = 1 - Math.max(0, l.t - l.growS) / L.fadeS;
+      if (k <= 0) { l.g.destroy(); this.lines.splice(i, 1); continue; }
+      const [ax, ay] = l.a, x = ax + (l.b[0] - ax) * head, y = ay + (l.b[1] - ay) * head;
+      l.g.clear();
+      l.g.lineStyle(L.w * k, L.color, 0.6 * k).lineBetween(ax, ay, x, y);
+      l.g.lineStyle(Math.max(1, L.w * 0.35 * k), 0xffffff, k).lineBetween(ax, ay, x, y);
+      l.g.fillStyle(0xffffff, k).fillCircle(x, y, L.w * 0.6 * k);
+    }
   }
 
   // little squares: flying out when it breaks apart, flying in when it appears
@@ -89,13 +125,24 @@ export class Boss {
       if (this.t >= B.arriveDelayS) this.start();
       return;
     }
+    this.updateLines(dt); // also after it is gone: the last streak must still fade
     if (this.state === 'gone') return;
     this.t += dt;
     const bob = Math.sin(time / 420) * B.bob;
     let alpha = 1;
-    if (this.state === 'appear') {
+    if (this.state === 'wait' || this.state === 'attack' || this.state === 'rest') this.drift(dt);
+    if (this.state === 'enter') { // floats down from above the screen, slowing as it arrives
+      const k = Math.min(1, this.t / B.enterS);
+      this.y = B.enterY + (B.y - B.enterY) * Math.sin(k * Math.PI / 2);
+      if (k >= 1) this.go('bar');
+    } else if (this.state === 'bar') { // the name fades in, the health bar wipes in from left to right
+      const k = Math.min(1, this.t / B.barS);
+      this.name.setAlpha(Math.min(1, k * 2));
+      this.drawBar(k);
+      if (k >= 1) { this.startDrift(); this.go('wait'); }
+    } else if (this.state === 'appear') {
       alpha = Math.min(1, this.t / B.appearS);
-      if (this.t >= B.appearS) this.go('wait');
+      if (this.t >= B.appearS) { this.startDrift(); this.go('wait'); }
     } else if (this.state === 'wait') {
       if (this.t >= B.waitS) {
         this.attack = ATTACKS[this.turn++ % ATTACKS.length];
@@ -106,12 +153,15 @@ export class Boss {
       this[this.attack]();
       if (this.t >= B[this.attack].lastS) { this.spr.play('boss_idle'); this.go('rest'); }
     } else if (this.state === 'rest') {
-      if (this.t >= B.restS) { this.go('vanish'); this.pieces(false); }
+      if (this.t >= B.restS) { // pick where to (well away from here) and show it with the streak
+        const far = B.spots.filter(x => Math.abs(x - this.x) >= 50);
+        this.next = [far[Math.floor(Math.random() * far.length)], B.y + Math.random() * B.yJitter];
+        this.go('vanish'); this.pieces(false); this.streak(this.next[0], this.next[1], B.vanishS);
+      }
     } else if (this.state === 'vanish') {
       alpha = Math.max(0, 1 - this.t / B.vanishS);
-      if (this.t >= B.vanishS) { // somewhere else (never the same spot twice)
-        this.spot = (this.spot + 1 + Math.floor(Math.random() * (B.spots.length - 1))) % B.spots.length;
-        this.x = B.spots[this.spot]; this.y = B.y + Math.random() * B.yJitter;
+      if (this.t >= B.vanishS) {
+        [this.x, this.y] = this.next;
         this.appear(); alpha = 0;
       }
     } else if (this.state === 'flee') {
@@ -119,11 +169,16 @@ export class Boss {
     }
     let x = this.x, y = this.y + (this.state === 'flee' ? 0 : bob), white = time < this.flashUntil ? B.flashAlpha : 0, pulse = 0.8 + 0.2 * Math.sin(time / 300);
     if (this.state === 'dying') {
-      const k = this.dying(dt); // 0..1 how far gone
+      const k = this.dying(dt); // 0..1 how far through the finale
       if (this.state === 'gone') return;
-      x += (Math.random() - 0.5) * (2 + 5 * k); y = this.y + (Math.random() - 0.5) * (1 + 3 * k); // it shudders
-      white = Math.floor(this.t * (6 + 14 * k)) % 2 && this.t < B.shakeS ? 0.55 : 0; // flickers faster and faster
       pulse = 1 + 0.7 * k + 0.25 * Math.sin(time / 50);
+    }
+    if (this.state === 'flee' || this.state === 'dying') { // whiter and shakier from the first jump to the end
+      this.deadFor += dt;
+      const d = Math.min(1, this.deadFor / (this.hops.length * B.hopS + B.shakeS)); // full strength just before it breaks up
+      const amp = B.shake[0] + (B.shake[1] - B.shake[0]) * d;
+      x += (Math.random() - 0.5) * amp; y += (Math.random() - 0.5) * amp * 0.7;
+      white = (B.white[0] + (B.white[1] - B.white[0]) * d) * (Math.floor(this.deadFor * (8 + 16 * d)) % 2 ? 1 : 0.7); // flickers faster and faster
     }
     this.spr.setPosition(x, y).setAlpha(alpha);
     this.glow.setPosition(x, y).setScale(B.glowR / 32 * Math.max(1, pulse)).setAlpha(alpha * B.glowAlpha * Math.min(1, pulse));
@@ -218,7 +273,7 @@ export class Boss {
     s.pop(this.x, this.y - 20, '+' + B.score);
     s.addScore(B.score);
     s.enemiesKilled++; s.medals.onKill(s.enemiesKilled); s.syncMedals();
-    this.hops = [...Phaser.Utils.Array.Shuffle(B.fleeSpots.slice()).slice(0, 3), B.dieAt]; // three quick jumps, then the middle
+    this.hops = [...Phaser.Utils.Array.Shuffle(B.fleeSpots.slice()), B.dieAt]; // quick jumps, then the middle
     this.hop = -1; this.moved = false;
   }
 
@@ -226,7 +281,7 @@ export class Boss {
   flee() {
     const B = C.boss, half = B.hopS / 2, n = Math.floor(this.t / B.hopS);
     if (n >= this.hops.length) { this.go('dying'); this.nextBlast = 0.1; this.rays = this.scene.add.graphics().setDepth(C.enemies.depth - 0.4); return 1; }
-    if (n !== this.hop) { this.hop = n; this.moved = false; this.pieces(false, half); }
+    if (n !== this.hop) { this.hop = n; this.moved = false; this.pieces(false, half); this.streak(...this.hops[n], half); }
     const into = this.t - n * B.hopS;
     if (into < half) return 1 - into / half;
     if (!this.moved) { this.moved = true; [this.x, this.y] = this.hops[n]; this.pieces(true, half); sfx('enemyHit'); }
@@ -247,10 +302,19 @@ export class Boss {
     this.nextBlast -= dt;
     if (this.nextBlast <= 0) {
       this.nextBlast = 0.34 - 0.24 * k;
-      s.explode(this.x + Phaser.Math.Between(-30, 30), this.y + Phaser.Math.Between(-45, 45), true, B.pieceColors, false);
+      this.blast(this.x + Phaser.Math.Between(-30, 30), this.y + Phaser.Math.Between(-45, 45));
       s.cameras.main.shake(90, 0.003 + 0.006 * k); sfx('enemyDie');
     }
     return k;
+  }
+
+  // a burst of purple and white squares (painted: they keep their colour in CANVAS mode)
+  blast(x, y) {
+    const s = this.scene, B = C.boss;
+    for (let i = 0; i < 16; i++) {
+      const a = Math.random() * TAU, v = 40 + Math.random() * 110;
+      s.emit(s.sparks, x, y, Math.cos(a) * v, Math.sin(a) * v, 0.25 + Math.random() * 0.3, 2 + Math.random() * 3, B.pieceColors[i % B.pieceColors.length], C.enemies.depth + 0.07, true, 0, true);
+    }
   }
 
   // white flash, rings, a shower of sparks, the coins burst out
@@ -276,11 +340,14 @@ export class Boss {
     this.state = 'gone'; this.done = true;
   }
 
-  drawBar() {
+  // shown = how much of the bar is wiped in so far, from the left (1 = all of it)
+  drawBar(shown = 1) {
     const g = this.bar, H = C.boss.bar, P = C.menu.pal, x = Math.round((W - H.w) / 2), k = Math.max(0, this.hp / this.max);
     g.clear();
-    g.fillStyle(P.cream, 0.9).fillRect(x - 1, H.y - 1, H.w + 2, H.h + 2); // a thin light frame
-    g.fillStyle(P.dark, 1).fillRect(x - 0.5, H.y - 0.5, H.w + 1, H.h + 1);
-    g.fillStyle(H.color, 1).fillRect(x, H.y, Math.ceil(H.w * k), H.h);
+    if (shown <= 0) return;
+    const w = H.w * shown;
+    g.fillStyle(P.cream, 0.9).fillRect(x - 1, H.y - 1, w + 2, H.h + 2); // a thin light frame
+    g.fillStyle(P.dark, 1).fillRect(x - 0.5, H.y - 0.5, w + 1, H.h + 1);
+    g.fillStyle(H.color, 1).fillRect(x, H.y, Math.ceil(Math.min(w, H.w * k)), H.h);
   }
 }
