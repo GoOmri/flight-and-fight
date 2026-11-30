@@ -320,7 +320,7 @@ export const CONFIG = {
     hp: 420, score: 1000, arriveDelayS: 1.5, name: 'Necromancer', spots: [58, 118, 180], y: 138, /* low enough that the raised staff stays under the health bar */ yJitter: 18, bob: 4,
     appearS: 0.22, waitS: 0.5, restS: 1.1, vanishS: 0.18, /* the two halves of a mid-fight teleport */
     enterY: -80, enterS: 2.2, barS: 0.9, /* arrival: from this y above the screen down to y, then the health bar wipes in from the left */
-    drift: 14, driftX: [42, 198], /* from appearing to teleporting it slides sideways (px/s) toward the witch's side, inside these x */
+    drift: 14, driftX: [42, 198], driftEdge: 30, /* nearer to an edge than this = it starts the other way */ jumpMin: 50, /* a teleport goes at least this far sideways */ /* from appearing to teleporting it slides sideways (px/s) toward the witch's side, inside these x */
     line: { fadeS: 0.28, w: 5, color: 0xc89cff }, /* the white streak from where it was to where it goes (color = its soft edge) */ pieces: 26, pieceColors: [0xb15bd6, 0xc89cff, 0xffffff],
     glowColor: 0xb98cff, glowR: 78, glowAlpha: 0.95, flashAlpha: 0.32, flashMs: 55,
     // firstS = time into the attack of the first shot (the staff goes up first), everyS = between shots, lastS = length of the attack

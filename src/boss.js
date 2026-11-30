@@ -76,9 +76,9 @@ export class Boss {
 
   // slide toward the witch's side, so she cannot stay in one place; at the edge it turns back
   startDrift() {
-    const [lo, hi] = C.boss.driftX;
+    const [lo, hi] = C.boss.driftX, edge = C.boss.driftEdge;
     this.dir = this.scene.ship.x < this.x ? -1 : 1;
-    if (this.x + this.dir * 30 < lo || this.x + this.dir * 30 > hi) this.dir = -this.dir;
+    if (this.x + this.dir * edge < lo || this.x + this.dir * edge > hi) this.dir = -this.dir;
   }
 
   drift(dt) {
@@ -154,7 +154,7 @@ export class Boss {
       if (this.t >= B[this.attack].lastS) { this.spr.play('boss_idle'); this.go('rest'); }
     } else if (this.state === 'rest') {
       if (this.t >= B.restS) { // pick where to (well away from here) and show it with the streak
-        const far = B.spots.filter(x => Math.abs(x - this.x) >= 50);
+        const far = B.spots.filter(x => Math.abs(x - this.x) >= B.jumpMin);
         this.next = [far[Math.floor(Math.random() * far.length)], B.y + Math.random() * B.yJitter];
         this.go('vanish'); this.pieces(false); this.streak(this.next[0], this.next[1], B.vanishS);
       }
