@@ -1594,3 +1594,8 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 ## 2026-11-30: boss name, staff shots, bigger death (v1.9.239)
 - Omri: white name "Necromancer" above a health bar half as high; every shot leaves from the staff tip, which glows first (about 0.9 s warning); on death 3 quick jumps, back to the middle, shudder with light beams and blasts, break up, white flash, circles, sparks, coins. Boss sits a bit lower (y 138) so the raised staff stays under the bar.
 - UNVERIFIED (phone): how the warning, the lower position and the death feel; the flash strength.
+
+## 2026-11-30: boss arrival, drift, teleport streak, longer-looking death (v1.9.240)
+- Omri asked: the boss floats down from above, then the health bar wipes in left to right (not shootable until it has). It slides sideways toward the witch's side from appearing until it teleports. Mid-fight teleport is quick (0.4 s, was 1.1) with a white streak to the new place. Death: 6 jumps plus one to the middle (was 3 plus one), quicker, getting whiter and shakier until it breaks apart. Its death blasts are now purple in canvas mode too.
+- Omri also asked that a cat left of centre runs left (right: right). The game already did this: checked at x 50, 100, 140, 190, nothing changed.
+- Checked in the browser (canvas, god mode, game loop stepped by hand): arrival, bar, drift, streaks, death, restart, no errors. UNVERIFIED (phone): speed of arrival and drift, how readable the streak is, the death, sounds.
