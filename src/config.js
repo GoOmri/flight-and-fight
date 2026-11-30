@@ -36,7 +36,7 @@ const shine = own => ({ ...SHINE, ...own, glow: { ...SHINE.glow, ...(own.glowOve
 const BTN = { big: 96 /* the main action: Play, Continue, Restart at the end */, normal: 64 /* other picture buttons */, corner: 26 /* X and the pause button; the menu cog picture is 26.7 */ };
 
 export const CONFIG = {
-  version: "1.9.237", // bump on every push so the player/Omri can see the build
+  version: "1.9.238", // bump on every push so the player/Omri can see the build
   // Start menu (src/scenes/MenuScene.js). All sizes are logical px (game is 240x427).
   menu: {
     // UI palette (purple / pink / cyan / cream on dark; flat, no glow). Used by the menu, the end screen and the plates.
@@ -319,7 +319,7 @@ export const CONFIG = {
   boss: { stage: 'swamp', file: 'enemies/necromancer.png', frameW: 108, frameH: 105, centreY: 73, scale: 2, hitW: 30, hitH: 50,
     hp: 420, score: 1000, arriveDelayS: 1.5, spots: [58, 118, 180], y: 112, yJitter: 18, bob: 4,
     appearS: 0.6, waitS: 0.5, restS: 1.1, vanishS: 0.5, pieces: 26, pieceColors: [0xb15bd6, 0xc89cff, 0xffffff],
-    glowColor: 0xb98cff, glowR: 78, glowAlpha: 0.95, flashAlpha: 0.18, flashMs: 40,
+    glowColor: 0xb98cff, glowR: 78, glowAlpha: 0.95, flashAlpha: 0.32, flashMs: 55,
     // firstS = time into the attack of the first shot (the staff goes up first), everyS = between shots, lastS = length of the attack
     rings: { count: 3, shots: 14, speed: 78, firstS: 0.55, everyS: 0.75, lastS: 2.6 },
     spiral: { shots: 28, step: 0.44, speed: 78, firstS: 0.6, everyS: 0.09, lastS: 3.3 },
@@ -329,7 +329,7 @@ export const CONFIG = {
     coinFans: [{ coins: 10, coinSpread: 70, coinHop: 60 }, { coins: 10, coinSpread: 140, coinHop: 100 }, { coins: 10, coinSpread: 210, coinHop: 135 }] },
   // Difficulty dials (1 = normal). The tune panel (HARD tab) changes them. enemyHp / enemySpeed apply to enemies that spawn after the change; the rest apply at once.
   // How hard each stage is: multiplies enemy health and flying speed (on top of the dials below). Waves: src/waves.js (forest), src/waves-swamp.js (swamp).
-  stageDifficulty: { forest: { hp: 0.75, speed: 1, batStagger: 0 }, swamp: { hp: 1.05, speed: 1, batStagger: 20 } }, // batStagger: bats in a line fly this far left / right of it in turn (px); 0 = single file
+  stageDifficulty: { forest: { hp: 0.75, speed: 1, batStagger: 0 }, swamp: { hp: 0.85, speed: 1, batStagger: 20 } }, // batStagger: bats in a line fly this far left / right of it in turn (px); 0 = single file
   // The slime's goo (src/goo.js): fly = seconds in the air, arc = how high it is lobbed, life / fadeS = how long a puddle stays and fades,
   // rx / ry = half size of the puddle picture, hitRx / hitRy = the part that hurts (smaller = fairer), maxThrowY = no throws when the slime is lower than this.
   goo: { farX: 65, lower: 120, /* it throws to the other side (this far from that edge), this much lower than itself */ fly: 1.0, arc: 50, life: 8, fadeS: 0.6, rx: 22, ry: 12, hitRx: 17, hitRy: 9, depth: 33.1, maxThrowY: 220 },
