@@ -29,7 +29,10 @@ The main loop = play a stage, get coins and stars, buy upgrades, play again.
 - Whatever the phone check finds.
 - YES (Omri, 1 Dec, idea from Sky Force): the boss looks hurt as its health drops, and the health bar chips (the lost piece stays pale a moment, then drains). S-M.
 - Liked (Omri, 1 Dec): the end screen counts your goals. Already there: stars land one by one, score and bank count up. NOT decided: also bring the goal rows in one at a time.
-- Maybe (Omri, 1 Dec): a warning when she is down to her last heart, ONE time, not a pulsing edge.
+- Wanted (Omri, 1 Dec): last-heart warning: the edges flash 2-3 times with a sound, once (no endless pulse).
+- Maybe (Omri, 1 Dec): a boss arrival sound and boss music (music: with step 6; he picks by listening, check licences).
+- Asked about (Omri, 1 Dec): damage crumbles the boss health bar into falling particles (can be done in code).
+- Maybe (Omri, 1 Dec): stage clear: tap something, the run's coins pop out and fly into the coin count (a show only, same number of coins).
 
 **3. Damage without a level cap + new shop rows (M)**
 - DECIDED (28 Nov): damage has no level cap (prices keep rising). Fire speed and magnet keep a limit. The shop tube goes; each row shows name, level number, price (or Max). Give the shop the same box spacing as the other screens.
