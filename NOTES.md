@@ -1629,3 +1629,6 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 - Slime: 14 -> 20 life; each throw now lands 2 puddles (second one 0.35 s later, nearer the middle and lower).
 - Boss death: 9 teleports (was 7), first ones much quicker (0.6 s instead of 1.15 s); whole run 2.3 s instead of 3.2 s.
 - Unverified: feel on the phone (is 20 life right? are 2 puddles too hard?).
+
+## 2026-12-01 (v1.9.246): slime puddles go up
+- Both puddles now land to the side and UP the screen from the slime (60 and 105 px above it), not down. Never higher than 15 px from the top edge. Unverified on phone: are they still fair to dodge?
