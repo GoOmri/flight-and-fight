@@ -1618,3 +1618,6 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 ## 2026-12-01: name, gold outline, test panel (v1.9.244)
 - Omri: the name is "Fight and Flight" (browser tab title and installed-app name changed; the logo already said Fight & Flight). The gold outline around the next stage is removed. The test panel no longer shows "11" in the Forest after "Boss" was picked in the Swamp.
 - UNVERIFIED (phone): an app already added to the home screen may keep the old name until it is added again.
+
+## 2026-12-01: ideas from watching Sky Force (no game change)
+- Omri likes: boss looks hurt with a chipping health bar, end screen counting the goals. Last-heart warning: not a pulse, maybe a one-time warning. Written into ROADMAP.md step 2.
