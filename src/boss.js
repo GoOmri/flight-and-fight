@@ -32,7 +32,7 @@ export class Boss {
   constructor(scene) {
     this.scene = scene;
     this.state = 'waiting'; this.t = 0; this.done = false; this.spr = null;
-    this.turn = 0; this.hp = this.max = C.boss.hp; this.flashUntil = 0;
+    this.turn = 0; this.hp = this.max = C.boss.hp; this.flashUntil = 0; this.ghost = this.max; this.ghostHold = 0; this.smokeT = 0;
     this.dir = 0; this.lines = []; this.deadFor = 0; this.bits = 0;
     scene.makeWhiteSheet('boss');
     for (const [name, [first, n, fps, repeat]] of Object.entries(ANIMS)) {
@@ -136,6 +136,13 @@ export class Boss {
     this.updateLines(dt); // also after it is gone: the last streak must still fade
     if (this.state === 'gone') return;
     this.t += dt;
+    if (this.hp > 0 && this.state !== 'enter') { // the pale lost piece of the bar drains; smoke when hurt
+      if (this.ghost > this.hp) {
+        if (this.ghostHold > 0) this.ghostHold -= dt; else this.ghost = Math.max(this.hp, this.ghost - this.max * B.chip.drain * dt);
+        this.drawBar();
+      }
+      if (this.state !== 'flee' && this.state !== 'dying' && this.state !== 'crumble') this.hurtSmoke(dt);
+    }
     const bob = Math.sin(time / 420) * B.bob;
     let alpha = 1;
     if (this.state === 'wait' || this.state === 'attack' || this.state === 'rest') this.drift(dt);
@@ -267,11 +274,31 @@ export class Boss {
     const s = this.scene;
     s.impact(b.x, b.y);
     s.kill(b);
+    if (this.ghost <= this.hp) this.ghostHold = C.boss.chip.holdS; // a new chip: the lost piece stays pale a moment (steady fire does not keep it from draining)
     this.hp -= b.dmg;
+    this.chipBits();
     sfx('enemyHit');
     this.flashUntil = s.time.now + C.boss.flashMs; // short: she hits it all the time, a long flash would wash it out
     this.drawBar();
     if (this.hp <= 0) this.die();
+  }
+
+  // a few bits fall off the bar where the health ended
+  chipBits() {
+    const s = this.scene, K = C.boss.chip, H = C.boss.bar, x0 = Math.round((W - H.w) / 2), edge = x0 + H.w * Math.max(0, this.hp) / this.max;
+    for (let i = 0; i < K.bits; i++) s.emit(s.sparks, edge - Math.random() * 6, H.y + H.h / 2, (Math.random() - 0.5) * 40, -20 - Math.random() * 20, 0.5 + Math.random() * 0.3, 1.5 + Math.random(), H.color, 51, true, 260, true);
+  }
+
+  // hurt: dark puffs from its body, more the less health it has
+  hurtSmoke(dt) {
+    const s = this.scene, U = C.boss.hurt, k = this.hp / this.max;
+    let lvl = 0; U.at.forEach(a => { if (k <= a) lvl++; });
+    if (!lvl) return;
+    this.smokeT -= dt;
+    if (this.smokeT > 0) return;
+    this.smokeT = U.everyS[lvl - 1] * (0.7 + Math.random() * 0.6);
+    const col = U.colors[Math.floor(Math.random() * U.colors.length)];
+    s.emit(s.sparks, this.x + (Math.random() - 0.5) * 36, this.y + (Math.random() - 0.5) * 50, (Math.random() - 0.5) * 14, -18 - Math.random() * 14, 0.7 + Math.random() * 0.4, 3 + Math.random() * 2, col, C.enemies.depth + 0.05, true, 0, true);
   }
 
   die() {
@@ -368,5 +395,7 @@ export class Boss {
     g.fillStyle(P.cream, 0.9).fillRect(x - 1, H.y - 1, w + 2, H.h + 2); // a thin light frame
     g.fillStyle(P.dark, 1).fillRect(x - 0.5, H.y - 0.5, w + 1, H.h + 1);
     g.fillStyle(H.color, 1).fillRect(x, H.y, Math.ceil(Math.min(w, H.w * k)), H.h);
+    const gk = Math.min(1, this.ghost / this.max), K = C.boss.chip;
+    if (gk > k) g.fillStyle(K.color, K.alpha).fillRect(x + Math.ceil(Math.min(w, H.w * k)), H.y, Math.max(0, Math.ceil(Math.min(w, H.w * gk)) - Math.ceil(Math.min(w, H.w * k))), H.h); // the part just lost
   }
 }
