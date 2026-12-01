@@ -51,7 +51,7 @@ export class MenuScene extends Phaser.Scene {
     const txt = (x, y, s, size, stroke, align = 0.5, color = P.cream) => this.add.text(x, y, s, { ...FONT, fontSize: fpx(size) + 'px', color: hex(color), stroke: hex(P.shadow), strokeThickness: 0}).setOrigin(align, 0.5);
     this.txt = txt;
     if (this.textures.exists('menu_logo')) this.makeLogo(); // pixel logo: "Fight & Flight", tilted up in perspective: drops in, floats, and a glint sweeps over it now and then
-    else txt(W / 2, M.titleY, 'Flight and Fight', M.titleSize, M.titleStroke);
+    else txt(W / 2, M.titleY, 'Fight and Flight', M.titleSize, M.titleStroke);
     const verTxt = txt(W / 2, H - M.versionBottom, 'v' + C.version, M.versionSize, 2).setFontSize(C.smallPx).setAlpha(M.versionAlpha);
     let verTaps = 0, verAt = 0; // 5 quick taps on the version text turn the tuning panel on or off (see tune.js)
 
@@ -77,9 +77,6 @@ export class MenuScene extends Phaser.Scene {
     if (!this.textures.exists('menu_spark')) { const cv = this.textures.createCanvas('menu_spark', 5, 5), cx = cv.getContext(); cx.fillStyle = '#ffffff'; cx.fillRect(2, 0, 1, 5); cx.fillRect(0, 2, 5, 1); cv.refresh(); }
     const spark = this.add.image(PA.x, PA.lineBottom, 'menu_spark').setBlendMode(Phaser.BlendModes.ADD).setAlpha(0).setDepth(-1);
     this.tweens.add({ targets: spark, y: PA.lineTop + 6, duration: 2600, repeat: -1, repeatDelay: 1800, delay: 1500, ease: 'Sine.easeInOut', onUpdate: tw => spark.setAlpha(Math.sin(Math.PI * tw.progress)) });
-    // the next stage to play (the lowest open stage that does not have all medals yet) pulses with a gold edge
-    const next = this.bubbles.find(b => !b.locked && !b.complete);
-    if (next && next.halo) { next.halo.setVisible(true); this.tweens.add({ targets: next.halo, alpha: 0.25, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' }); }
     // the bubbles slide in from their sides, the lowest one first
     if (M.intro.bubbles) this.bubbles.forEach((b, i) => {
       b.cont.x = b.left ? -140 : 140;
@@ -268,10 +265,7 @@ export class MenuScene extends Phaser.Scene {
       });
       if (best > 0) add(txt(cx, y + h - 13, 'Best ' + best, 10, shadow, 0.5, art ? B.bestInk : P.cyan).setFontSize(16 * B.bestPx / 3), y + h - 13);
     }
-    b.complete = !b.locked && goalsOf(nd.theme).every(k => loadMedals(nd.theme)[k]);
-    b.halo = art && !b.locked ? this.add.graphics().setVisible(false) : null; // gold edge, shown only on the next stage to play
-    if (b.halo) b.halo.lineStyle(3, M.path.lineColor, 1).strokeRoundedRect(x - 2, y - 2, w + 4, h + 4, 5);
-    b.cont = this.add.container(0, 0, [img, b.halo, g, ...b.items.map(i => i.o)].filter(Boolean)); // order: panel, stage picture, halo, strip, texts and medals
+    b.cont = this.add.container(0, 0, [img, g, ...b.items.map(i => i.o)].filter(Boolean)); // order: panel, stage picture, strip, texts and medals
     b.draw();
     return b;
   }

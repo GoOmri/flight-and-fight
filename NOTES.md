@@ -1614,3 +1614,7 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 
 ## 2026-11-30: roadmap made linear (no game change)
 - Omri: the name is Fight and Flight; polish what we have and fix the main loop first, then expand. ROADMAP.md is now one numbered line. The name in the game is not changed yet.
+
+## 2026-12-01: name, gold outline, test panel (v1.9.244)
+- Omri: the name is "Fight and Flight" (browser tab title and installed-app name changed; the logo already said Fight & Flight). The gold outline around the next stage is removed. The test panel no longer shows "11" in the Forest after "Boss" was picked in the Swamp.
+- UNVERIFIED (phone): an app already added to the home screen may keep the old name until it is added again.
