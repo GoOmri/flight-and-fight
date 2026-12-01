@@ -1632,3 +1632,6 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 
 ## 2026-12-01 (v1.9.246): slime puddles go up
 - Both puddles now land to the side and UP the screen from the slime (60 and 105 px above it), not down. Never higher than 15 px from the top edge. Unverified on phone: are they still fair to dodge?
+
+## 2026-12-01 (v1.9.247): end screen coins
+- The Coins row now shows coins (e.g. 40/50), not score. The coins fly from that row down into the Bank, which counts up by that same number. Unverified on phone: how the fly looks.

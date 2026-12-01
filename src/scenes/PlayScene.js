@@ -1836,18 +1836,19 @@ export class PlayScene extends Phaser.Scene {
     else add(this.add.rectangle(E.x, y0, E.w, h, 0x3a1a72).setOrigin(0, 0));
     if (art0 && this.textures.exists('stage_' + this.stageTheme)) add(this.add.image(mid, y0 + PIC, tileKey(this, this.stageTheme, E.picW, E.picH)).setOrigin(0.5, 0));
     add(titleShadow(this.add.text(mid, y0 + PIC + E.picH / 2, titleCase(title), { ...FONT_TITLE, fontSize: E.titleSize + 'px', color: col }).setOrigin(0.5)));
-    let y = y0 + 30 + E.picH, starsDone = 0;
+    let y = y0 + 30 + E.picH, starsDone = 0, coinsFrom = null;
     if (stats) {
-      const V = C.coin.value, hits = this.hitsTaken, starX = E.x + E.w - 30;
+      const hits = this.hitsTaken, starX = E.x + E.w - 30;
       const names = { cats: 'Cats', allCoins: 'Coins', killAll: 'Enemies', noHit: 'No hit' };
-      const values = { cats: this.cats.saved + '/' + this.cats.total, allCoins: this.coinsCollected * V + '/' + this.coinsSpawned * V,
+      const values = { cats: this.cats.saved + '/' + this.cats.total, allCoins: this.coinsCollected + '/' + this.coinsSpawned, // coins, not score: what flies into the Bank below
         killAll: this.enemiesKilled + '/' + this.enemiesSpawned, noHit: hits + (hits === 1 ? ' hit' : ' hits') };
       keys.forEach(k => {
         const done = this.medals.state[k] === 'earned';
         add(this.add.image(E.x + 34, y, 'goal_' + k + '_earned').setScale(goalScale(this, k, E.iconBox)).setAlpha(done ? 1 : E.dim));
         t(E.x + 52, y, names[k], 10, done ? CR : DIM, 0);
         const fresh = !!(isNew && isNew[k]); // a new star: the count moves up and "New" sits under it (no room beside it)
-        add(this.add.text(starX - 16, fresh ? y - 5 : y, values[k], { ...FONT, fontSize: C.smallPx + 'px', color: done ? CR : DIM, stroke: hex(P.shadow), strokeThickness: 0}).setOrigin(1, 0.5));
+        const val = add(this.add.text(starX - 16, fresh ? y - 5 : y, values[k], { ...FONT, fontSize: C.smallPx + 'px', color: done ? CR : DIM, stroke: hex(P.shadow), strokeThickness: 0}).setOrigin(1, 0.5));
+        if (k === 'allCoins') coinsFrom = { x: val.x - val.width / 2, y: fresh ? y - 5 : y };
         const star = add(this.add.image(starX, y, done ? 'star_earned' : 'star_off').setScale(E.starScale));
         if (done && live) { // the earned stars land one after the other
           star.setVisible(false);
@@ -1883,9 +1884,9 @@ export class PlayScene extends Phaser.Scene {
     const counting = count(bank - gained, bank, countDelay, showTotal, () => sfx('coin'));
     const flying = [];
     if (live && coin) for (let n = 0; n < Math.min(E.coinsFly, gained); n++) { // coins fly into the total
-      const f = add(this.add.image(mid - 20 + (n % 3) * 20, y + 28, 'sp_coin', 0).setScale(0.6).setVisible(false));
+      const f = add(this.add.image(coinsFrom ? coinsFrom.x + (n % 3) * 6 : mid - 20 + (n % 3) * 20, coinsFrom ? coinsFrom.y + (n % 2) * 4 : y + 28, 'sp_coin', 0).setScale(0.6).setVisible(false)); // from the Coins row
       flying.push(f);
-      this.tweens.add({ targets: f, x: coin.x, y, delay: countDelay + n * 70, duration: 320, ease: 'Quad.easeIn', onStart: () => f.setVisible(true), onComplete: () => f.setVisible(false) });
+      this.tweens.add({ targets: f, x: coin.x, y, delay: countDelay + n * 70, duration: 520, ease: 'Quad.easeIn', onStart: () => f.setVisible(true), onComplete: () => f.setVisible(false) });
     }
     // a run that stops counting while the box is open (a test cheat): drop the animation and show the final numbers
     this.bankDraw = () => { if (counting) counting.remove(); flying.forEach(f => { this.tweens.killTweensOf(f); f.setVisible(false); }); showTotal(loadBank()); };
