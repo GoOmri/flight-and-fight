@@ -27,6 +27,9 @@ The main loop = play a stage, get coins and stars, buy upgrades, play again.
 **2. Small fixes (S)**
 - DONE (v1.9.244): name "Fight and Flight" in the game, gold outline removed, test panel number.
 - Whatever the phone check finds.
+- YES (Omri, 1 Dec, idea from Sky Force): the boss looks hurt as its health drops, and the health bar chips (the lost piece stays pale a moment, then drains). S-M.
+- Liked (Omri, 1 Dec): the end screen counts your goals. Already there: stars land one by one, score and bank count up. NOT decided: also bring the goal rows in one at a time.
+- Maybe (Omri, 1 Dec): a warning when she is down to her last heart, ONE time, not a pulsing edge.
 
 **3. Damage without a level cap + new shop rows (M)**
 - DECIDED (28 Nov): damage has no level cap (prices keep rising). Fire speed and magnet keep a limit. The shop tube goes; each row shows name, level number, price (or Max). Give the shop the same box spacing as the other screens.
