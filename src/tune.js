@@ -98,7 +98,8 @@ export class Tune {
     ROWS.forEach((r, i) => {
       const y = PANEL.y + PANEL.top + i * PANEL.rowH, cy = y + PANEL.rowH / 2;
       T(PANEL.x + 8, cy, r[0], 0);
-      T(PANEL.x + 150, cy, r[1] === 'testing.wave' && this.scene.boss && getp(r[1]) > this.scene.stageWaves.length ? 'Boss' : String(getp(r[1])), 1);
+      const v = getp(r[1]), past = r[1] === 'testing.wave' && v > this.scene.stageWaves.length; // "Boss" picked in the Swamp is remembered: a stage without a boss starts at its last wave and shows that
+      T(PANEL.x + 150, cy, String(past ? (this.scene.boss ? 'Boss' : this.scene.stageWaves.length) : v), 1);
       button(PANEL.x + 158, y + 2, BTN.w, BTN.h, '-', () => this.change(r, -1));
       button(PANEL.x + 192, y + 2, BTN.w, BTN.h, '+', () => this.change(r, 1));
     });

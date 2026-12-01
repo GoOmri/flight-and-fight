@@ -25,10 +25,8 @@ The main loop = play a stage, get coins and stars, buy upgrades, play again.
 - Swamp waves, slime, bats, difficulty (v1.9.226-232) and shop strength (v1.9.230).
 
 **2. Small fixes (S)**
-- The name is **Fight and Flight** (Omri, 30 Nov). The game and page still say "Flight and Fight": change what the player sees. The web address and folder stay (changing them would break the link).
-- Gold outline on the menu: Omri finds it confusing. NOT decided: remove it, move it on once a stage is beaten, or leave it.
+- DONE (v1.9.244): name "Fight and Flight" in the game, gold outline removed, test panel number.
 - Whatever the phone check finds.
-- Test panel shows "11" in the Forest after "Boss" was picked in the Swamp.
 
 **3. Damage without a level cap + new shop rows (M)**
 - DECIDED (28 Nov): damage has no level cap (prices keep rising). Fire speed and magnet keep a limit. The shop tube goes; each row shows name, level number, price (or Max). Give the shop the same box spacing as the other screens.
@@ -102,4 +100,4 @@ The "World guide" part is an early proposal: 10 places, a guardian in each, ingr
 
 ## Already done (so nobody offers it again)
 - Three button sizes (big 96, normal 64, corner 26), v1.9.225. Phone check of v1.9.224 passed (tilt, cog, shop, stage name, Paused).
-Goal box before a stage (tap a stage) - 4 stars and stars that open stages - cats - pause menu - sound, music and volume sliders - shop with 3 upgrades - saved coins - UPDATE button - scrolling stage path - clearer menu version number (v1.9.243) - settings (drag or stick, effects) - end screen - bigger explosions - white-ringed enemy shots - small test panel.
+Goal box before a stage (tap a stage) - 4 stars and stars that open stages - cats - pause menu - sound, music and volume sliders - shop with 3 upgrades - saved coins - UPDATE button - scrolling stage path - clearer menu version number (v1.9.243) - name Fight and Flight, no gold outline on the menu (v1.9.244) - settings (drag or stick, effects) - end screen - bigger explosions - white-ringed enemy shots - small test panel.

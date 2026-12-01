@@ -1,6 +1,6 @@
 {
-  "name": "Flight and Fight",
-  "short_name": "Flight&Fight",
+  "name": "Fight and Flight",
+  "short_name": "Fight&Flight",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
