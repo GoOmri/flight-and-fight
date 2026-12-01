@@ -33,6 +33,7 @@ The main loop = play a stage, get coins and stars, buy upgrades, play again.
 - Wanted (Omri, 1 Dec): last-heart warning: the edges flash 2-3 times with a sound, once (no endless pulse).
 - Maybe (Omri, 1 Dec): a boss arrival sound and boss music (music: with step 6; he picks by listening, check licences).
 - Asked about (Omri, 1 Dec): damage crumbles the boss health bar into falling particles (can be done in code).
+- To build (Omri, 1 Dec): end screen coins: the Coins row shows coins, not score (40/50, now 200/250); the coins fly from that row into the Bank, which rises by exactly that many. S.
 - Maybe (Omri, 1 Dec): stage clear: tap something, the run's coins pop out and fly into the coin count (a show only, same number of coins).
 
 **3. Damage without a level cap + new shop rows (M)**
