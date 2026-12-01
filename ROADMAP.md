@@ -33,7 +33,6 @@ The main loop = play a stage, get coins and stars, buy upgrades, play again.
 - Wanted (Omri, 1 Dec): last-heart warning: the edges flash 2-3 times with a sound, once (no endless pulse).
 - Maybe (Omri, 1 Dec): a boss arrival sound and boss music (music: with step 6; he picks by listening, check licences).
 - Asked about (Omri, 1 Dec): damage crumbles the boss health bar into falling particles (can be done in code).
-- To build (Omri, 1 Dec): end screen coins: the Coins row shows coins, not score (40/50, now 200/250); the coins fly from that row into the Bank, which rises by exactly that many. S.
 - Maybe (Omri, 1 Dec): stage clear: tap something, the run's coins pop out and fly into the coin count (a show only, same number of coins).
 
 **3. Damage without a level cap + new shop rows (M)**
@@ -108,4 +107,4 @@ The "World guide" part is an early proposal: 10 places, a guardian in each, ingr
 
 ## Already done (so nobody offers it again)
 - Three button sizes (big 96, normal 64, corner 26), v1.9.225. Phone check of v1.9.224 passed (tilt, cog, shop, stage name, Paused).
-Goal box before a stage (tap a stage) - 4 stars and stars that open stages - cats - pause menu - sound, music and volume sliders - shop with 3 upgrades - saved coins - UPDATE button - scrolling stage path - clearer menu version number (v1.9.243) - name Fight and Flight, no gold outline on the menu (v1.9.244); tougher slime (20 life) that throws 2 puddles, boss death with 9 quicker teleports (v1.9.245); slime puddles land up the screen (v1.9.246) - settings (drag or stick, effects) - end screen - bigger explosions - white-ringed enemy shots - small test panel.
+Goal box before a stage (tap a stage) - 4 stars and stars that open stages - cats - pause menu - sound, music and volume sliders - shop with 3 upgrades - saved coins - UPDATE button - scrolling stage path - clearer menu version number (v1.9.243) - name Fight and Flight, no gold outline on the menu (v1.9.244); tougher slime (20 life) that throws 2 puddles, boss death with 9 quicker teleports (v1.9.245); slime puddles land up the screen (v1.9.246); end screen Coins row in coins (40/50), coins fly from it into the Bank (v1.9.247) - settings (drag or stick, effects) - end screen - bigger explosions - white-ringed enemy shots - small test panel.
