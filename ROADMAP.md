@@ -29,6 +29,7 @@ The main loop = play a stage, get coins and stars, buy upgrades, play again.
 - Whatever the phone check finds.
 - YES (Omri, 1 Dec, idea from Sky Force): the boss looks hurt as its health drops, and the health bar chips (the lost piece stays pale a moment, then drains). S-M.
 - Liked (Omri, 1 Dec): the end screen counts your goals. Already there: stars land one by one, score and bank count up. NOT decided: also bring the goal rows in one at a time.
+- Yes (Omri, 1 Dec): a reward for wiping out a whole group: sparkle and sound only, NO extra coins.
 - Wanted (Omri, 1 Dec): last-heart warning: the edges flash 2-3 times with a sound, once (no endless pulse).
 - Maybe (Omri, 1 Dec): a boss arrival sound and boss music (music: with step 6; he picks by listening, check licences).
 - Asked about (Omri, 1 Dec): damage crumbles the boss health bar into falling particles (can be done in code).

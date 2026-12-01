@@ -1622,3 +1622,4 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 ## 2026-12-01: ideas from watching Sky Force (no game change)
 - Omri likes: boss looks hurt with a chipping health bar, end screen counting the goals. Last-heart warning: not a pulse, maybe a one-time warning. Written into ROADMAP.md step 2.
 - Later the same day: last-heart warning = 2-3 flashes with a sound; boss sound/music, crumbling health bar and a tap-to-collect coin show noted in ROADMAP.md.
+- Group reward: sparkle and sound only, no extra coins (Omri). In ROADMAP.md.
