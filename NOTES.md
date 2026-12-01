@@ -1635,3 +1635,8 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 
 ## 2026-12-01 (v1.9.247): end screen coins
 - The Coins row now shows coins (e.g. 40/50), not score. The coins fly from that row down into the Bank, which counts up by that same number. Unverified on phone: how the fly looks.
+
+## 2026-12-01 (v1.9.248): hurt boss, chipping health bar
+- The piece of health bar just lost stays pale for 0.45 s, then drains. A few bits fall off the bar on each hit.
+- Below 60% health the boss puffs dark smoke, more below 30%.
+- Unverified on phone: is the smoke too much or too little? Does the bar read well? (numbers: boss.chip and boss.hurt in config.js)

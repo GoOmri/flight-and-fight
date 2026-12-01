@@ -36,7 +36,7 @@ const shine = own => ({ ...SHINE, ...own, glow: { ...SHINE.glow, ...(own.glowOve
 const BTN = { big: 96 /* the main action: Play, Continue, Restart at the end */, normal: 64 /* other picture buttons */, corner: 26 /* X and the pause button; the menu cog picture is 26.7 */ };
 
 export const CONFIG = {
-  version: "1.9.247", // bump on every push so the player/Omri can see the build
+  version: "1.9.248", // bump on every push so the player/Omri can see the build
   // Start menu (src/scenes/MenuScene.js). All sizes are logical px (game is 240x427).
   menu: {
     // UI palette (purple / pink / cyan / cream on dark; flat, no glow). Used by the menu, the end screen and the plates.
@@ -329,6 +329,9 @@ export const CONFIG = {
     goo: { lanes: [50, 120, 190], y: [195, 290], drift: 50, /* how far the ground carries a landing spot while the blob flies */ clear: 50, firstS: 0.9, everyS: 0.45, lastS: 2.5 },
     charge: { r: 21, colors: [0xffffff, 0xff8a8a, 0xe0243c] }, // the light on the staff tip before and while it shoots (r = its size)
     bar: { w: 160, h: 2.5, y: 46, nameUp: 8, color: 0xc06bff }, // nameUp: the name sits this far above the bar
+    // chip: the piece of bar just lost stays pale for holdS, then drains (drain = share of the whole bar per second); bits = pieces that fall off the bar per hit.
+    // hurt: below each share of health it puffs dark smoke, more often the lower it is (at = health shares, everyS = seconds between puffs).
+    chip: { holdS: 0.45, drain: 0.5, color: 0xffffff, alpha: 0.85, bits: 4 }, hurt: { at: [0.6, 0.3], everyS: [0.4, 0.15], colors: [0x9a8aba, 0x6a5a8a, 0xc9b8e8] },
     // dying: a jump to every place of fleeSpots in random order and a last one to dieAt (hopS: how long each takes, each about 2/3 of the one before, so the end is very quick), shakeS holding there
     // with light beams, the explosion, then crumbleS of falling apart. It turns white (white: from, to) over the jumps: all white when it arrives.
     // shake (px): at the hit, on arriving, at the explosion. crumbleBits = pieces falling off per second
