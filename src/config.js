@@ -36,7 +36,7 @@ const shine = own => ({ ...SHINE, ...own, glow: { ...SHINE.glow, ...(own.glowOve
 const BTN = { big: 96 /* the main action: Play, Continue, Restart at the end */, normal: 64 /* other picture buttons */, corner: 26 /* X and the pause button; the menu cog picture is 26.7 */ };
 
 export const CONFIG = {
-  version: "1.9.244", // bump on every push so the player/Omri can see the build
+  version: "1.9.245", // bump on every push so the player/Omri can see the build
   // Start menu (src/scenes/MenuScene.js). All sizes are logical px (game is 240x427).
   menu: {
     // UI palette (purple / pink / cyan / cream on dark; flat, no glow). Used by the menu, the end screen and the plates.
@@ -242,7 +242,7 @@ export const CONFIG = {
     zigzag:  { hp: 7, score: 20, coins: 2, coinSpread: 50, coinHop: 50 }, // tier 2
     shooter: { hp: 14, score: 50, coins: 4, coinSpread: 110, coinHop: 75 }, // tier 3
     skull:   { hp: 24, score: 60, coins: 4, coinSpread: 110, coinHop: 75 }, // swamp: comes down a bit and bursts a ring of shots
-    slime:   { hp: 14, score: 50, coins: 4, coinSpread: 110, coinHop: 75 }, // swamp: sits on the ground and lobs goo
+    slime:   { hp: 20, score: 50, coins: 4, coinSpread: 110, coinHop: 75 }, // swamp: sits on the ground and lobs goo
     vulture: { hp: 10, score: 30, coins: 2, coinSpread: 50, coinHop: 50 }, // tier 2, swamp only: the second flyer
     poolSize: 40,
     hitFlashMs: 110,    // white flash of a hit enemy (ms)
@@ -332,14 +332,14 @@ export const CONFIG = {
     // dying: a jump to every place of fleeSpots in random order and a last one to dieAt (hopS: how long each takes, each about 2/3 of the one before, so the end is very quick), shakeS holding there
     // with light beams, the explosion, then crumbleS of falling apart. It turns white (white: from, to) over the jumps: all white when it arrives.
     // shake (px): at the hit, on arriving, at the explosion. crumbleBits = pieces falling off per second
-    fleeSpots: [[45, 100], [195, 100], [55, 235], [185, 235], [120, 95], [75, 175]], dieAt: [120, 165], hopS: [1.15, 0.75, 0.49, 0.32, 0.21, 0.14, 0.09], white: [0.1, 1], shake: [1, 4, 9], shakeS: 1.5, crumbleS: 1.25, crumbleBits: 70, rays: 10, finaleBits: 70,
+    fleeSpots: [[45, 100], [195, 100], [55, 235], [185, 235], [120, 95], [75, 175], [160, 140], [90, 215]], dieAt: [120, 165], hopS: [0.6, 0.45, 0.34, 0.26, 0.2, 0.15, 0.11, 0.08, 0.06], /* 9 jumps (8 spots + the middle), quick from the start */ white: [0.1, 1], shake: [1, 4, 9], shakeS: 1.5, crumbleS: 1.25, crumbleBits: 70, rays: 10, finaleBits: 70,
     coinFans: [{ coins: 10, coinSpread: 70, coinHop: 60 }, { coins: 10, coinSpread: 140, coinHop: 100 }, { coins: 10, coinSpread: 210, coinHop: 135 }] },
   // Difficulty dials (1 = normal). The tune panel (HARD tab) changes them. enemyHp / enemySpeed apply to enemies that spawn after the change; the rest apply at once.
   // How hard each stage is: multiplies enemy health and flying speed (on top of the dials below). Waves: src/waves.js (forest), src/waves-swamp.js (swamp).
   stageDifficulty: { forest: { hp: 0.75, speed: 1, batStagger: 0 }, swamp: { hp: 0.85, speed: 1, batStagger: 20 } }, // batStagger: bats in a line fly this far left / right of it in turn (px); 0 = single file
   // The slime's goo (src/goo.js): fly = seconds in the air, arc = how high it is lobbed, life / fadeS = how long a puddle stays and fades,
   // rx / ry = half size of the puddle picture, hitRx / hitRy = the part that hurts (smaller = fairer), maxThrowY = no throws when the slime is lower than this.
-  goo: { farX: 65, lower: 120, /* it throws to the other side (this far from that edge), this much lower than itself */ fly: 1.0, arc: 50, life: 8, fadeS: 0.6, rx: 22, ry: 12, hitRx: 17, hitRy: 9, depth: 33.1, maxThrowY: 220 },
+  goo: { farX: 65, lower: 120, /* it throws to the other side (this far from that edge), this much lower than itself */ fly: 1.0, arc: 50, life: 8, fadeS: 0.6, rx: 22, ry: 12, hitRx: 17, hitRy: 9, depth: 33.1, maxThrowY: 220, second: { dx: 48, dy: 55, delayS: 0.35 } /* the second puddle: this much nearer the middle and lower, thrown this long after the first */ },
   difficulty: { enemyHp: 1, enemySpeed: 1, shotSpeed: 1, shotDelay: 1, myDamage: 1 }, // shotDelay: more = enemies shoot less often
   enemyBullet: { ball: { file: 'shots/fox-ball-red.png', scale: 1, hitSize: 6 }, /* the big round shot of the ring (FoX71) */ poolSize: 100, speed: 100, hitSize: 3, depth: 35, scale: 1.5, file: 'shots/orb-red.png' }, // the red orb of the "Shmup Shots, Explosions and Pickups 16x16" pack (16x16 drawn at 1.5x = 24 px, half of the 48 px it was shown at by mistake: the swell effect forced every shot to 3x). Remove `file` to get the code-drawn pink orb back (it then uses scale 2) // depth 35: above all effects (sparks 20, texts 30), below the HUD (50)
 

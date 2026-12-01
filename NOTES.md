@@ -1624,3 +1624,8 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 - Later the same day: last-heart warning = 2-3 flashes with a sound; boss sound/music, crumbling health bar and a tap-to-collect coin show noted in ROADMAP.md.
 - Group reward: sparkle and sound only, no extra coins (Omri). In ROADMAP.md.
 - End screen coins (row in coins, fly from the row into the Bank) added to ROADMAP.md; not built.
+
+## 2026-12-01 (v1.9.245): slime and boss death (Omri's phone check was all good)
+- Slime: 14 -> 20 life; each throw now lands 2 puddles (second one 0.35 s later, nearer the middle and lower).
+- Boss death: 9 teleports (was 7), first ones much quicker (0.6 s instead of 1.15 s); whole run 2.3 s instead of 3.2 s.
+- Unverified: feel on the phone (is 20 life right? are 2 puddles too hard?).
