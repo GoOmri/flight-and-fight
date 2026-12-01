@@ -1506,7 +1506,10 @@ export class PlayScene extends Phaser.Scene {
   enemyShoot(e) {
     const f = e.fire, n = f.shots;
     if (f.goo) { const G = C.goo; // not at her: across to the other side and a bit lower, where the puddle stays as an obstacle
-      this.goo.spit(e.x, e.y - 8, e.x < W / 2 ? W - G.farX : G.farX, e.y + G.lower); e.squash = 1; return; }
+      const left = e.x < W / 2, x0 = e.x, y0 = e.y - 8, tx = left ? W - G.farX : G.farX, ty = e.y + G.lower;
+      this.goo.spit(x0, y0, tx, ty); e.squash = 1;
+      this.time.delayedCall(G.second.delayS * 1000, () => { if (this.goo) this.goo.spit(x0, y0, tx + (left ? -1 : 1) * G.second.dx, ty + G.second.dy); }); // a second blob a moment later, nearer the middle
+      return; }
     const ball = f.ball && this.textures.exists('eb_ball') ? C.enemyBullet.ball : null; // the big round shot
     const oy = f.ball ? 0 : 14; // a ring starts at the enemy's middle, other shots a bit below it
     let base = f.aim === 'player' ? Math.atan2(this.ship.y - (e.y + oy), this.ship.x - e.x) : Math.PI / 2;
