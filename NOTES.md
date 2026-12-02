@@ -1640,3 +1640,6 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 - The piece of health bar just lost stays pale for 0.45 s, then drains. A few bits fall off the bar on each hit.
 - Below 60% health the boss puffs dark smoke, more below 30%.
 - Unverified on phone: is the smoke too much or too little? Does the bar read well? (numbers: boss.chip and boss.hurt in config.js)
+
+## 2026-12-02 (v1.9.249): bits off the boss bar
+- The bits that fall off the boss health bar are now white, bigger, and fall about 100-180 px (were purple, small, ~50 px). Numbers: boss.chip in config.js. Unverified on phone.
