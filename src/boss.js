@@ -285,8 +285,8 @@ export class Boss {
 
   // a few bits fall off the bar where the health ended
   chipBits() {
-    const s = this.scene, K = C.boss.chip, H = C.boss.bar, x0 = Math.round((W - H.w) / 2), edge = x0 + H.w * Math.max(0, this.hp) / this.max;
-    for (let i = 0; i < K.bits; i++) s.emit(s.sparks, edge - Math.random() * 6, H.y + H.h / 2, (Math.random() - 0.5) * 40, -20 - Math.random() * 20, 0.5 + Math.random() * 0.3, 1.5 + Math.random(), H.color, 51, true, 260, true);
+    const s = this.scene, K = C.boss.chip, H = C.boss.bar, x0 = Math.round((W - H.w) / 2), edge = x0 + H.w * Math.max(0, this.hp) / this.max, r = Math.random;
+    for (let i = 0; i < K.bits; i++) s.emit(s.sparks, edge - r() * 8, H.y + H.h / 2, (r() - 0.5) * 50, -25 - r() * 25, K.bitLife[0] + r() * (K.bitLife[1] - K.bitLife[0]), K.bitSize[0] + r() * (K.bitSize[1] - K.bitSize[0]), K.bitColor, 51, true, K.bitGravity, true);
   }
 
   // hurt: dark puffs from its body, more the less health it has
