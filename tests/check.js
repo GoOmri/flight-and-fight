@@ -57,7 +57,7 @@ async function must(what, until, seconds, each) {
 }
 // loading pictures takes real time, so wait for the scene while stepping slowly
 async function waitScene(key) {
-  for (let i = 0; i < 400; i++) {
+  for (const from = Date.now(); Date.now() - from < 40000;) { // real seconds: the first load after a change can be slow
     await run(3);
     if (active(key) && scene(key).sys.settings.status === 5) { await run(30); return; } // 5 = running
     await sleep(30);

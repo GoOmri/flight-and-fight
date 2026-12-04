@@ -5,7 +5,8 @@
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'icon.svg', 'assets/fonts/PixelifySans-latin.woff2', 'assets/fonts/Jersey10-latin.woff2',
   'src/main.js', 'src/config.js', 'src/hud.js', 'src/tune.js', 'src/medals.js', 'src/bank.js', 'src/sprites.js', 'src/forestArt.js', 'src/rocks.js', 'src/cats.js', 'src/sound.js', 'src/popin.js', 'assets/fonts/monogram-extended.ttf', 'assets/fonts/alagard.ttf', 'src/buttons.js', 'src/volbar.js', 'src/boom.js', 'src/credits.js', 'src/shots.js',
-  'src/waves.js', 'src/waves-swamp.js', 'src/goo.js', 'src/boss.js', 'src/waves-runner.js', 'src/update.js', 'src/scenes/MenuScene.js', 'src/scenes/PlayScene.js'
+  'src/waves.js', 'src/waves-swamp.js', 'src/goo.js', 'src/boss.js', 'src/waves-runner.js', 'src/update.js', 'src/scenes/MenuScene.js', 'src/scenes/PlayScene.js',
+  'src/scenes/mixin.js', 'src/scenes/play/background.js', 'src/scenes/play/controls.js', 'src/scenes/play/effects.js', 'src/scenes/play/endscreen.js', 'src/scenes/play/pause.js', 'src/scenes/play/shared.js', 'src/scenes/menu/boxes.js', 'src/scenes/menu/decor.js', 'src/scenes/menu/shared.js', 'src/scenes/menu/shop.js'
 ];
 
 // The newest version number on the server, e.g. "1.2.0", or null when offline. Never uses a saved copy.
