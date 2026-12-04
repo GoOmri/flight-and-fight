@@ -228,3 +228,8 @@ Older entries (17 to 29 Nov): NOTES-archive.md.
 - Changed: drag the edge of the right side (double-click: back to normal), the big picture grows with it. Categories Forest / Swamp / Sewer / Sewer 2 / LPC terrain tiles. Forest object sheets are cut into whole objects.
 - LPC_Terrain (Omri's folder, left where it is) was copied into art-packs/environment/lpc-terrain.
 - Unverified: Omri's own browser and phone.
+
+## 4 Dec 2026: gallery, simpler right side (local tool only, the game is unchanged)
+- Changed: picture, name, Keep and Delete, one note; category / stage and effects folded; one "Copy everything for Claude" button. "Shortlist" is now "Kept". "Use as..." is gone (older choices are still copied).
+- apply-deletes.mjs reads only the DELETE LIST part of the copied text.
+- Unverified: Omri's own browser and phone. Check: refresh, keep a thing, write a note, copy everything.
