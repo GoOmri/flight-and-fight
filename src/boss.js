@@ -264,7 +264,7 @@ export class Boss {
       let y = Phaser.Math.Between(A.y[0], A.y[1]);
       if (Math.hypot(x - s.ship.x, y + A.drift - s.ship.y) < A.clear) y = s.ship.y > (A.y[0] + A.y[1]) / 2 + A.drift ? A.y[0] : A.y[1];
       const p = this.tip();
-      s.goo.spit(p.x, p.y, x, y);
+      s.goo.spit(p.x, p.y, x, y, { avoid: { x: s.ship.x, y: s.ship.y - A.drift, r: A.clear } }); // a blob moved off another puddle stays off her too
       this.shots++;
     }
   }

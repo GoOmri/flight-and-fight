@@ -26,7 +26,8 @@ export class MiniBoss {
       const left = Math.abs(e.x - w / 2) < 1 ? (this.highSide ^= 1) === 1 : e.x > w / 2; // across to the other side; the middle ones take turns
       tx = left ? M.sideX : w - M.sideX; ty = Math.max(15, e.y + M.sideDy);
     }
-    const o = s.goo.spit(e.x, e.y - 8, tx, ty);
+    const o = s.goo.spit(e.x, e.y - 8, tx, ty, { upDown: true });
+    if (!o) return; // no room for another puddle
     o.mini = true; o.low = !low;
     e.squash = 1;
   }

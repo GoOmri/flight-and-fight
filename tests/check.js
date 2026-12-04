@@ -147,6 +147,8 @@ async function miniBoss(p) {
     await run(12, aside);
     const mine = p.goo.list.filter(o => o.mini);
     most = Math.max(most, mine.length); low = low || mine.some(o => o.low);
+    const at = p.goo.list.map(o => o.mark ? [o.tx, o.ty] : [o.img.x, o.img.y]);
+    if (at.some((a, i) => at.some((b, j) => j > i && Math.abs(a[0] - b[0]) < 56 && Math.abs(a[1] - b[1]) < 35))) throw new Error('two puddles overlap');
   }
   if (slimes().length !== 5) throw new Error('the mini-boss has ' + slimes().length + ' slimes, not 5');
   if (!most || most > 4) throw new Error('mini-boss puddles at once: ' + most);

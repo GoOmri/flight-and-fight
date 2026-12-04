@@ -187,3 +187,8 @@ Older entries (17 to 29 Nov): NOTES-archive.md.
 - Test link: ?bg=swamp&test=mini. Automatic check OK. In a computer test with perfect aim (weapon level 5, no shop upgrades) all five died in 7 s; they are on screen about 14 s.
 - Review: one real bug fixed (the cross left no free spot for the cats, so they all sat in the middle). A rammed slime does not count as a kill. A saved "Boss" in the tune panel must be picked again (now one number higher).
 - UNVERIFIED on the phone: is it fun and fair, is the lane readable, do the slimes leave too soon.
+
+## 2026-12-04 (v1.9.262): puddles apart, closer cross to try
+- A new puddle never lands on another one: it moves to a free spot nearby, or is not thrown (all goo: slimes and boss). Config goo.apart.
+- TRY: ?cross=close puts the mini-boss slimes closer (42 x 38 instead of 55 x 50). Omri to compare, then remove the switch.
+- Phone: compare ?bg=swamp&test=mini with ?bg=swamp&test=mini&cross=close; is the boss goo rain still hard enough.
