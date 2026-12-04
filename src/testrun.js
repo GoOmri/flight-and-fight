@@ -15,6 +15,7 @@ export function startTest(scene, kind) {
   if (kind === 'heart') scene.time.delayedCall(2000, () => { scene.hearts = 2; scene.hud.setHearts(2); scene.invulnUntil = 0; scene.hurtPlayer(); });
   if (kind === 'end') scene.time.delayedCall(800, () => {
     Object.assign(scene, { score: 2500, coinsSpawned: 50, coinsCollected: 40, coinsBanked: 40, enemiesSpawned: 120, enemiesKilled: 105 });
+    scene.medals.coinLost(); // 40 of 50: the coin star is not earned
     scene.testFinish();
   });
 }
