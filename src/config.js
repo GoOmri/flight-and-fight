@@ -99,11 +99,12 @@ export const CONFIG = {
   // magnet: pull radius, from feel.magnetRadius (34) at level 0 to top (100).
   // damage: shot damage multiplier, x1 at level 0 to x top (1.4 = +4% per level). fire: time between shots multiplier, x1 to x top (0.9 = 1% less per level).
   // Both multiply with the green potion levels of the stage (weaponLevels).
-  // more = NO LEVEL CAP (damage, Omri 28 Nov): past the price list each level costs priceMul x the one before and adds step.
+  // more = NO LEVEL CAP (damage, Omri 28 Nov): past the price list each level costs priceMul x the one before and adds step
+  // (maxLevel: far above anything reachable, only a safety limit for broken saved numbers).
   shop: {
     upgrades: [
       { id: 'magnet', name: 'Magnet', prices: [30, 50, 80, 120, 170, 230, 300, 390, 500, 640], top: 100 },
-      { id: 'damage', name: 'Damage', prices: [30, 50, 80, 120, 170, 230, 300, 390, 500, 640], top: 1.4, more: { priceMul: 1.1, step: 0.03 } },
+      { id: 'damage', name: 'Damage', prices: [30, 50, 80, 120, 170, 230, 300, 390, 500, 640], top: 1.4, more: { priceMul: 1.1, step: 0.03, maxLevel: 999 } },
       { id: 'fire', name: 'Fire speed', prices: [30, 50, 80, 120, 170, 230, 300, 390, 500, 640], top: 0.9 }
     ],
     buyGapMs: 450, // after a purchase, BUY ignores taps this long (a double tap buys only once)
@@ -130,7 +131,7 @@ export const CONFIG = {
   // The game is drawn on a smaller canvas (baseWidth/zoom) and Phaser stretches it to fill the phone.
   titleSize: 30, // the title of a plain box (Settings, Credits, Upgrades). Titles on a picture or over the stage are 36 (stage name, Stage Clear, Paused)
   btn: BTN,
-  boxPad: 18, // the same space between a box edge and what is in it (settings, stage box, end screen, credits; not the shop yet). The stage picture has its own ragged rim of 4 px, so it sits at boxPad - 4
+  boxPad: 18, // the same space between a box edge and what is in it (settings, stage box, end screen, credits, shop). The stage picture has its own ragged rim of 4 px, so it sits at boxPad - 4
   smallPx: 32 / 3, // the small crisp text size (2 canvas px per art pixel): shop words and numbers, the coin counter
   btnTextDy: 2, // button words sit this many px lower than the middle of the button (Alagard draws high)
   fontScale: 0.3, // pixel font size steps: asked text size x this = canvas px per art pixel (rounded, at least 3). Bigger = bigger text everywhere (see fpx in hud.js)

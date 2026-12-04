@@ -30,7 +30,7 @@ The order inside each part is Claude's proposal. Why this order: anything that c
 
 **2. Shop: damage without a level cap + new rows (M)**
 - DECIDED (28 Nov): damage has no level cap (prices keep rising). Fire speed and magnet keep a limit. The shop tube goes; each row shows name, level number, price (or Max). Same box spacing as the other screens.
-- Now: all three have 10 levels, prices 30 to 640 (v1.9.236).
+- Live now: all three have 10 levels, prices 30 to 640 (v1.9.236).
 - DECIDED (4 Dec): prices keep rising exponentially; damage gives less per level above 10. Numbers agreed: past level 10 each price is 10% more than the one before (700, 770, 850...), damage +3% per level (was +4%).
 - DECIDED (4 Dec): the shop shows no damage number to the player, only the level and the price.
 - Built 4 Dec (v1.9.265) on branch shop-nocap, NOT pushed: waiting for Omri to say push.

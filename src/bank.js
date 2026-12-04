@@ -31,7 +31,7 @@ function loadLevels() {
 }
 
 // the highest level: the end of the price list, or practically none for an upgrade with `more` (no level cap)
-const topLevel = u => (u.more ? 999 : u.prices.length);
+const topLevel = u => (u.more ? u.more.maxLevel : u.prices.length);
 
 // 0 .. top level. Anything odd (text, negative, broken number) = 0; above the top = the top.
 export function loadLevel(id) {

@@ -12,7 +12,8 @@ export class ShopPart {
   // It is built when opened and thrown away when closed. While it is open only its own buttons take taps.
   openShop() {
     if (this.modal) return;
-    const S = C.shop, B = S.panel, list = S.upgrades, h = B.headH + list.length * B.rowH + C.boxPad, y0 = Math.round((H - h) / 2), mid = B.x + B.w / 2;
+    const S = C.shop, B = S.panel, list = S.upgrades, h = B.headH + (list.length - 1) * B.rowH + 30 + C.boxPad, // 30 = where the last button ends in its row
+      y0 = Math.round((H - h) / 2), mid = B.x + B.w / 2;
     const objs = [], buttons = [], rows = [], cream = hex(P.cream), gold = hex(P.cream), ink = hex(M.settings.ink);
     const keep = (o, dz = 0) => { o.setDepth(B.depth + dz); objs.push(o); return o; }; // made from back to front
     const T = (x, y, s, color = cream, ox = 0.5) => keep(this.add.text(x, y, s, { ...FONT_MONO, color }).setFontSize(C.smallPx).setOrigin(ox, 0.5), 2);

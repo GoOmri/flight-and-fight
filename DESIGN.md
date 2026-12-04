@@ -558,7 +558,7 @@ Where this differs from the older "Hut and cauldron loop" (recipes, ingredients,
 - Spells: pay a fee once to unlock one, then a smaller price for each improvement. Kept forever. They happen by themselves.
 - ALL unlocked spells work at the same time. The stages get harder to match.
 - Enemies get tougher (they die too fast today), in the same step as the shop. Coins by enemy TIER (decided later the same day): stronger enemies drop more coins, and more coins spread wider; a single coin falls straight. Build plan: docs/PLAN-cauldron.md.
-- DAMAGE, MAGNET and FIRE SPEED have 10 levels each.
+- MAGNET and FIRE SPEED have 10 levels each. DAMAGE has no top level (v1.9.265).
 - Nine Lives: bought once, saves her once in every stage.
 - Side shots: thinner spell bolts. No bats or other creatures beside her (visual clutter).
 - Extras Omri wants (later than the first three): extra heart, side shots with a witch-themed spin, homing shot, more coins, revive once.
