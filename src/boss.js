@@ -353,10 +353,11 @@ export class Boss {
     const s = this.scene, B = C.boss, x = this.x, y = this.y;
     const flash = s.add.rectangle(W / 2, C.game.height / 2, W, C.game.height, 0xffffff, 0.7).setDepth(40);
     s.tweens.add({ targets: flash, alpha: 0, duration: 450, onComplete: () => flash.destroy() });
-    for (const [grow, ms] of [[4, 350], [6, 550], [9, 800]]) { // three thin circles racing outwards (drawn, so they stay round when big)
-      const o = s.add.graphics({ x, y }).setDepth(C.enemies.depth + 0.06);
-      o.lineStyle(1, 0xffffff, 1).strokeCircle(0, 0, 22);
-      s.tweens.add({ targets: o, scale: grow, alpha: 0, duration: ms, ease: 'Quad.easeOut', onComplete: () => o.destroy() });
+    for (const [grow, ms] of [[4, 350], [6, 550], [9, 800]]) { // three circles racing outwards, thinner as they grow (redrawn each step, so they stay round)
+      const o = s.add.graphics({ x, y }).setDepth(C.enemies.depth + 0.06), T = C.feel.ringThick;
+      const draw = k => o.clear().lineStyle(T.from + (T.to - T.from) * k, 0xffffff, 1 - k).strokeCircle(0, 0, 22 * (1 + (grow - 1) * k));
+      draw(0);
+      s.tweens.addCounter({ from: 0, to: 1, duration: ms, ease: 'Quad.easeOut', onUpdate: tw => draw(tw.getValue()), onComplete: () => o.destroy() });
     }
     for (let i = 0; i < B.finaleBits; i++) {
       const a = Math.random() * TAU, v = 60 + Math.random() * 190;

@@ -6,6 +6,7 @@ Colour rules (already in src/sprites.js): player bullets are a cyan-white bolt, 
 ## CURRENT LOOK (updated 28 Nov 2026, v1.9.204). Where older text below disagrees, THIS section and "UI rulebook" win. What is next is in ROADMAP.md.
 
 **Colour roles in play**
+- A growing circle gets THINNER as it grows (Omri, 4 Dec). Never make a circle bigger by scaling its line up with it.
 - Her side is COOL: blue teardrop shot, blue potion flask. Danger is HOT: enemy shots are the red orb with a white ring, beating between two sizes. Coins gold, heart pickup pink.
 - Every drop (coin, heart, potion) shares one shine. Recolouring: swap colours only.
 

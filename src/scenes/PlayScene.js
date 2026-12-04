@@ -80,6 +80,7 @@ export class PlayScene extends Phaser.Scene {
       }
     }
     this.makeShineTextures(); // muzzle flash and coin shine pictures (pixel patterns drawn once)
+    this.makeRingPictures();
     const WG = C.sprites.weaponGem; // the weapon potion is turned green by shifting every colour's hue once (a recoloured copy, so it works in WebGL and CANVAS)
     if (WG && WG.hueShift) this.makeHueSheet('sp_gem', 'sp_gem_g', WG.hueShift, WG.hueRange, WG.valueMul, WG.satMul);
     if (C.bullet.fire && C.bullet.fire.hueShift) this.makeHueSheet('sp_fire', 'sp_fire_b', C.bullet.fire.hueShift);
@@ -736,7 +737,7 @@ export class PlayScene extends Phaser.Scene {
     this.hud.setLevel(this.weaponLevel);
     this.shipFlashUntil = this.time.now + C.feel.levelFlashMs;
     this.burst(this.ship.x, this.ship.y, C.feel.levelSparkCount, GREEN_TINTS, 1, 3);
-    if (C.feel.potionRing) this.ring(this.ship.x, this.ship.y, C.feel.potionRing.color, 1, C.feel.deathRingMs + C.feel.pickupRingExtraMs + 80, 0.9, 'fxRingFine'); // thin ring that grows big
+    if (C.feel.potionRing) this.ring(this.ship.x, this.ship.y, C.feel.potionRing.color, 1, C.feel.deathRingMs + C.feel.pickupRingExtraMs + 80, 0.9, C.feel.potionRing.diameter / 2); // grows big
     else if (C.feel.deathRing) this.ring(this.ship.x, this.ship.y, 0x2ee86a, C.feel.bigDeathRingScale, C.feel.deathRingMs + C.feel.pickupRingExtraMs);
   }
 
