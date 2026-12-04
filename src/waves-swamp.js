@@ -29,10 +29,7 @@ const slime = (x, at, extra = {}) => ({ type: 'slime', n: 1, gap: 0, at, spd: 40
 const LEFT = 55, RIGHT = 185;
 
 // the mini-boss: five slimes in a cross (three up and down, one each side of the middle one). `mini`: they throw as one (src/miniboss.js)
-// TRY (4 Dec): ?cross=close shows them closer together, to compare on the phone. Remove once Omri has picked.
-const CLOSE = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('cross') === 'close';
-const [GX, GY] = CLOSE ? [42, 38] : [55, 50]; // sideways and up-and-down distance between them
-const CROSS = [[0, 0], [-1, 1], [0, 1], [1, 1], [0, 2]].map(([i, j]) => [120 + i * GX, -30 - j * GY]).map(([x, y]) =>
+const CROSS = [[120, -30], [65, -80], [120, -80], [175, -80], [120, -130]].map(([x, y]) =>
   ({ type: 'slime', n: 1, gap: 0, at: 0, spd: 40, mini: true, path: [['L', x, y], ['L', x, 447]] }));
 
 export const STAGE2 = [

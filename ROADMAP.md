@@ -42,7 +42,7 @@ The main loop = play a stage, get coins and stars, buy upgrades, play again.
 
 **5. More wave variety (M)**; the Swamp part should come BEFORE balancing (step 4), or it gets balanced twice.
 - BUILT (v1.9.261): slime mini-boss and slimes in the last wave, see "Already done". Omri to check on the phone; maybe slow the stage during the mini-boss.
-- TO DECIDE (4 Dec): mini-boss slimes closer together? Compare with ?cross=close (v1.9.262), then REMOVE the switch.
+- DECIDED (Omri, 4 Dec): the mini-boss cross keeps its spacing (not closer). They also throw a puddle in the center (v1.9.263).
 - AGREED (Omri, 4 Dec): teach, twist, combine, especially at the end of the stage (only partly done so far).
 - UNDECIDED (4 Dec): clear enemy shots when she is hit (Claude advises no).
 - A way out of a tight spot: AGREED (4 Dec) the shield spell (step 9) covers it.
