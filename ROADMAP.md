@@ -85,7 +85,7 @@ The order inside each part is Claude's proposal. Why this order: anything that c
 - The game's hook, what makes it stand out (from the 4 Dec research). Claude suggests the cat rescue.
 
 ## No date
-- Gallery: categories first and small cards BUILT 4 Dec (Omri said build it). Not decided: more filters ("In the game now", "Newly added").
+- Gallery: REDESIGN from scratch (Omri, 4 Dec: dislikes how it works, seeing one pack at a time). DECIDED: PC first; categories by what a thing is, with a filter by stage; all packs mixed; a shortlist to compare. Uses: pick art, compare, check new packs, browse. Layout shown 4 Dec, waiting for go.
 - Boss: an angrier second half (not asked for).
 - Explosions stay on the pause and game over screens (parked 20 Nov).
 - Cats living in a hut; more places for cats to sit in the Swamp.
