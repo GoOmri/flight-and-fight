@@ -12,7 +12,7 @@ const SPLASH = { body: [[-3, 1, 4, 0, 6], [-3, 1, -13, -5, 2], [4, 0, 11, 8, 1.5
 // As in the reference picture: the shading follows the edge evenly all round (rim, then band, then the flat light middle),
 // no heavier side; one soft shine in the upper left.
 const COL = { edge: '#e0342f', rim: '#5dc231', band: '#74d33b', fill: '#84e046', glint: '#bcf184' };
-const EDGE = 2; // width of the red edge (px)
+const EDGE = 1; // width of the red edge (px)
 const W = 64, H = 40; // size of every puddle picture (px)
 
 function capsule(x, y, [x1, y1, x2, y2, r]) { // distance to the capsule's outline; below 0 = inside
@@ -29,7 +29,7 @@ function draw(scene, key, shape) {
   for (let py = 0; py < H; py++) for (let px = 0; px < W; px++) {
     const x = px + 0.5 - W / 2, y = py + 0.5 - H / 2, body = bodyAt(shape, x, y), d = Math.min(body, nearest(x, y, shape.drops));
     if (d > EDGE) continue;
-    let col = d > 0 ? COL.edge : d > -1 ? COL.rim : d > -3 ? COL.band : COL.fill;
+    let col = d > 0 ? COL.edge : d > -2 ? COL.rim : d > -4 ? COL.band : COL.fill; // darker green outline: 2 px
     if (body > -5 && body <= -2.5 && x < -2 && x > -17 && y < 0) { // the shine: a short curved stroke inside the upper left edge
       const nx = bodyAt(shape, x + 1, y) - bodyAt(shape, x - 1, y), ny = bodyAt(shape, x, y + 1) - bodyAt(shape, x, y - 1);
       if ((-0.55 * nx - 0.83 * ny) / (Math.hypot(nx, ny) || 1) > 0.8) col = COL.glint;

@@ -166,3 +166,6 @@ Older entries (17 to 29 Nov): NOTES-archive.md.
 ## 2026-12-04 (v1.9.257): puddle shading back to the reference
 - Omri: the heavy darker bottom edge was wrong, follow the reference. Now the shading is even all round (1 px rim, 2 px band, flat middle) with a shine stroke upper left.
 - Compared enlarged in the browser; check passed. Colours only, no second review. UNVERIFIED (phone).
+
+## 2026-12-04 (v1.9.258): puddle outlines
+- Omri: red outline 1 px, darker green outline 2 px. Widths only, no second review. UNVERIFIED (phone): is the 1 px red still clear enough as a danger sign?
