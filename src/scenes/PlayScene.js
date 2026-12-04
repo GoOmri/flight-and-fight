@@ -1143,7 +1143,7 @@ export class PlayScene extends Phaser.Scene {
     e.kind = g.type; e.hp = Math.max(1, Math.round(cfg.hp * hard.hp * C.difficulty.enemyHp)); e.flashUntil = 0; e.flashSpr = null; e.onScreen = false;
     e.fire = g.fire || null; e.armed = false; e.fireT = 0; e.volley = 0;
     e.coin = g.type === 'shooter' || g.type === 'skull' || g.type === 'slime' || (g.coinEvery > 0 && (i + 1) % g.coinEvery === 0); // shooters always drop coins; how many is in config enemies
-    e.wave = cg.w;
+    e.wave = cg.w; e.group = cg; // cg.shot counts the ones shot down
     e.drop = g.drop && i === g.n - 1 ? g.drop : null; // the last enemy of a marked group is the carrier
     e.halo = null; e.halos = null; e.glow = null;
     const GL = C.enemies.glow;
@@ -1633,6 +1633,8 @@ export class PlayScene extends Phaser.Scene {
     else if (e.drop === 'heart') this.dropPickup(this.heartUps, 'heartUp', C.pickup.heartFallSpeed, e.x, e.y);
     this.addScore(C.enemies[e.kind].score);
     this.enemiesKilled++;
+    const cg = e.group;
+    if (cg) { cg.shot = (cg.shot || 0) + 1; if (cg.shot === cg.g.n && cg.g.n >= C.feel.groupWipe.minN) this.groupWipe(e.x, e.y); }
     this.medals.onKill(this.enemiesKilled); this.syncMedals();
     this.removeEnemy(e);
   }
@@ -1682,7 +1684,35 @@ export class PlayScene extends Phaser.Scene {
     if (C.feel.hitFlashMs > 0) this.flashT = 1; // white-pink screen flash (own rectangle, fades out in updateFx)
     if (this.hearts <= 0) this.gameOver();
     else { this.freezeMs = C.feel.hitStopMs; this.physics.world.pause(); } // hit-stop
+    if (this.hearts === 1 && !this.god) this.lastHeartWarning();
     return true;
+  }
+
+  // red edges flash a few times, each with a knock
+  lastHeartWarning() {
+    const L = C.feel.lastHeart, key = 'warnEdge', H = C.game.height;
+    if (!this.textures.exists(key)) {
+      const cv = this.textures.createCanvas(key, W, H), x = cv.getContext();
+      for (const [x0, y0, x1, y1, rx, ry, rw, rh] of [[0, 0, L.width, 0, 0, 0, L.width, H], [W, 0, W - L.width, 0, W - L.width, 0, L.width, H], [0, 0, 0, L.width, 0, 0, W, L.width], [0, H, 0, H - L.width, 0, H - L.width, W, L.width]]) {
+        const g = x.createLinearGradient(x0, y0, x1, y1);
+        g.addColorStop(0, 'rgba(' + L.color + ',1)'); g.addColorStop(1, 'rgba(' + L.color + ',0)');
+        x.fillStyle = g; x.fillRect(rx, ry, rw, rh);
+      }
+      cv.refresh();
+    }
+    const edge = this.add.image(0, 0, key).setOrigin(0, 0).setDepth(C.feel.flashDepth).setAlpha(0);
+    this.tweens.add({ targets: edge, alpha: L.alpha, delay: L.delayMs, duration: L.ms, yoyo: true, repeat: L.flashes - 1, onStart: () => sfx('warn'), onRepeat: () => sfx('warn'), onComplete: () => edge.destroy() });
+  }
+
+  // every enemy of a group shot down
+  groupWipe(x, y) {
+    const G = C.feel.groupWipe;
+    sfx('wipe');
+    for (let i = 0; i < G.bits; i++) {
+      const a = i / G.bits * TAU, v = G.speed * (0.5 + Math.random() * 0.6);
+      this.emit(this.sparks, x, y, Math.cos(a) * v, Math.sin(a) * v, 0.55 + Math.random() * 0.35, 2 + Math.random() * 2.5, G.colors[i % G.colors.length], 33.8, true, 60, true);
+    }
+    this.ring(x, y, G.colors[0], C.feel.bigDeathRingScale, C.feel.deathRingMs * 1.5);
   }
 
   bigShake() { this.cameras.main.shake(C.feel.bigShakeMs, C.feel.bigShakeAmount); }

@@ -16,7 +16,9 @@ const SFX = {
   boxOpen: { f: ['box-open'], v: 0.4, pv: 0.05 },
   gameOver: { f: ['game-over'], v: 0.5 },
   stageClear: { f: ['stage-clear'], v: 0.5 },
-  tap: { f: ['tap2'], v: 0.3 }
+  tap: { f: ['tap2'], v: 0.3 },
+  warn: { f: ['tap2'], v: 0.6, rate: 0.55 }, // last heart: one low knock per red flash
+  wipe: { f: ['level-up'], v: 0.28, rate: 1.5 } // a whole group shot down: a short high chime
 };
 const LP = 6000, ATTACK = 0.006; // every effect: softer highs and a very short fade-in (no click)
 const RING = { f: ['ring-b', 'ring-c', 'ring-a'], v: 0.3 }; // while a cat's ring fills, in this order, one third of the ring each: cauldron bubbling, underwater bubbles, teleport
