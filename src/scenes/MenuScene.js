@@ -21,13 +21,13 @@ export class MenuScene extends Phaser.Scene {
   // The menu is the first scene, so it loads its own Halloween pictures (assets/menu, see CREDITS.md).
   preload() {
     const sky = M.sky;
-    this.load.spritesheet('menu_sky', 'assets/' + sky.file, { frameWidth: sky.frameW, frameHeight: sky.frameH });
-    for (const d of M.decor) this.load.spritesheet('menu_' + d.key, 'assets/' + d.file, { frameWidth: d.frameW, frameHeight: d.frameH });
+    this.load.spritesheet('menu_sky', 'assets/' + sky.file + '?v=' + C.version, { frameWidth: sky.frameW, frameHeight: sky.frameH });
+    for (const d of M.decor) this.load.spritesheet('menu_' + d.key, 'assets/' + d.file + '?v=' + C.version, { frameWidth: d.frameW, frameHeight: d.frameH });
     this.load.image('menu_logo', 'assets/' + M.logo.file + '?v=' + C.version); // only the letters: they rise and float
     for (const k of ['fight', 'amp', 'flight']) this.load.image('menu_logo_' + k, 'assets/menu/logo-' + k + '.png?v=' + C.version); // the three parts of the letters: "Fight", "&", "Flight" (together they are menu_logo)
     for (const nd of M.path.nodes) if (!nd.locked) this.load.image('stage_' + nd.theme, 'assets/ui/stage-' + nd.theme + '.png?v=' + C.version); // a small picture of each open stage (shown dimmed inside its tile)
     loadGoalArt(this, C.version); // the gold star and the goal icons (made into textures in sprites.js; the game uses the same ones)
-    if (M.logo.decor) this.load.image('menu_logo_decor', 'assets/' + M.logo.decor); // the moon, stars and bats of the logo picture: they stay in the background
+    if (M.logo.decor) this.load.image('menu_logo_decor', 'assets/' + M.logo.decor + '?v=' + C.version); // the moon, stars and bats of the logo picture: they stay in the background
     for (const k of ['panel-parchment', 'med-panel', 'med-button', 'med-button2', 'gear']) this.load.image('ui_' + k, 'assets/ui/ui-' + k + '.png?v=' + C.version); // ?v= = the phone must load the newest picture after an update (it kept an old copy of a picture with the same file name) // UI pictures: parchment panel and gear (Fantasy UI pack, catau-games), tan panel and button (Medieval UI pack, Doktoresco)
     this.load.image('ui_flat1', 'assets/ui/regular-scroll-button.png?v=' + C.version); this.load.image('ui_flat2', 'assets/ui/regular-scroll-button-02.png?v=' + C.version); // the flat parchment buttons of the settings
   }

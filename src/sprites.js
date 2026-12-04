@@ -218,9 +218,9 @@ export function loadGoalArt(scene, v) {
   if (!T.exists('star_src')) L.image('star_src', 'assets/pickups/star-lit.png?v=' + v);
   if (!T.exists('goal_skull')) L.image('goal_skull', 'assets/ui/goal-skull.png?v=' + v);
   if (!T.exists('goal_cat_src')) L.spritesheet('goal_cat_src', 'assets/cats/cat-2-sitting.png?v=' + v, { frameWidth: 50, frameHeight: 50 }); // the black cat of the cat pack
-  if (S.coin && !T.exists('sp_coin')) L.spritesheet('sp_coin', 'assets/' + S.coin.file, { frameWidth: S.coin.frameW, frameHeight: S.coin.frameH });
+  if (S.coin && !T.exists('sp_coin')) L.spritesheet('sp_coin', 'assets/' + S.coin.file + '?v=' + v, { frameWidth: S.coin.frameW, frameHeight: S.coin.frameH });
   const h = S.heartPickup && S.heartPickup.idle;
-  if (h && !T.exists('sp_heart_idle')) L.spritesheet('sp_heart_idle', 'assets/' + h.file, { frameWidth: h.frameW, frameHeight: h.frameH });
+  if (h && !T.exists('sp_heart_idle')) L.spritesheet('sp_heart_idle', 'assets/' + h.file + '?v=' + v, { frameWidth: h.frameW, frameHeight: h.frameH });
 }
 export function makeGoalIcons(scene) {
   const src = {

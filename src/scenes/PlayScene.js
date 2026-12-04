@@ -35,8 +35,8 @@ export class PlayScene extends Phaser.Scene {
   preload() {
     const w = new URLSearchParams(window.location.search).get('witch') === '1' ? 1 : (new URLSearchParams(window.location.search).get('witch') === '2' ? 2 : C.ship.witch);
     const SP = C.enemies.sprites; // animated enemy sheets (assets/enemies); types without an entry keep the code-drawn picture
-    for (const t in SP) this.load.spritesheet('en_' + t, 'assets/enemies/' + SP[t].file, { frameWidth: SP[t].frameW, frameHeight: SP[t].frameH, spacing: SP[t].spacing || 0 });
-    this.load.spritesheet('witch', 'assets/witch/witch-' + w + '.png', { frameWidth: 24, frameHeight: 32 });
+    for (const t in SP) this.load.spritesheet('en_' + t, 'assets/enemies/' + SP[t].file + '?v=' + C.version, { frameWidth: SP[t].frameW, frameHeight: SP[t].frameH, spacing: SP[t].spacing || 0 });
+    this.load.spritesheet('witch', 'assets/witch/witch-' + w + '.png' + '?v=' + C.version, { frameWidth: 24, frameHeight: 32 });
     loadCatArt(this, C.version); // the cats (assets/cats)
     if (this.stageTheme === C.boss.stage) loadBossArt(this);
     loadGoalArt(this, C.version); // goal icons and the star (the menu loads them too)
@@ -46,7 +46,7 @@ export class PlayScene extends Phaser.Scene {
     if (!this.textures.exists('ui_med-button')) this.load.image('ui_med-button', 'assets/ui/ui-med-button.png?v=' + C.version); // the menu's button (a stage started from the menu has it already)
     if (!this.textures.exists('ui_med-button2')) this.load.image('ui_med-button2', 'assets/ui/ui-med-button2.png?v=' + C.version);
     const K = C.sprites; // coin / heart / chest / puff strips (assets/pickups, assets/fx); a thing without an entry keeps its code-drawn picture
-    const strip = (key, d) => this.textures.exists(key) || this.load.spritesheet(key, 'assets/' + d.file, { frameWidth: d.frameW, frameHeight: d.frameH });
+    const strip = (key, d) => this.textures.exists(key) || this.load.spritesheet(key, 'assets/' + d.file + '?v=' + C.version, { frameWidth: d.frameW, frameHeight: d.frameH });
     if (K.coin) strip('sp_coin', K.coin);
     if (K.heartPickup) for (const n of ['idle', 'drop', 'collect', 'shine']) if (K.heartPickup[n]) strip('sp_heart_' + n, K.heartPickup[n]);
     if (K.crate) { strip('sp_crate_idle', K.crate.idle); strip('sp_crate_break', K.crate.break); }
@@ -54,17 +54,17 @@ export class PlayScene extends Phaser.Scene {
     if (K.weaponGem) strip('sp_gem', K.weaponGem);
     if (K.stunned) strip('sp_stunned', K.stunned);
     if (C.bullet.fire) strip('sp_fire', C.bullet.fire);
-    if (C.enemyBullet.file) this.load.image('eb_pic', 'assets/' + C.enemyBullet.file); // enemy shot picture (shmup pack, capttainjack); without it the code-drawn orb is used
-    if (C.enemyBullet.ball) this.load.image('eb_ball', 'assets/' + C.enemyBullet.ball.file); // the ring shooter's shot
+    if (C.enemyBullet.file) this.load.image('eb_pic', 'assets/' + C.enemyBullet.file + '?v=' + C.version); // enemy shot picture (shmup pack, capttainjack); without it the code-drawn orb is used
+    if (C.enemyBullet.ball) this.load.image('eb_ball', 'assets/' + C.enemyBullet.ball.file + '?v=' + C.version); // the ring shooter's shot
     const LN = this.bg === 'swamp' ? C.background.swamp.lanterns : null; // swamp lanterns (8-frame strips, see makeLanterns)
-    if (LN) LN.files.forEach((f, i) => this.load.spritesheet('lan_' + i, 'assets/swamp/' + f.file + '.png', { frameWidth: f.w, frameHeight: f.h }));
+    if (LN) LN.files.forEach((f, i) => this.load.spritesheet('lan_' + i, 'assets/swamp/' + f.file + '.png' + '?v=' + C.version, { frameWidth: f.w, frameHeight: f.h }));
     if (this.bg === 'swamp') { // swamp pictures (assets/swamp, pack "Murky Swamp", see CREDITS.md): only the ones listed in config are loaded
       const A = C.background.swamp.files;
-      new Set([...A.trees, ...A.bushes, ...A.smalls, ...A.rocks, ...A.bigRocks]).forEach(n => this.load.image('sw-' + n, 'assets/swamp/' + n + '.png'));
+      new Set([...A.trees, ...A.bushes, ...A.smalls, ...A.rocks, ...A.bigRocks]).forEach(n => this.load.image('sw-' + n, 'assets/swamp/' + n + '.png' + '?v=' + C.version));
     } else {
       // Forest background sheets (assets/forest, licence UNKNOWN for now, see NOTES.md)
-      this.load.image('forestPlants', 'assets/forest/plants.png');
-      this.load.image('forestRocks', 'assets/forest/rocks.png');
+      this.load.image('forestPlants', 'assets/forest/plants.png' + '?v=' + C.version);
+      this.load.image('forestRocks', 'assets/forest/rocks.png' + '?v=' + C.version);
     }
   }
 
