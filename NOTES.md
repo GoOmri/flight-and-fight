@@ -162,3 +162,7 @@ Older entries (17 to 29 Nov): NOTES-archive.md.
 - Omri: a little flat, inner dark line too wide, the slot in one shape looked unnatural, lightest green too strong, bubbles should rise.
 - Done: lit upper side and shaded lower side, 1 px inner line, soft dent instead of the slot, softer shine, bubbles float up 5 px.
 - UNVERIFIED (phone): all five. Try ?bg=swamp&test=puddles.
+
+## 2026-12-04 (v1.9.257): puddle shading back to the reference
+- Omri: the heavy darker bottom edge was wrong, follow the reference. Now the shading is even all round (1 px rim, 2 px band, flat middle) with a shine stroke upper left.
+- Compared enlarged in the browser; check passed. Colours only, no second review. UNVERIFIED (phone).

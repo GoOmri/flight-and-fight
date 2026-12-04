@@ -9,8 +9,9 @@ const SHAPES = [
 ];
 const SPLASH = { body: [[-3, 1, 4, 0, 6], [-3, 1, -13, -5, 2], [4, 0, 11, 8, 1.5], [2, -1, 6, -9, 1.5], [-3, 2, -10, 6, 2.5]], drops: [[-19, -9, -19, -9, 2], [18, -4, 21, -5, 1.5], [15, 13, 15, 13, 1], [10, -14, 10, -14, 1.5], [-18, 11, -18, 11, 1]] }; // a thrown splat: uneven arms, drops flung out
 
-// rim = the thin darker line inside the red edge, shade / lit = the lower and upper side (depth), glint = the shine (kept soft)
-const COL = { edge: '#e0342f', rim: '#4fb42a', shade: '#66c836', fill: '#80de42', lit: '#94e652', glint: '#bcf184' };
+// As in the reference picture: the shading follows the edge evenly all round (rim, then band, then the flat light middle),
+// no heavier side; one soft shine in the upper left.
+const COL = { edge: '#e0342f', rim: '#5dc231', band: '#74d33b', fill: '#84e046', glint: '#bcf184' };
 const EDGE = 2; // width of the red edge (px)
 const W = 64, H = 40; // size of every puddle picture (px)
 
@@ -28,13 +29,10 @@ function draw(scene, key, shape) {
   for (let py = 0; py < H; py++) for (let px = 0; px < W; px++) {
     const x = px + 0.5 - W / 2, y = py + 0.5 - H / 2, body = bodyAt(shape, x, y), d = Math.min(body, nearest(x, y, shape.drops));
     if (d > EDGE) continue;
-    let col = d > 0 ? COL.edge : d > -1 ? COL.rim : COL.fill;
-    if (d <= -1 && d > -6) { // near the edge: which way does the edge face here?
-      const dist = (u, v) => Math.min(bodyAt(shape, u, v), nearest(u, v, shape.drops));
-      const nx = dist(x + 1, y) - dist(x - 1, y), ny = dist(x, y + 1) - dist(x, y - 1), len = Math.hypot(nx, ny) || 1, down = ny / len;
-      if (down > 0.35 && d > -5) col = COL.shade; // the lower side is darker
-      else if (down < -0.35 && d > -3) col = COL.lit; // the upper side catches the light
-      if (body > -5 && body <= -3 && x < -2 && (-0.55 * nx - 0.83 * ny) / len > 0.85) col = COL.glint; // the shine: a short line inside the upper left edge
+    let col = d > 0 ? COL.edge : d > -1 ? COL.rim : d > -3 ? COL.band : COL.fill;
+    if (body > -5 && body <= -2.5 && x < -2 && x > -17 && y < 0) { // the shine: a short curved stroke inside the upper left edge
+      const nx = bodyAt(shape, x + 1, y) - bodyAt(shape, x - 1, y), ny = bodyAt(shape, x, y + 1) - bodyAt(shape, x, y - 1);
+      if ((-0.55 * nx - 0.83 * ny) / (Math.hypot(nx, ny) || 1) > 0.8) col = COL.glint;
     }
     ctx.fillStyle = col; ctx.fillRect(px, py, 1, 1);
   }
