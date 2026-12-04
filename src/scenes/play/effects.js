@@ -96,12 +96,6 @@ export class EffectsPart {
       rows.forEach((r, y) => [...r].forEach((ch, x) => { if (ch !== '.') { ctx.fillStyle = pal[ch]; ctx.fillRect(x, y, 1, 1); } }));
       cv.refresh();
     };
-    const PR = C.feel.potionRing; // a thin big ring for the weapon pickup: a 1-2 px line drawn at its full size (the old ring picture was 9 px scaled up, so its line got thick)
-    if (PR && !this.textures.exists('fxRingFine')) {
-      const n = PR.diameter + 2, cv = this.textures.createCanvas('fxRingFine', n, n), ctx = cv.getContext('2d'); ctx.fillStyle = '#ffffff';
-      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const d = Math.hypot(x + 0.5 - n / 2, y + 0.5 - n / 2); if (Math.abs(d - PR.diameter / 2) <= PR.thick / 2) ctx.fillRect(x, y, 1, 1); }
-      cv.refresh();
-    }
     const GL = C.enemies.glow; // soft aura behind enemies: flat rings (like the lantern glow) of one warm dark colour, made once
     if (GL.on && !this.textures.exists('enemyGlow')) {
       const n = GL.texels * 2 + 1, cv = this.textures.createCanvas('enemyGlow', n, n), cx = cv.getContext();
@@ -302,7 +296,7 @@ export class EffectsPart {
       r.life -= dt;
       if (r.life <= 0) { r.setActive(false).setVisible(false); return; }
       const f = 1 - r.life / r.max, e = 1 - (1 - f) * (1 - f); // grows fast, then slows
-      r.setScale(r.s1 * (0.25 + 0.75 * e)).setAlpha(r.a0 * (1 - f));
+      this.shapeRing(r, e); r.setAlpha(r.a0 * (1 - f));
     });
     if (this.flashT > 0) {
       this.flashT = Math.max(0, this.flashT - dt * 1000 / C.feel.hitFlashMs);
@@ -331,12 +325,33 @@ export class EffectsPart {
   }
 
   // An expanding, fading ring. size = final scale in art pixels (PX each).
-  ring(x, y, tint, size, ms, alpha = 0.9, tex = null) { // tex: another ring picture (then size is its final scale, not x PX)
+  // Design rule (Omri): a growing circle gets THINNER as it grows. So the ring is not one picture scaled up (its line would get
+  // thick): there is a small picture for every radius, drawn once when first needed.
+  // size = final size (4.5 * size * PX = radius in logical px); radius = give the final radius directly instead.
+  ring(x, y, tint, size, ms, alpha = 0.9, radius = null) {
     const r = this.rings.get(x, y, 'fxRing');
     if (!r) return;
-    r.setTexture(tex || 'fxRing').setActive(true).setVisible(true).setPosition(x, y).setTint(tint).setDepth(C.feel.ringDepth).setAlpha(alpha);
-    r.s1 = tex ? size : size * PX; r.a0 = alpha; r.life = r.max = ms / 1000;
+    r.full = radius || 4.5 * size * PX;
+    this.shapeRing(r, 0);
+    r.setActive(true).setVisible(true).setPosition(x, y).setTint(tint).setDepth(C.feel.ringDepth).setAlpha(alpha);
+    r.a0 = alpha; r.life = r.max = ms / 1000;
     return r;
+  }
+
+  // grown: 0 = just appeared, 1 = full size
+  shapeRing(r, grown) {
+    const T = C.feel.ringThick, radius = Math.max(2, Math.round(r.full * (0.25 + 0.75 * grown)));
+    r.setTexture(this.ringTexture(radius, Math.max(1, Math.round(T.from + (T.to - T.from) * grown))));
+  }
+
+  ringTexture(radius, thick) {
+    const key = 'ring_' + radius + '_' + thick + 'px';
+    if (this.textures.exists(key)) return key;
+    const n = radius * 2, cv = this.textures.createCanvas(key, n, n), ctx = cv.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const d = Math.hypot(x + 0.5 - radius, y + 0.5 - radius); if (d <= radius && d > radius - thick) ctx.fillRect(x, y, 1, 1); }
+    cv.refresh();
+    return key;
   }
 
   // Floating text that drifts up and fades.

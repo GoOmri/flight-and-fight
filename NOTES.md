@@ -143,3 +143,8 @@ Older entries (17 to 29 Nov): NOTES-archive.md.
 ## 2026-12-04: ring rule and balance talk (no game change)
 - Omri: growing circles must thin as they grow (ROADMAP step 2, not built).
 - Balance discussion started, notes under ROADMAP step 4. UNVERIFIED: stage lengths are from a hand-stepped browser run with god mode.
+
+## 2026-12-04 (v1.9.254): growing circles get thinner
+- Rule (DESIGN.md): a growing circle gets thinner as it grows. All puff rings (group shot down, enemy deaths, pickups, enemy firing) now go from 4 px to 1 px (feel.ringThick); the three boss death circles too.
+- Decided: the Swamp should be finishable on the first or second try (ROADMAP step 4; no numbers changed).
+- Checked in the browser. UNVERIFIED (phone): how the circles look; whether death circles are now too faint. Try ?test=group.

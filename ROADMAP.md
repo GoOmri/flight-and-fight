@@ -22,7 +22,6 @@ The main loop = play a stage, get coins and stars, buy upgrades, play again.
 - v1.9.245-251 checked and good (4 Dec).
 
 **2. Small fixes (S)**
-- NEXT (Omri, 4 Dec): design rule: a growing circle gets THINNER as it grows. The group-shot-down circle is too wide; check the other circles too.
 - DONE (v1.9.244): name "Fight and Flight" in the game, gold outline removed, test panel number.
 - Reward screen after a stage (Omri, 4 Dec asked about building one; what is on it is NOT decided).
 - Liked (Omri, 1 Dec): the end screen counts your goals. Already there: stars land one by one, score and bank count up. NOT decided: also bring the goal rows in one at a time.
@@ -34,6 +33,7 @@ The main loop = play a stage, get coins and stars, buy upgrades, play again.
 - Now: all three have 10 levels, "medium" prices 30 to 640 (v1.9.236).
 
 **4. Balance the loop (S-M), right after 3**
+- DECIDED (Omri, 4 Dec): the Swamp should be finishable on the first or second try.
 - Under discussion (Omri, 4 Dec): in Sky Force the challenge is mostly getting all medals at once; one medal at a time is fairly easy. Should stage 2 be this hard? Longer stages? Nothing decided. Stage lengths measured: Forest about 1:45, Swamp about 3:00 with the boss.
 - Omri (4 Dec): the Swamp is okay for now (even after all its stars with no upgrades).
 - Enemies die faster with more damage: check the Swamp again.
@@ -104,4 +104,4 @@ The "World guide" part is an early proposal: 10 places, a guardian in each, ingr
 
 ## Already done (so nobody offers it again)
 - Three button sizes (big 96, normal 64, corner 26), v1.9.225. Phone check of v1.9.224 passed (tilt, cog, shop, stage name, Paused).
-Goal box before a stage (tap a stage) - 4 stars and stars that open stages - cats - pause menu - sound, music and volume sliders - shop with 3 upgrades - saved coins - UPDATE button - scrolling stage path - clearer menu version number (v1.9.243) - name Fight and Flight, no gold outline on the menu (v1.9.244); tougher slime (20 life) that throws 2 puddles, boss death with 9 quicker teleports (v1.9.245); slime puddles land up the screen (v1.9.246); end screen Coins row in coins (40/50), coins fly from it into the Bank (v1.9.247); hurt boss (smoke) and chipping health bar with white falling bits (v1.9.248-249); last-heart red flashes with a sound, sparkle and chime for a whole group shot down (v1.9.250); slower last-heart flashes, bigger group effect after the explosion, more boss smoke (v1.9.251); automatic check page tests/check.html and grass patches changing shape again (v1.9.252); big scene files split, phone test links, pictures refresh after an update, old notes archived (v1.9.253) - settings (drag or stick, effects) - end screen - bigger explosions - white-ringed enemy shots - small test panel.
+Goal box before a stage (tap a stage) - 4 stars and stars that open stages - cats - pause menu - sound, music and volume sliders - shop with 3 upgrades - saved coins - UPDATE button - scrolling stage path - clearer menu version number (v1.9.243) - name Fight and Flight, no gold outline on the menu (v1.9.244); tougher slime (20 life) that throws 2 puddles, boss death with 9 quicker teleports (v1.9.245); slime puddles land up the screen (v1.9.246); end screen Coins row in coins (40/50), coins fly from it into the Bank (v1.9.247); hurt boss (smoke) and chipping health bar with white falling bits (v1.9.248-249); last-heart red flashes with a sound, sparkle and chime for a whole group shot down (v1.9.250); slower last-heart flashes, bigger group effect after the explosion, more boss smoke (v1.9.251); automatic check page tests/check.html and grass patches changing shape again (v1.9.252); big scene files split, phone test links, pictures refresh after an update, old notes archived (v1.9.253); growing circles get thinner as they grow (v1.9.254) - settings (drag or stick, effects) - end screen - bigger explosions - white-ringed enemy shots - small test panel.

@@ -36,7 +36,7 @@ const shine = own => ({ ...SHINE, ...own, glow: { ...SHINE.glow, ...(own.glowOve
 const BTN = { big: 96 /* the main action: Play, Continue, Restart at the end */, normal: 64 /* other picture buttons */, corner: 26 /* X and the pause button; the menu cog picture is 26.7 */ };
 
 export const CONFIG = {
-  version: "1.9.253", // bump on every push so the player/Omri can see the build
+  version: "1.9.254", // bump on every push so the player/Omri can see the build
   // Start menu (src/scenes/MenuScene.js). All sizes are logical px (game is 240x427).
   menu: {
     // UI palette (purple / pink / cyan / cream on dark; flat, no glow). Used by the menu, the end screen and the plates.
@@ -414,7 +414,8 @@ export const CONFIG = {
     impactSpeedMul: 0.45, impactSize: 2, impactLifeMul: 0.5,
 
     ringPoolSize: 16, ringDepth: 19, pickupRingExtraMs: 100, // rings at once; draw depth; pickup rings last this much longer
-    potionRing: { diameter: 76, thick: 2, color: 0x56d6e0 }, // the ring when you grab the weapon potion: a thin (2 px) line that grows to 76 px, in the potion's teal-blue. Remove it for the old thick green ring
+    ringThick: { from: 4, to: 1 }, // every growing circle: line width in px when it appears and at full size (design rule: thinner as it grows)
+    potionRing: { diameter: 76, color: 0x56d6e0 }, // the ring when you grab the weapon potion: grows to 76 px, in the potion's teal-blue. Remove it for the old green ring
     deathRing: true, deathRingMs: 280,      // ring puff when something dies / is picked up
     deathRingScale: 1.45, bigDeathRingScale: 2.4, // final ring size in art pixels x PX (small enemies / imp, crate, pickups)
 
