@@ -62,7 +62,7 @@ export class PlayScene extends Phaser.Scene {
       const A = C.background.swamp.files;
       new Set([...A.trees, ...A.bushes, ...A.smalls, ...A.rocks, ...A.bigRocks]).forEach(n => this.load.image('sw-' + n, 'assets/swamp/' + n + '.png' + '?v=' + C.version));
     } else {
-      // Forest background sheets (assets/forest, licence UNKNOWN for now, see NOTES.md)
+      // Forest background sheets (assets/forest, licence UNKNOWN for now, see CREDITS.md)
       this.load.image('forestPlants', 'assets/forest/plants.png' + '?v=' + C.version);
       this.load.image('forestRocks', 'assets/forest/rocks.png' + '?v=' + C.version);
     }
