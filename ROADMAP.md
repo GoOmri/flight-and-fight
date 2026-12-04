@@ -66,7 +66,8 @@ The order inside each part is Claude's proposal. Why this order: anything that c
 - Omri added a tile set: cammellaro "Sewer" (art-packs/environment/sewer). It is drawn from the side, and our game looks from above: try a still mock-up before building. No enemies in it.
 - DECIDED (4 Dec, after mock-up 1): small pieces that match the other stages; pipes wind and go off and on the screen at the sides.
 - Omri added a second sheet: OpenGameArt "sewer tileset" (art-packs/environment/sewer-oga). Licence CC-BY 3.0 (credit required: "Art by MrBeast. Commissioned by OpenGameArt.org"). Mock-up 2 (art-packs/_tools/mockups/sewer.html) uses both. Omri (4 Dec): "closer", not final yet.
-- Study (4 Dec, Omri asked): tile guide (mockups/sewer-guide.html) and mock-up 3 "pipe shaft" (mockups/sewer-shaft.html): only the cammellaro sheet, seen from the side as in the artist's examples, five layers, bright things at the sides. Proposed: use this one; build it as about 6 hand-made sections that repeat. ASK: is this the look?
+- DECIDED (4 Dec): WATER in the middle, everything else to the sides; now and then a bridge or ledge goes over the water. It must make structural sense (how it would really be built), not just look like it.
+- The "pipe shaft" mock-up (sewer-shaft.html) did NOT make sense to Omri: dropped. Structure test built (mockups/sewer-water.html, MrBeast sheet only: walkways, water channel, arch bridge). ASK: is this the right base? Tile notes: mockups/sewer-guide.html.
 - Until it exists, a player with 5 stars finds it still locked.
 - With it: a small celebration when a stage unlocks.
 

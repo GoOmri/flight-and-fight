@@ -237,3 +237,8 @@ Older entries (17 to 29 Nov): NOTES-archive.md.
 ## 4 Dec 2026: sewer tile study (local pages only, the game is unchanged)
 - Made: art-packs/_tools/mockups/sewer-guide.html (five jobs for the tiles, ready-made combinations) and sewer-shaft.html (still picture of a stage built the artist's way).
 - Unverified: how it looks scrolling and on a phone. Check: open the guide, then the full stage.
+
+## 4 Dec 2026: sewer water structure test (local page only, the game is unchanged)
+- Omri: water in the middle, things at the sides, bridges over the water, structure must make sense. Pipe shaft idea dropped.
+- Made: art-packs/_tools/mockups/sewer-water.html (walkways, channel, arch bridge from the MrBeast sheet).
+- Unverified: scrolling, phone, enemies and shots on this ground.
