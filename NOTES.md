@@ -139,3 +139,7 @@ Older entries (17 to 29 Nov): NOTES-archive.md.
 - Every picture is loaded with ?v=version, so a new version fetches new pictures. Two missing fonts added to the UPDATE list. Sounds and music are not versioned.
 - Old notes moved to NOTES-archive.md, shop plan to docs/. Check page now covers the shop, settings, test links and unversioned pictures.
 - UNVERIFIED (phone): that the game looks and plays as before, the four test links, and that pictures refresh. To check: the version says 1.9.253; both stages, shop and settings look normal; try the four links.
+
+## 2026-12-04: ring rule and balance talk (no game change)
+- Omri: growing circles must thin as they grow (ROADMAP step 2, not built).
+- Balance discussion started, notes under ROADMAP step 4. UNVERIFIED: stage lengths are from a hand-stepped browser run with god mode.
