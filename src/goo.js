@@ -29,9 +29,22 @@ export class Goo {
     blobTexture(scene, 'goo_blob', 9, 9); blobTexture(scene, 'goo_mark', G.rx, G.ry, true);
   }
 
-  // throw a blob from (x, y) to (tx, ty)
+  // A landing spot near (tx, ty) where the new puddle touches no other one, or null. Everything on the ground scrolls
+  // together, so comparing where they are now (a blob in the air: its landing mark) is enough.
+  freeSpot(tx, ty) {
+    const A = C.goo.apart, edge = A.x / 2, w = C.game.width;
+    for (const [dx, dy] of [[0, 0], [0, -1], [0, 1], [-1, 0], [1, 0], [-1, -1], [1, -1], [-1, 1], [1, 1], [0, -2], [0, 2]]) {
+      const x = Math.max(edge, Math.min(w - edge, tx + dx * A.x)), y = Math.max(15, ty + dy * A.y);
+      if (this.list.every(o => Math.abs((o.mark ? o.tx : o.img.x) - x) >= A.x || Math.abs((o.mark ? o.ty : o.img.y) - y) >= A.y)) return { x, y };
+    }
+    return null;
+  }
+
+  // throw a blob from (x, y) to (tx, ty), or next to it if a puddle is there. Returns it, or null when there is no room.
   spit(x, y, tx, ty) {
-    const s = this.scene, G = C.goo;
+    const s = this.scene, G = C.goo, spot = this.freeSpot(tx, ty);
+    if (!spot) return null;
+    tx = spot.x; ty = spot.y;
     const img = s.add.image(x, y, 'goo_blob').setDepth(C.enemyBullet.depth);
     const mark = s.add.image(tx, ty, 'goo_mark').setDepth(G.depth);
     const used = new Set(this.list.map(o => o.puddle.family)), free = this.puddles.filter(p => !used.has(p.family)); // no two alike on screen

@@ -27,6 +27,7 @@ export class MiniBoss {
       tx = left ? M.sideX : w - M.sideX; ty = Math.max(15, e.y + M.sideDy);
     }
     const o = s.goo.spit(e.x, e.y - 8, tx, ty);
+    if (!o) return; // no room for another puddle
     o.mini = true; o.low = !low;
     e.squash = 1;
   }
