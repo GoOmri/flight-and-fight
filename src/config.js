@@ -36,7 +36,7 @@ const shine = own => ({ ...SHINE, ...own, glow: { ...SHINE.glow, ...(own.glowOve
 const BTN = { big: 96 /* the main action: Play, Continue, Restart at the end */, normal: 64 /* other picture buttons */, corner: 26 /* X and the pause button; the menu cog picture is 26.7 */ };
 
 export const CONFIG = {
-  version: "1.9.250", // bump on every push so the player/Omri can see the build
+  version: "1.9.251", // bump on every push so the player/Omri can see the build
   // Start menu (src/scenes/MenuScene.js). All sizes are logical px (game is 240x427).
   menu: {
     // UI palette (purple / pink / cyan / cream on dark; flat, no glow). Used by the menu, the end screen and the plates.
@@ -331,7 +331,7 @@ export const CONFIG = {
     bar: { w: 160, h: 2.5, y: 46, nameUp: 8, color: 0xc06bff }, // nameUp: the name sits this far above the bar
     // chip: the piece of bar just lost stays pale for holdS, then drains (drain = share of the whole bar per second); bits = pieces that fall off the bar per hit.
     // hurt: below each share of health it puffs dark smoke, more often the lower it is (at = health shares, everyS = seconds between puffs).
-    chip: { holdS: 0.45, drain: 0.5, color: 0xffffff, alpha: 0.85, bits: 6, bitColor: 0xffffff, bitLife: [0.9, 1.3], bitSize: [2.5, 4], bitGravity: 220 /* the bits are white and fall far */ }, hurt: { at: [0.6, 0.3], everyS: [0.4, 0.15], colors: [0x9a8aba, 0x6a5a8a, 0xc9b8e8] },
+    chip: { holdS: 0.45, drain: 0.5, color: 0xffffff, alpha: 0.85, bits: 6, bitColor: 0xffffff, bitLife: [0.9, 1.3], bitSize: [2.5, 4], bitGravity: 220 /* the bits are white and fall far */ }, hurt: { at: [0.6, 0.3], everyS: [0.28, 0.11], colors: [0x9a8aba, 0x6a5a8a, 0xc9b8e8] },
     // dying: a jump to every place of fleeSpots in random order and a last one to dieAt (hopS: how long each takes, each about 2/3 of the one before, so the end is very quick), shakeS holding there
     // with light beams, the explosion, then crumbleS of falling apart. It turns white (white: from, to) over the jumps: all white when it arrives.
     // shake (px): at the hit, on arriving, at the explosion. crumbleBits = pieces falling off per second
@@ -387,9 +387,9 @@ export const CONFIG = {
   // Game feel (no sound). Every number is a knob; 0 turns most things off.
   feel: {
     // last heart: the screen edges flash this many times with a sound, once (each time she drops to one heart). width = how far in the red reaches (px)
-    lastHeart: { flashes: 3, ms: 200, delayMs: 300, width: 30, color: '255,40,40', alpha: 0.85 },
-    // a whole group shot down (groups of minN or more): sparkles and a sound where the last one died, no coins
-    groupWipe: { minN: 3, bits: 22, speed: 110, colors: [0xffe36b, 0xffffff, 0xff9ae0] },
+    lastHeart: { flashes: 3, ms: 350, delayMs: 300, width: 30, color: '255,40,40', alpha: 0.85 },
+    // a whole group shot down (groups of minN or more): sparkles, a ring and a sound where the last one died, no coins. delayMs: it waits for the death explosion to open up; depth: above that smoke, under coins and enemy shots
+    groupWipe: { minN: 3, delayMs: 300, depth: 33.8, bits: 28, speed: 160, size: [3.5, 5.5], ringScale: 4, ringMs: 450, colors: [0xffe36b, 0xffffff, 0xff9ae0] },
     hitStopMs: 60,                          // freeze when the player loses a heart
     bigExplosionCount: 16, bigExplosionSpeedMul: 1.3, // shooter / crate dies
     bigShakeMs: 90, bigShakeAmount: 0.004,

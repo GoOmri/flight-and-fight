@@ -1634,7 +1634,7 @@ export class PlayScene extends Phaser.Scene {
     this.addScore(C.enemies[e.kind].score);
     this.enemiesKilled++;
     const cg = e.group;
-    if (cg) { cg.shot = (cg.shot || 0) + 1; if (cg.shot === cg.g.n && cg.g.n >= C.feel.groupWipe.minN) this.groupWipe(e.x, e.y); }
+    if (cg) { cg.shot = (cg.shot || 0) + 1; if (cg.shot === cg.g.n && cg.g.n >= C.feel.groupWipe.minN) { const x = e.x, y = e.y; this.time.delayedCall(C.feel.groupWipe.delayMs, () => this.groupWipe(x, y)); } }
     this.medals.onKill(this.enemiesKilled); this.syncMedals();
     this.removeEnemy(e);
   }
@@ -1710,9 +1710,10 @@ export class PlayScene extends Phaser.Scene {
     sfx('wipe');
     for (let i = 0; i < G.bits; i++) {
       const a = i / G.bits * TAU, v = G.speed * (0.5 + Math.random() * 0.6);
-      this.emit(this.sparks, x, y, Math.cos(a) * v, Math.sin(a) * v, 0.55 + Math.random() * 0.35, 2 + Math.random() * 2.5, G.colors[i % G.colors.length], 33.8, true, 60, true);
+      this.emit(this.sparks, x, y, Math.cos(a) * v, Math.sin(a) * v, 0.55 + Math.random() * 0.35, G.size[0] + Math.random() * (G.size[1] - G.size[0]), G.colors[i % G.colors.length], G.depth, true, 60, true);
     }
-    this.ring(x, y, G.colors[0], C.feel.bigDeathRingScale, C.feel.deathRingMs * 1.5);
+    const ring = this.ring(x, y, G.colors[0], G.ringScale, G.ringMs);
+    if (ring) ring.setDepth(G.depth);
   }
 
   bigShake() { this.cameras.main.shake(C.feel.bigShakeMs, C.feel.bigShakeAmount); }

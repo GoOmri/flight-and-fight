@@ -19,12 +19,10 @@ The main loop = play a stage, get coins and stars, buy upgrades, play again.
 ### Part A: polish what we have and fix the main loop
 
 **1. Phone check what is built (Omri, no building)**
-- DONE (4 Dec): v1.9.245-250 checked. All fine except the two fixes in step 2.
+- v1.9.245-250 checked (4 Dec). Waiting: v1.9.251 (slower heart flashes, visible group effect, more boss smoke).
 
 **2. Small fixes (S)**
 - DONE (v1.9.244): name "Fight and Flight" in the game, gold outline removed, test panel number.
-- NEXT (Omri, 4 Dec): the last-heart red flashes should be a bit slower.
-- NEXT (Omri, 4 Dec): the group-shot-down effect is hidden under the death smoke: make it visible.
 - Reward screen after a stage (Omri, 4 Dec asked about building one; what is on it is NOT decided).
 - Liked (Omri, 1 Dec): the end screen counts your goals. Already there: stars land one by one, score and bank count up. NOT decided: also bring the goal rows in one at a time.
 - Maybe (Omri, 1 Dec): a boss arrival sound and boss music (music: with step 6; he picks by listening, check licences).
@@ -104,4 +102,4 @@ The "World guide" part is an early proposal: 10 places, a guardian in each, ingr
 
 ## Already done (so nobody offers it again)
 - Three button sizes (big 96, normal 64, corner 26), v1.9.225. Phone check of v1.9.224 passed (tilt, cog, shop, stage name, Paused).
-Goal box before a stage (tap a stage) - 4 stars and stars that open stages - cats - pause menu - sound, music and volume sliders - shop with 3 upgrades - saved coins - UPDATE button - scrolling stage path - clearer menu version number (v1.9.243) - name Fight and Flight, no gold outline on the menu (v1.9.244); tougher slime (20 life) that throws 2 puddles, boss death with 9 quicker teleports (v1.9.245); slime puddles land up the screen (v1.9.246); end screen Coins row in coins (40/50), coins fly from it into the Bank (v1.9.247); hurt boss (smoke) and chipping health bar with white falling bits (v1.9.248-249); last-heart red flashes with a sound, sparkle and chime for a whole group shot down (v1.9.250) - settings (drag or stick, effects) - end screen - bigger explosions - white-ringed enemy shots - small test panel.
+Goal box before a stage (tap a stage) - 4 stars and stars that open stages - cats - pause menu - sound, music and volume sliders - shop with 3 upgrades - saved coins - UPDATE button - scrolling stage path - clearer menu version number (v1.9.243) - name Fight and Flight, no gold outline on the menu (v1.9.244); tougher slime (20 life) that throws 2 puddles, boss death with 9 quicker teleports (v1.9.245); slime puddles land up the screen (v1.9.246); end screen Coins row in coins (40/50), coins fly from it into the Bank (v1.9.247); hurt boss (smoke) and chipping health bar with white falling bits (v1.9.248-249); last-heart red flashes with a sound, sparkle and chime for a whole group shot down (v1.9.250); slower last-heart flashes, bigger group effect after the explosion, more boss smoke (v1.9.251) - settings (drag or stick, effects) - end screen - bigger explosions - white-ringed enemy shots - small test panel.

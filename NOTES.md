@@ -1652,3 +1652,9 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 ## 2026-12-04: phone check of v1.9.245-250 (no game change)
 - Omri: all fine except: last-heart flashes should be a bit slower; the group-shot-down effect is not really visible under the smoke.
 - Decided: no faster background scrolling; the Swamp is okay for now. ROADMAP.md updated.
+
+## 2026-12-04 (v1.9.251): slower heart flashes, visible group effect, more boss smoke
+- Last-heart flashes: 3 flashes now take about 2.1 s (was 1.2 s).
+- Group shot down: sparkles and ring start 0.3 s after the death explosion, bigger, ring drawn above its smoke.
+- Hurt boss puffs smoke about 40% more often.
+- Checked in the browser (sound off): flash timing, effect drawn, no errors. Not checked: the effect over a real group kill. UNVERIFIED (phone): all three.
