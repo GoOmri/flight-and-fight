@@ -199,7 +199,7 @@ Older entries (17 to 29 Nov): NOTES-archive.md.
 ## 2026-12-04: roadmap rewritten (no game change)
 - Omri: phone check of the mini-boss all good. ROADMAP.md is now one straight order, steps 1-9 (the shop upgrade is now step 2).
 
-## 2026-12-04 (v1.9.264, branch swamp-late-waves, NOT pushed): Swamp waves 8-11
+## 2026-12-04 (v1.9.264, branch swamp-late-waves, pushed): Swamp waves 8-11
 - 8: a wisp between the two V shapes. 9: a short column of bats after the snake. 10: a wisp with the slime pair. 11: a breath, then wisp + slime + bats. Waves 8 and 10 start sooner.
 - Test link: ?bg=swamp&test=late (starts at wave 7 with the same weapon level as a real run, saves nothing). Review: the breath in wave 11 made longer so the screen really clears.
 - UNVERIFIED on the phone: is it too hard (Swamp should be finishable on the first or second try), can wisp shots and goo box her in.
