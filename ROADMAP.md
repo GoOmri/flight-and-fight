@@ -85,7 +85,7 @@ The order inside each part is Claude's proposal. Why this order: anything that c
 - The game's hook, what makes it stand out (from the 4 Dec research). Claude suggests the cat rescue.
 
 ## No date
-- Gallery redesign BUILT 4 Dec (categories by what a thing is, stage filter, shortlist and compare; PC first). First fixes after Omri's look (4 Dec): tile sheets cut into single tiles (new Tiles category), preview pictures hidden, the game's own witch, the dark orb no longer flashes, a size slider saved per category. Waiting for Omri's opinion. Left out for now: the "game slots" strip with how the game looks (still in old.html).
+- Gallery redesign BUILT 4 Dec (categories by what a thing is, stage filter, shortlist and compare; PC first). First fixes after Omri's look (4 Dec): tile sheets cut into single tiles (new Tiles category), preview pictures hidden, the game's own witch, the dark orb no longer flashes, a size slider saved per category. Then (4 Dec, Omri asked): right side draggable wider; one category per tile sheet (Forest, Swamp, Sewer, Sewer 2, LPC terrain). Omri finds the right side cumbersome: a simpler layout is Proposed, not built. Waiting for Omri's opinion. Left out for now: the "game slots" strip with how the game looks (still in old.html).
 - Boss: an angrier second half (not asked for).
 - Explosions stay on the pause and game over screens (parked 20 Nov).
 - Cats living in a hut; more places for cats to sit in the Swamp.
