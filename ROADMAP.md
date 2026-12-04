@@ -24,7 +24,7 @@ The order inside each part is Claude's proposal. Why this order: anything that c
 **1. Finish the Swamp's waves (S-M)**
 - DECIDED (4 Dec): teach, twist, combine, especially at the end of the stage. Some waves overlap, not all.
 - Done so far: slime mini-boss, slimes in the last wave, three overlapping waves.
-- Left: go through the later waves so each builds on the one before.
+- Left: go through the later waves so each builds on the one before. Plan for waves 7-11 shown 4 Dec, waiting for go.
 - ASK, optional: new wave shapes (Own lanes, Split, Dive at you). Show Omri the moving pictures first.
 - Later, only if the mini-boss ever feels rushed: slow the stage during it (DECIDED: normal speed first).
 
@@ -62,9 +62,8 @@ The order inside each part is Claude's proposal. Why this order: anything that c
 - With it: a small celebration when a stage unlocks.
 
 **8. Shop spells and extras (L, one at a time)**
-- Order: lightning, shield, extra heart, side shots, homing shot, more coins, revive once. Details: DESIGN.md "Shop and upgrades".
+- Order (DECIDED, 4 Dec: shield first): shield, lightning, extra heart, side shots, homing shot, more coins, revive once. Details: DESIGN.md "Shop and upgrades".
 - The shield is also the "way out of a tight spot" (DECIDED, 4 Dec).
-- ASK: should the shield come before lightning for that reason? (Proposed.)
 - All spells work at once, so the stages must be able to get harder (that is why they come after stage 3).
 - ASK what each looks like (no creatures flying beside her).
 

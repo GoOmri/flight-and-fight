@@ -567,13 +567,13 @@ Where this differs from the older "Hut and cauldron loop" (recipes, ingredients,
 
 ### Proposed, not yet agreed
 - Upgrading a spell shortens its wait, not its damage. Bosses take less from spells.
-- First spell: lightning, zaps the 3 toughest enemies about every 10 s. Shield: blocks one hit, back after about 25 s. Later ideas: star burst (clears nearby shots, 15 s), ghost helper (shoots with you, 20 s), (other extras: see below).
+- (Omri, 4 Dec 2026: the SHIELD comes first, see ROADMAP.) Spells: lightning, zaps the 3 toughest enemies about every 10 s. Shield: blocks one hit, back after about 25 s. Later ideas: star burst (clears nearby shots, 15 s), ghost helper (shoots with you, 20 s), (other extras: see below).
 - The 10 levels, proposed sizes: damage (+0.3 each, 2 -> 5; this replaces +1 each), magnet and fire speed (170 -> 110 ms), a visible change at level 5 and 10. First levels cost under 1 run, the last ones 4-5 runs.
 - Themed names: extra heart = Heart Jar (2 levels), side shots = thin spell bolts, homing shot = seeking bats, more coins = Lucky Clover, revive = Nine Lives (a cat saves her).
 - (Replaced by coin tiers, see Decided) Coin scatter: the one coin an enemy drops pops out to a random side with a small hop, slows down, then falls. Same value, same number of coins; the magnet helps to catch it.
 - Tougher enemies: health grunt 3 -> 5, zigzag 4 -> 7, shooter 7 -> 14. Shots to kill at damage 2 / 3 / 4 / 5: grunt 3/2/2/1, zigzag 4/3/2/2, shooter 7/5/4/3 (with 10 smaller damage steps some levels only show on tougher enemies and bosses).
 - Prices counted in runs (measure coins per run first): unlock lightning about 4; each lightning improvement about 2.
-- Build order: save coins and show the total; Cauldron with magnet, damage and fire speed, together with the tougher enemies; lightning; play it and adjust prices.
+- Build order: save coins and show the total; Cauldron with magnet, damage and fire speed, together with the tougher enemies; shield, then lightning; play it and adjust prices.
 
 ### Watch out
 - Today: shot damage 2; enemy health 3 (grunt), 4 (zigzag), 7 (shooter). With today's health, damage 5 kills no faster than damage 4.
