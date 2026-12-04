@@ -4,14 +4,19 @@
 
 const SHAPES = [
   { body: [[-19, 3, -9, -1, 7], [-9, -2, 3, -5, 7], [3, -2, 17, -1, 7.5]], drops: [[-10, 14, -5, 13, 2.5], [8, 13, 9, 13, 2.5]] },  // long bent one, two drops under it
-  { body: [[-13, -3, 4, -3, 8], [-14, 5, 10, 5, 6.5], [10, 0, 14, 1, 10]], notch: [[-27, 1, -26, 1, 9]], drops: [] },                                // wide, with a soft dent in the left side
-  { body: [[-8, -2, -3, -3, 11.5], [-10, 5, 15, 6, 6.5]], drops: [] },                                                          // a big lump with a tail to the right
+  { body: [[-13, 0, -4, -1, 9], [-6, 1, 5, 1, 10.5], [4, 0, 15, 1, 8.5]], drops: [] },                  // a wide soft blob, round all over
+  { body: [[-8, -2, -3, -3, 11.5], [-4, 3, 5, 4, 8], [7, 6, 15, 4, 6]], drops: [] },                                   // a big lump flowing into a tail to the right
+  { body: [[-5, -1, 5, 0, 10.5], [-9, 4, -2, 5, 7], [6, -3, 11, -4, 6.5]], drops: [[19, 7, 19, 7, 2.5]] },                                           // roundish and lumpy, one drop
+  { body: [[-13, -1, -10, 0, 10], [-10, 1, 10, 0, 7], [11, 2, 13, 1, 9]], drops: [], shineTo: -5 },                                 // two lumps with a narrower middle
+  { body: [[-19, 6, -10, -3, 7], [-10, -3, 3, -5, 7.5], [3, -5, 16, 4, 7]], drops: [[-3, 10, 2, 10, 2.5]] },                                         // a curve, like a bow
+  { body: [[-13, -2, -9, -1, 10], [-9, 1, 9, 2, 7], [9, 2, 20, -1, 6]], drops: [[1, 13, 8, 13, 2]] },               // fat head, long tail turning up
+  { body: [[-17, 6, 14, -6, 8], [-5, 3, 3, -1, 9]], drops: [[-17, -10, -14, -10, 2.5], [14, 9, 14, 9, 2]] },             // slanted
 ];
 const SPLASH = { body: [[-3, 1, 4, 0, 6], [-3, 1, -13, -5, 2], [4, 0, 11, 8, 1.5], [2, -1, 6, -9, 1.5], [-3, 2, -10, 6, 2.5]], drops: [[-19, -9, -19, -9, 2], [18, -4, 21, -5, 1.5], [15, 13, 15, 13, 1], [10, -14, 10, -14, 1.5], [-18, 11, -18, 11, 1]] }; // a thrown splat: uneven arms, drops flung out
 
-// As in the reference picture: the shading follows the edge evenly all round (rim, then band, then the flat light middle),
-// no heavier side; one soft shine in the upper left.
-const COL = { edge: '#e0342f', rim: '#5dc231', band: '#74d33b', fill: '#84e046', glint: '#bcf184' };
+// Omri's look: the red edge, ONE darker green line inside it, then the flat light middle. No other rings.
+// One soft shine in the upper left.
+const COL = { edge: '#e0342f', rim: '#5dc231', fill: '#84e046', glint: '#bcf184' };
 const EDGE = 1; // width of the red edge (px)
 const W = 64, H = 40; // size of every puddle picture (px)
 
@@ -21,7 +26,7 @@ function capsule(x, y, [x1, y1, x2, y2, r]) { // distance to the capsule's outli
   return Math.hypot(x - x1 - dx * t, y - y1 - dy * t) - r;
 }
 const nearest = (x, y, list) => list.reduce((d, c) => Math.min(d, capsule(x, y, c)), Infinity);
-const bodyAt = (shape, x, y) => Math.max(nearest(x, y, shape.body), shape.notch ? -nearest(x, y, shape.notch) : -Infinity);
+const bodyAt = (shape, x, y) => nearest(x, y, shape.body);
 
 function draw(scene, key, shape) {
   if (scene.textures.exists(key)) return;
@@ -29,8 +34,8 @@ function draw(scene, key, shape) {
   for (let py = 0; py < H; py++) for (let px = 0; px < W; px++) {
     const x = px + 0.5 - W / 2, y = py + 0.5 - H / 2, body = bodyAt(shape, x, y), d = Math.min(body, nearest(x, y, shape.drops));
     if (d > EDGE) continue;
-    let col = d > 0 ? COL.edge : d > -2 ? COL.rim : d > -4 ? COL.band : COL.fill; // darker green outline: 2 px
-    if (body > -5 && body <= -2.5 && x < -2 && x > -17 && y < 0) { // the shine: a short curved stroke inside the upper left edge
+    let col = d > 0 ? COL.edge : d > -2 ? COL.rim : COL.fill; // darker green outline: 2 px
+    if (body > -5 && body <= -2.5 && x < (shape.shineTo ?? -2) && x > -17 && y < 0) { // the shine: a short curved stroke inside the upper left edge
       const nx = bodyAt(shape, x + 1, y) - bodyAt(shape, x - 1, y), ny = bodyAt(shape, x, y + 1) - bodyAt(shape, x, y - 1);
       if ((-0.55 * nx - 0.83 * ny) / (Math.hypot(nx, ny) || 1) > 0.8) col = COL.glint;
     }
@@ -59,8 +64,8 @@ function drawBubble(scene, i) {
 // Every shape also mirrored, so there are twice as many. Returns the list of puddles: their picture key and shape.
 export function makeGooArt(scene) {
   const flip = list => list.map(([x1, y1, x2, y2, r]) => [-x1, y1, -x2, y2, r]);
-  const all = SHAPES.flatMap(s => [s, { body: flip(s.body), notch: s.notch && flip(s.notch), drops: flip(s.drops) }]);
-  const puddles = all.map((shape, i) => ({ key: 'goo_pool' + i, shape }));
+  const all = SHAPES.flatMap(s => [s, { body: flip(s.body), drops: flip(s.drops), shineTo: s.shineTo }]);
+  const puddles = all.map((shape, i) => ({ key: 'goo_pool' + i, shape, family: Math.floor(i / 2) })); // family: a shape and its mirror
   puddles.forEach(p => draw(scene, p.key, p.shape));
   draw(scene, 'goo_splash', SPLASH);
   BUBBLES.forEach((rows, i) => drawBubble(scene, i));
