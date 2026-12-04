@@ -42,7 +42,7 @@ The main loop = play a stage, get coins and stars, buy upgrades, play again.
 
 **5. More wave variety (M)**; the Swamp part should come BEFORE balancing (step 4), or it gets balanced twice.
 - AGREED (Omri, 4 Dec): more slimes in the Swamp, not a lot: one more slime wave and a slime mini-boss.
-- Omri's mini-boss idea (4 Dec): slimes in a cross in the middle of the screen, in the middle of the stage. DECIDED (4 Dec): 5 slimes; a limit on puddles on screen; the stage does not stop (build it at normal speed first, maybe slow it later); the second to last slime gives a heart.
+- Omri's mini-boss idea (4 Dec): slimes in a cross in the middle of the screen, in the middle of the stage. DECIDED (4 Dec): 5 slimes; a limit on puddles on screen; the stage does not stop (build it at normal speed first, maybe slow it later); the second to last slime gives a heart. Puddle limit 4, only in the mini-boss. The extra slime wave = slimes added to the last wave. Plan shown 4 Dec, waiting for go.
 - AGREED (Omri, 4 Dec): some waves overlap (not all, it is only stage 2). Teach, twist, combine, especially at the end of the stage.
 - UNDECIDED (4 Dec): clear enemy shots when she is hit (Claude advises no).
 - A way out of a tight spot: AGREED (4 Dec) the shield spell (step 9) covers it.
