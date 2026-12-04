@@ -67,7 +67,9 @@ The order inside each part is Claude's proposal. Why this order: anything that c
 - DECIDED (4 Dec, after mock-up 1): small pieces that match the other stages; pipes wind and go off and on the screen at the sides.
 - Omri added a second sheet: OpenGameArt "sewer tileset" (art-packs/environment/sewer-oga). Licence CC-BY 3.0 (credit required: "Art by MrBeast. Commissioned by OpenGameArt.org"). Mock-up 2 (art-packs/_tools/mockups/sewer.html) uses both. Omri (4 Dec): "closer", not final yet.
 - DECIDED (4 Dec): WATER in the middle, everything else to the sides; now and then a bridge or ledge goes over the water. It must make structural sense (how it would really be built), not just look like it.
-- The "pipe shaft" mock-up (sewer-shaft.html) did NOT make sense to Omri: dropped. Structure test built (mockups/sewer-water.html, MrBeast sheet only: walkways, water channel, arch bridge). ASK: is this the right base? Tile notes: mockups/sewer-guide.html.
+- The "pipe shaft" mock-up (sewer-shaft.html) did NOT make sense to Omri: dropped. Structure test built (mockups/sewer-water.html, MrBeast sheet only: walkways, water channel, arch bridge). Tile notes: mockups/sewer-guide.html.
+- DECIDED (4 Dec): the water structure is OK as a base. NOT the grey wall tiles. It must feel natural and biological like the other stages: a world with rules. Omri likes the first sheet (cammellaro); mix and match packs, then recolour at the end.
+- Proposed plan (4 Dec, not agreed): an old sewer that nature is taking back; ragged earth banks, pipes that pour into the water, things grow where it is wet; one shared palette; red, her blue and gold stay out of the background. Order: bank edge test, pipes and plants, recolour options, one moving section.
 - Until it exists, a player with 5 stars finds it still locked.
 - With it: a small celebration when a stage unlocks.
 
