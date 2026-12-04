@@ -37,7 +37,7 @@ The order inside each part is Claude's proposal. Why this order: anything that c
 
 **3. Balance the loop (S-M)**
 - DECIDED (4 Dec): the Swamp should be finishable on the first or second try.
-- Omri (4 Dec): the Swamp is okay for now (said before the mini-boss was added: check again).
+- Omri (4 Dec, after v1.9.265, with the mini-boss and new waves): "the swamp feels kinda challenging now". Not yet known: how many tries it takes.
 - Questions: is the Forest right for a new player? Is the Swamp too big or too small a step up? Do coins come at a good speed (maybe too fast)? Should stages be longer (Forest about 1:45, Swamp about 3:00 before the mini-boss)?
 - In Sky Force the challenge is mostly getting all stars at once; one at a time is fairly easy. Nothing decided for us.
 - ASK (4 Dec): clear enemy shots when she is hit? Claude advises no.
