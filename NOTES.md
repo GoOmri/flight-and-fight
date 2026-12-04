@@ -177,3 +177,6 @@ Older entries (17 to 29 Nov): NOTES-archive.md.
 - 5 new shapes (8 now, 16 with the mirrored ones). A new puddle never copies the shape of one still on screen.
 - Automatic check OK, review OK, Omri approved the shapes. Check on the phone: how the puddles look in a real fight. Sheet: ../scratch/puddle-shapes.png
 - Omri's feedback: shapes 2 and 3 redrawn rounder (more liquid). The extra middle green ring (added in v1.9.257, not asked for) is removed: red, one dark green line, light middle. Same on the flying goo.
+
+## 2026-12-04: gaps from the shmup research (no game change)
+- Read two level design articles, a bullet hell guide and a pixel art article. Omri's answers to the gaps are in ROADMAP step 5.

@@ -7,7 +7,7 @@ Sizes: **S** = small (one sitting), **M** = medium, **L** = large (plan first, s
 
 ## Where the game is today
 - The name is Fight and Flight (Omri, 30 Nov).
-- 2 stages: Forest and Swamp. Each has its own 10 waves, difficulty and cat colours. Forest has 3 enemies (bat, ghost, fire wisp); the Swamp has the slime (goo puddles) and the vulture too (v1.9.228). The Swamp has no music of its own.
+- 2 stages: Forest and Swamp. Each has its own 10 waves, difficulty and cat colours. Forest has 3 enemies (bat, ghost, fire wisp); the Swamp has the slime (goo puddles) too. The vulture is in the code, but no wave uses it. The Swamp has no music of its own.
 - Stages 3, 4, 5 are locked placeholders. They ask for 5, 8, 11 stars; the two stages give 8.
 - 4 stars per stage (cats, coins, all enemies, no hit). Shop (the cauldron): magnet, damage, fire speed, 10 levels each.
 - One boss (Swamp, v1.9.237), no spells. Saves live only in the browser.
@@ -40,7 +40,12 @@ The main loop = play a stage, get coins and stars, buy upgrades, play again.
 - Is the Forest right for a new player, and is the Swamp (x1.05) too big or too small a step up?
 - Do coins come at a good speed? (28 Nov: maybe too fast. 30 Nov: all 4 Swamp stars with 2 damage + 2 fire speed.)
 
-**5. More wave variety (M)**
+**5. More wave variety (M)**; the Swamp part should come BEFORE balancing (step 4), or it gets balanced twice.
+- AGREED (Omri, 4 Dec): more slimes in the Swamp, not a lot: one more slime wave and a slime mini-boss.
+- Omri's mini-boss idea (4 Dec): slimes in a cross in the middle of the screen, in the middle of the stage. OPEN: 4 or 5 slimes (the cross described has 5); how they stay in place on the moving ground; how often they throw.
+- AGREED (Omri, 4 Dec): some waves overlap (not all, it is only stage 2). Teach, twist, combine, especially at the end of the stage.
+- UNDECIDED (4 Dec): clear enemy shots when she is hit (Claude advises no); showing the spot where she can be hit (Omri asked what that means).
+- A way out of a tight spot: AGREED (4 Dec) the shield spell (step 9) covers it.
 - Ideas: Own lanes, Split, Dive at you (show Omri the moving pictures first).
 
 **6. Sound and feel (S-M)**
