@@ -62,7 +62,8 @@ The order inside each part is Claude's proposal. Why this order: anything that c
 - Light enemy: fast thin needle. Heavy enemy: big slow orb that splits into 3.
 
 **7. Stage 3 (L)**
-- ASK first: the theme (DESIGN.md idea: Dusk Sea). Then art, waves, cats, music.
+- DECIDED (4 Dec): the theme is a SEWER (replaces the Dusk Sea idea in DESIGN.md). Then art, waves, cats, music.
+- Omri added a tile set: cammellaro "Sewer" (art-packs/environment/sewer). It is drawn from the side, and our game looks from above: try a still mock-up before building. No enemies in it.
 - Until it exists, a player with 5 stars finds it still locked.
 - With it: a small celebration when a stage unlocks.
 
