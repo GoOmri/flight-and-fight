@@ -35,7 +35,7 @@ export class Cats {
     this.spawned = 0; this.saved = 0; this.lost = 0; this.clock = 0;
     this.parts = []; this.emit = 0; // colourful sparks rising from the rings
     this.colors = (CC.stageColors[scene.stageTheme] || CAT_COLORS).slice().sort(() => Math.random() - 0.5); // each stage has its own cats; their order is random
-    this.avoid = (scene.stageWaves || []).flatMap(w => w.groups.filter(g => g.type === 'slime').map(g => g.path[0][1])); // x of every slime of the stage: both ride on the ground, so a cat must not share a slime's lane
+    this.avoid = (scene.stageWaves || []).flatMap(w => w.groups.filter(g => g.type === 'slime' && !g.mini).map(g => g.path[0][1])); // x of every slime of the stage: both ride on the ground, so a cat must not share a slime's lane (the mini-boss cross is left out: with it no free spot is left)
     this.makeArt();
   }
 
