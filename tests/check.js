@@ -1,0 +1,234 @@
+// The automatic check: loads the real game in a frame, drives it frame by frame (much faster than real time) and reports errors.
+// Open tests/check.html on the local preview server. It only checks that things run and finish, not how they look, sound or feel.
+const FRAME_MS = 1000 / 60, SAVE_COPY = 'check_saved_progress';
+const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\]|192\.168\.[\d.]+|10\.[\d.]+)$/.test(location.hostname);
+const frame = document.getElementById('game'), list = document.getElementById('list'), sum = document.getElementById('sum'), button = document.getElementById('go');
+let win, clock, errors = [];
+
+// index.html calls this before the game starts, so no early error is missed
+window.__checkHook = w => {
+  w.addEventListener('error', e => errors.push(e.message || 'file did not load: ' + ((e.target && (e.target.src || e.target.href)) || '?')), true);
+  w.addEventListener('unhandledrejection', e => errors.push('promise: ' + (e.reason && e.reason.message || e.reason)));
+  for (const k of ['error', 'warn']) {
+    const real = w.console[k].bind(w.console);
+    w.console[k] = (...a) => { errors.push('console ' + k + ': ' + a.map(String).join(' ')); real(...a); };
+  }
+};
+
+// a pause that a hidden tab does not slow down (timers are slowed there)
+const breathe = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => r(); c.port2.postMessage(0); });
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+// ---------- saved progress ----------
+function keepProgress() {
+  if (localStorage.getItem(SAVE_COPY) !== null) return; // a copy from an interrupted run is the real one
+  localStorage.setItem(SAVE_COPY, JSON.stringify({ ...localStorage }));
+}
+function restoreProgress() {
+  const copy = localStorage.getItem(SAVE_COPY);
+  if (copy === null) return;
+  frame.src = 'about:blank';
+  localStorage.clear();
+  for (const [k, v] of Object.entries(JSON.parse(copy))) localStorage.setItem(k, v);
+}
+function cleanProgress() { // every part starts like a new player, sound off
+  for (const k of Object.keys(localStorage)) if (k !== SAVE_COPY) localStorage.removeItem(k);
+  localStorage.setItem('ff_vol_sound', '0');
+  localStorage.setItem('ff_vol_music', '0');
+}
+
+// ---------- driving the game ----------
+const scene = key => win.__game.scene.getScene(key);
+const active = key => win.__game.scene.isActive(key);
+
+async function run(frames, each, until) {
+  for (let i = 0; i < frames; i++) {
+    if (until && until()) return true;
+    if (each) each();
+    clock += FRAME_MS;
+    win.__game.step(clock, FRAME_MS);
+    if (errors.length > 20) throw new Error('too many errors, stopped');
+    if (i % 60 === 59) await breathe();
+  }
+  return until ? until() : true;
+}
+async function must(what, until, seconds, each) {
+  if (!await run(seconds * 60, each, until)) throw new Error(what + ' did not happen in ' + seconds + ' game seconds');
+}
+// loading pictures takes real time, so wait for the scene while stepping slowly
+async function waitScene(key) {
+  for (let i = 0; i < 400; i++) {
+    await run(3);
+    if (active(key) && scene(key).sys.settings.status === 5) { await run(30); return; } // 5 = running
+    await sleep(30);
+  }
+  throw new Error(key + ' screen did not open');
+}
+
+async function loadGame() {
+  frame.src = 'about:blank';
+  await sleep(100);
+  frame.src = '../index.html?check=' + Date.now();
+  for (let i = 0; i < 300 && !(frame.contentWindow.__game && frame.contentWindow.__game.isBooted); i++) await sleep(50);
+  win = frame.contentWindow;
+  if (!win.__game) throw new Error('the game did not start');
+  win.__game.loop.sleep(); // only this page moves the game on
+  win.__game.events.off('hidden'); // a hidden tab must not pause the run
+  clock = win.performance.now();
+  const start = win.Date.now();
+  const t0 = clock;
+  win.Date.now = () => Math.round(start + clock - t0); // the little animations (tweens) use this clock
+  await waitScene('Menu');
+}
+
+async function startStage(theme) {
+  scene('Menu').scene.start('Play', { theme });
+  await waitScene('Play');
+  win.__game.events.off('hidden');
+  return scene('Play');
+}
+
+// the witch stays under the boss, or under the lowest enemy
+function steer(p) {
+  return () => {
+    if (p.over || p.leaving) return;
+    let x = null, low = -1e9;
+    if (p.boss && !p.boss.done && p.boss.spr && p.boss.spr.visible) x = p.boss.x;
+    else p.enemies.children.iterate(e => { if (e && e.active && e.y > low && e.y < p.ship.y) { low = e.y; x = e.x; } });
+    if (x === null) return;
+    p.ship.x += Math.max(-4, Math.min(4, x - p.ship.x));
+    if (p.target) p.target.x = p.ship.x;
+  };
+}
+
+// ---------- the parts of the check ----------
+async function wholeStage(theme) {
+  const p = await startStage(theme);
+  p.god = true;
+  await must('the end screen', () => p.over, 600, steer(p));
+  if (!p.enemiesKilled) throw new Error('no enemy was shot down');
+  if (p.boss && !p.boss.done) throw new Error('the stage ended but the boss was still there');
+  await run(600); // stars, coins and score count up
+  const note = p.enemiesKilled + ' of ' + p.enemiesSpawned + ' enemies shot' + (p.boss ? ' (boss included), boss beaten' : '');
+  p.endBtns[0].action(); // play again
+  await waitScene('Play');
+  if (scene('Play').over) throw new Error('Play again did not start a new run');
+  await run(300);
+  return note;
+}
+
+async function loseAndMenu() {
+  const p = await startStage('forest');
+  await run(120);
+  for (let i = 0; i < 10 && !p.over; i++) {
+    p.invulnUntil = 0;
+    p.hurtPlayer();
+    await run(200); // includes the last-heart warning
+  }
+  if (!p.over) throw new Error('hits did not end the run');
+  await run(300);
+  p.endBtns[1].action(); // back to the menu
+  await waitScene('Menu');
+  return 'lost all hearts, went back to the menu';
+}
+
+async function pauseAndLeave() {
+  const p = await startStage('swamp');
+  await run(600);
+  p.pauseGame();
+  await run(60);
+  p.pauseButtons('options');
+  await run(30);
+  p.pauseButtons('main');
+  p.resumeGame();
+  await run(120);
+  p.pauseGame();
+  p.anims.resumeAll();
+  p.scene.start('Menu');
+  await waitScene('Menu');
+  await startStage('forest'); // a second stage right after: leftovers from the first one show up here
+  await run(600);
+  return 'pause, options, continue, leave, start another stage';
+}
+
+// files the UPDATE button refreshes (src/update.js), fetched fresh so an old saved copy is never checked
+async function updateList() {
+  const text = await (await fetch('../src/update.js', { cache: 'reload' })).text();
+  const files = [...text.split('const FILES = [')[1].split('];')[0].matchAll(/'([^']+)'/g)].map(m => m[1]);
+  const missing = [];
+  await Promise.all([...files, 'src/update.js'].map(async f => { const r = await fetch('../' + f, { cache: 'reload' }); if (!r.ok) missing.push(f); }));
+  if (missing.length) throw new Error('listed in update.js but not found: ' + missing.join(', '));
+  return files;
+}
+
+function line(text) {
+  const li = document.createElement('li');
+  li.className = 'run';
+  li.textContent = text;
+  list.appendChild(li);
+  return (ok, note) => {
+    li.className = ok ? 'ok' : 'bad';
+    li.textContent = (ok ? 'OK: ' : 'PROBLEM: ') + text;
+    const d = document.createElement('div');
+    d.textContent = note;
+    li.appendChild(d);
+  };
+}
+
+async function checkAll() {
+  button.disabled = true;
+  list.textContent = '';
+  sum.textContent = 'Running. This takes a few minutes.';
+  window.__checkResult = null;
+  const results = [], loaded = new Set();
+  let files = [];
+  const parts = [
+    ['Files', async () => { files = await updateList(); return files.length + ' files found'; }],
+    ['Menu', async () => { await loadGame(); await run(600); return 'opens and runs'; }],
+    ['Forest, all waves', async () => { await loadGame(); return wholeStage('forest'); }],
+    ['Swamp, all waves and the boss', async () => { await loadGame(); return wholeStage('swamp'); }],
+    ['Losing', async () => { await loadGame(); return loseAndMenu(); }],
+    ['Pause and leave', async () => { await loadGame(); return pauseAndLeave(); }],
+    ['UPDATE button list', async () => {
+      const left = [...loaded].filter(f => !files.includes(f));
+      if (left.length) throw new Error('the game uses these but UPDATE does not refresh them: ' + left.join(', '));
+      return 'has every code file the game loaded';
+    }]
+  ];
+  keepProgress();
+  try {
+    for (const [name, part] of parts) {
+      const done = line(name), t = Date.now();
+      errors = [];
+      let note = '';
+      try {
+        if (name !== 'Files') cleanProgress();
+        note = await part();
+      } catch (e) { errors.unshift(e.message); }
+      if (win && win.performance) for (const r of win.performance.getEntriesByType('resource')) {
+        const path = new URL(r.name).pathname, at = path.indexOf('/src/');
+        if (at >= 0) loaded.add(path.slice(at + 1));
+        if (r.responseStatus >= 400) errors.push('file not found: ' + path);
+      }
+      const bad = [...new Set(errors)];
+      const seconds = Math.round((Date.now() - t) / 1000);
+      done(!bad.length, bad.length ? bad.slice(0, 8).join('\n') : note + ' (' + seconds + ' s)');
+      results.push({ name, ok: !bad.length, note, errors: bad.slice(0, 8), seconds });
+    }
+  } finally {
+    restoreProgress();
+    localStorage.removeItem(SAVE_COPY);
+    button.disabled = false;
+  }
+  const bad = results.filter(r => !r.ok).length;
+  sum.textContent = bad ? bad + ' part(s) have problems.' : 'All good: no errors.';
+  window.__checkResult = results;
+}
+
+if (!LOCAL) { button.disabled = true; sum.textContent = 'This check only runs on the preview server at home, not on the live game.'; }
+else {
+  restoreProgress(); // in case the last run was cut off
+  localStorage.removeItem(SAVE_COPY);
+  window.addEventListener('pagehide', () => { restoreProgress(); });
+  button.addEventListener('click', checkAll);
+}
