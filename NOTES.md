@@ -173,7 +173,7 @@ Older entries (17 to 29 Nov): NOTES-archive.md.
 ## 2026-12-04 (v1.9.259): goo in the air
 - Omri: the red line before the goo hits was still thick. The flying goo and the landing mark now have a 1 px red line (flying goo: 2 px darker green too). Widths only, no second review. UNVERIFIED (phone): is the thin landing mark still easy to see?
 
-## 2026-12-04 (v1.9.260, branch goo-more-shapes, NOT pushed): more goo puddle shapes
+## 2026-12-04 (v1.9.260, branch goo-more-shapes): more goo puddle shapes
 - 5 new shapes (8 now, 16 with the mirrored ones). A new puddle never copies the shape of one still on screen.
-- Automatic check OK. Not reviewed yet; Omri has not picked the shapes yet. Sheet: ../scratch/puddle-shapes.png
+- Automatic check OK, review OK, Omri approved the shapes. Check on the phone: how the puddles look in a real fight. Sheet: ../scratch/puddle-shapes.png
 - Omri's feedback: shapes 2 and 3 redrawn rounder (more liquid). The extra middle green ring (added in v1.9.257, not asked for) is removed: red, one dark green line, light middle. Same on the flying goo.
