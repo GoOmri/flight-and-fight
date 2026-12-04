@@ -132,3 +132,10 @@ Older entries (17 to 29 Nov): NOTES-archive.md.
 - Found and fixed: forest/swamp ground patches never changed shape when reused and printed a warning each time (setFrame with a picture name; now setTexture).
 - Tried with a planted error in the boss death: the check reported it.
 - Not covered: shop, settings, cat rescue on purpose, looks, sound, touch feel. UNVERIFIED (phone): the grass patch fix.
+
+## 2026-12-04 (v1.9.253): split files, test links, picture refresh, tidy documents
+- PlayScene.js and MenuScene.js split into src/scenes/play/ and src/scenes/menu/ (code moved unchanged; reviewed).
+- Phone test links that save nothing: ?test=group, ?test=heart, ?test=end, ?bg=swamp&test=boss (src/testrun.js).
+- Every picture is loaded with ?v=version, so a new version fetches new pictures. Two missing fonts added to the UPDATE list. Sounds and music are not versioned.
+- Old notes moved to NOTES-archive.md, shop plan to docs/. Check page now covers the shop, settings, test links and unversioned pictures.
+- UNVERIFIED (phone): that the game looks and plays as before, the four test links, and that pictures refresh. To check: the version says 1.9.253; both stages, shop and settings look normal; try the four links.

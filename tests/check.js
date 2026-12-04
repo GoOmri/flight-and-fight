@@ -149,7 +149,21 @@ async function testLinks() {
     if (address === 'test=group') { p.testFinish(); await run(300); } // finishing a test run must not save either
     if (saved() !== before) throw new Error(address + ' saved something');
   }
-  return 'group, last heart, end screen and boss open, nothing saved';
+  cleanProgress();
+  await loadGame('test=end');
+  const before = saved();
+  await run(900);
+  scene('Play').endBtns[0].action(); // play again
+  await waitScene('Play'); await run(900);
+  scene('Play').endBtns[1].action(); // menu: a test address goes straight back into the test
+  await waitScene('Play'); await run(120);
+  scene('Play').testLose(); await run(300); // game over
+  if (saved() !== before) throw new Error('play again, menu or game over saved something in a test run');
+  await loadGame(); // a mistyped word is not a test and must not skip the menu
+  frame.contentWindow.history.replaceState(null, '', '?test=hearts');
+  scene('Menu').scene.restart(); await run(5); await waitScene('Menu');
+  if (active('Play')) throw new Error('a mistyped test link started a run');
+  return 'group, last heart, end screen and boss open, nothing saved (also after play again, menu and game over)';
 }
 
 async function loseAndMenu() {

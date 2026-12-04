@@ -7,6 +7,7 @@ import { FONT, FONT_TITLE, titleCase, fpx, drawPlate } from '../hud.js';
 import { goalsOf, loadMedals, loadBest, totalStars, isCleared } from '../medals.js';
 import { loadBank, canBuyAny } from '../bank.js';
 import { toggleTune } from '../tune.js';
+import { testKind } from '../testrun.js';
 import { W, H, R, M, DEBUG_PARAMS, P, CTL_KEY, FX_KEY } from './menu/shared.js';
 import { BoxesPart } from './menu/boxes.js';
 import { ShopPart } from './menu/shop.js';
@@ -34,7 +35,7 @@ export class MenuScene extends Phaser.Scene {
 
   create() {
     const q = new URLSearchParams(window.location.search);
-    if (DEBUG_PARAMS.some(k => q.has(k))) { this.scene.start('Play'); return; }
+    if (DEBUG_PARAMS.some(k => q.has(k)) || testKind()) { this.scene.start('Play'); return; } // testKind: only a known ?test= word, a typo opens the normal menu
     try { const s = localStorage.getItem(CTL_KEY); if (s === 'drag' || s === 'stick') C.ship.controls = s; } catch (e) { /* no saved choice */ }
     ringSound(null); pauseSound(false); music('menu');
     this.fxLow = false; try { this.fxLow = localStorage.getItem(FX_KEY) === 'low'; } catch (e) { /* full effects */ } // settings: EFFECTS LOW keeps the menu calm (no sparks, bubbles, fireflies, shooting stars, tilt)
