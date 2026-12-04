@@ -223,3 +223,8 @@ Older entries (17 to 29 Nov): NOTES-archive.md.
 - Changed: the two sewer sheets are cut into 16 px tiles (Tiles category); sewer preview pictures hidden; fan, lantern and pc move; "Our witch" is the game's own sprite; "mid-Attack 3" is a still (one orb in the file); size slider saved per category.
 - Category and stage corrections save in that browser only; "Copy list for Claude" carries them over.
 - Unverified: Omri's own browser and phone. Check: refresh the gallery, open Tiles, drag Size, switch category and back.
+
+## 4 Dec 2026: gallery, wider right side and tile sheet categories (local tool only, the game is unchanged)
+- Changed: drag the edge of the right side (double-click: back to normal), the big picture grows with it. Categories Forest / Swamp / Sewer / Sewer 2 / LPC terrain tiles. Forest object sheets are cut into whole objects.
+- LPC_Terrain (Omri's folder, left where it is) was copied into art-packs/environment/lpc-terrain.
+- Unverified: Omri's own browser and phone.
