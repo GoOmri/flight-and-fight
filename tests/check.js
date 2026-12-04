@@ -135,19 +135,41 @@ async function menuBoxes() {
   return 'stage boxes, shop with one purchase, settings, credits';
 }
 
+// the slime mini-boss: five in a cross, never more than 4 of their puddles, one aimed low, a heart from the 4th kill
+async function miniBoss(p) {
+  p.god = true;
+  const aside = () => { p.ship.x = 8; if (p.target) p.target.x = 8; }; // she shoots by herself: keep her out from under them
+  aside();
+  const slimes = () => p.enemies.children.entries.filter(e => e.active && e.mini);
+  await must('the five slimes', () => slimes().length === 5, 20, aside);
+  let most = 0, low = false;
+  for (let i = 0; i < 40; i++) {
+    await run(12, aside);
+    const mine = p.goo.list.filter(o => o.mini);
+    most = Math.max(most, mine.length); low = low || mine.some(o => o.low);
+  }
+  if (slimes().length !== 5) throw new Error('the mini-boss has ' + slimes().length + ' slimes, not 5');
+  if (!most || most > 4) throw new Error('mini-boss puddles at once: ' + most);
+  if (!low) throw new Error('the mini-boss threw nothing low');
+  const hearts = () => p.heartUps.countActive();
+  const list = slimes();
+  for (let i = 0; i < 4; i++) { const before = hearts(); p.damageEnemy(list[i], 999, false); if (hearts() - before !== (i === 3 ? 1 : 0)) throw new Error('heart wrong at kill ' + (i + 1)); }
+}
+
 // the phone test links (src/testrun.js): each runs, and none may save anything
 async function testLinks() {
   const saved = () => JSON.stringify(Object.entries({ ...localStorage }).filter(([k]) => k !== SAVE_COPY).sort());
-  for (const address of ['test=group', 'test=heart', 'test=end', 'bg=swamp&test=boss', 'bg=swamp&test=puddles']) {
+  for (const address of ['test=group', 'test=heart', 'test=end', 'bg=swamp&test=boss', 'bg=swamp&test=puddles', 'bg=swamp&test=mini']) {
     cleanProgress();
     await loadGame(address);
     const p = scene('Play'), before = saved();
-    await run(900, address === 'test=group' ? steer(p) : null);
+    await run(address.endsWith('mini') ? 1 : 900, address === 'test=group' ? steer(p) : null); // the mini-boss slimes leave after a while
     if (address === 'test=heart' && p.hearts !== 1) throw new Error('the heart test did not reach the last heart');
     if (address === 'test=end' && !p.over) throw new Error('the end screen test showed no end screen');
     if (address.endsWith('boss') && !(p.boss && p.boss.spr.visible)) throw new Error('the boss test showed no boss');
     if (address === 'test=group') { p.testFinish(); await run(300); } // finishing a test run must not save either
     if (address.endsWith('puddles') && !p.goo.list.some(o => o.state === 'pool')) throw new Error('the puddle test showed no puddle');
+    if (address.endsWith('mini')) await miniBoss(p);
     if (saved() !== before) throw new Error(address + ' saved something');
   }
   cleanProgress();
@@ -164,7 +186,7 @@ async function testLinks() {
   frame.contentWindow.history.replaceState(null, '', '?test=hearts');
   scene('Menu').scene.restart(); await run(5); await waitScene('Menu');
   if (active('Play')) throw new Error('a mistyped test link started a run');
-  return 'group, last heart, end screen, boss and puddles open, nothing saved (also after play again, menu and game over)';
+  return 'group, last heart, end screen, boss, puddles and mini-boss open, nothing saved (also after play again, menu and game over)';
 }
 
 async function loseAndMenu() {

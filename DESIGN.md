@@ -42,6 +42,7 @@ Moving pictures: art-packs/_tools/waves/index.html (local, opens while the previ
 | **Loop** | flies a loop, then leaves sideways | Forest |
 | **Stop-and-shoot** | comes in, stops, shoots, leaves | both |
 | **Ground** | rides on the ground with the stage (slime) | Swamp |
+| **Cross** | five slimes on the ground in a cross, throwing in turns (the mini-boss) | Swamp |
 | Own lanes (idea) | arrive spread out, not behind each other | not built |
 | Split (idea) | come down the middle, then peel left and right | not built |
 | Dive at you (idea) | swoop at where the witch is | not built |

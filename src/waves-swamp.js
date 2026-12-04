@@ -28,6 +28,10 @@ const GOO = { first: 1.2, every: 3.2, goo: true };
 const slime = (x, at, extra = {}) => ({ type: 'slime', n: 1, gap: 0, at, spd: 40, path: [['L', x, -20], ['L', x, 447]], fire: GOO, ...extra });
 const LEFT = 55, RIGHT = 185;
 
+// the mini-boss: five slimes in a cross (three up and down, one each side of the middle one). `mini`: they throw as one (src/miniboss.js)
+const CROSS = [[120, -30], [65, -80], [120, -80], [175, -80], [120, -130]].map(([x, y]) =>
+  ({ type: 'slime', n: 1, gap: 0, at: 0, spd: 40, mini: true, path: [['L', x, y], ['L', x, 447]] }));
+
 export const STAGE2 = [
   { // 1 One slime alone, so its goo can be learned (the first wave always waits stage.firstWaveDelay from config.js)
     start: { after: 'clear', delay: 2 },
@@ -43,18 +47,22 @@ export const STAGE2 = [
     crate: { at: 1.0, spd: 45, path: [['L', 40, -20], ['L', 40, 447]], hp: 6, coins: 6 }
   },
   { // 4 Bats: Take turns (side sweep from the right, then from the left)
-    start: { after: 'spawnEnd', delay: 5 },
+    start: { after: 'spawnEnd', delay: 2 }, // overlaps the wave before
     groups: [SIDE(0), SIDE(3.2, { mirror: true, drop: 'weapon' })]
   },
   { // 5 A slime on the right, ghosts: S dive
-    start: { after: 'spawnEnd', delay: 5 },
+    start: { after: 'spawnEnd', delay: 2.5 }, // overlaps the wave before
     groups: [
       slime(RIGHT, 0),
       { type: 'zigzag', n: 3, gap: 1.0, at: 3.0, spd: 70, path: SDIVE(90), coinEvery: 2, drop: 'weapon' }
     ]
   },
-  { // 6 Stop-and-shoot: three wisps + crate 2
-    start: { after: 'spawnEnd', delay: 6 },
+  { // 6 MINI-BOSS: the cross of slimes, alone
+    start: { after: 'clear', delay: 2 },
+    groups: CROSS
+  },
+  { // 7 Stop-and-shoot: three wisps + crate 2
+    start: { after: 'clear', delay: 1.5 },
     groups: [
       { ...gunner(190, 0, 4, FIRE(0.8, 2.0, 'player'), 60), drop: 'heart' },
       gunner(50, 1.5, 4, FIRE(0.8, 2.0, 'player'), 60),
@@ -62,15 +70,15 @@ export const STAGE2 = [
     ],
     crate: { at: 0.5, spd: 40, path: [['L', 120, -20], ['L', 120, 447]], hp: 6, coins: 6 }
   },
-  { // 7 Bats: V shape, twice
+  { // 8 Bats: V shape, twice
     start: { after: 'spawnEnd', delay: 6 },
     groups: [...VEE(0), ...VEE(4.0, 120, 'weapon')]
   },
-  { // 8 A slime on the left, ghosts: Snake
-    start: { after: 'spawnEnd', delay: 5 },
+  { // 9 A slime on the left, ghosts: Snake
+    start: { after: 'spawnEnd', delay: 2.5 }, // overlaps the wave before
     groups: [slime(LEFT, 0), SNAKE(3.0, 5, { drop: 'weapon' })]
   },
-  { // 9 The one slime pair (right, a moment later left), then bats: Swoop
+  { // 10 The one slime pair (right, a moment later left), then bats: Swoop
     start: { after: 'spawnEnd', delay: 6 },
     groups: [
       slime(RIGHT, 0, { drop: 'heart' }),
@@ -78,13 +86,15 @@ export const STAGE2 = [
       { type: 'grunt', n: 6, gap: 0.5, at: 8.0, spd: 100, path: SWOOP, coinEvery: 2 }
     ]
   },
-  { // 10 Last rush, one thing after another (crate 3 falls during the calm before it)
+  { // 11 Last rush, one thing after another, with a slime twice (crate 3 falls during the calm before it)
     start: { after: 'clear', delay: 4 },
     groups: [
       gunner(120, 0, 5, FIRE(1.0, 2.4, 'player', 3, 20), 55),
       ...VEE(3.0),
+      slime(LEFT, 5.0),
       SIDE(7.0), SIDE(8.5, { mirror: true }),
       SNAKE(12.0, 6),
+      slime(RIGHT, 14.0),
       COLUMN(60, 16.0), COLUMN(180, 16.0, 4)
     ],
     crate: { at: 'clear', spd: 40, path: [['L', 120, -20], ['L', 120, 447]], hp: 10, coins: 10 }
