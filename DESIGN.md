@@ -544,7 +544,7 @@ Counters kept: enemies spawned, enemies killed, coins dropped (a crate coins cou
 - A fixed script replaces the looping wave list in config.js: the stage must END after wave 10 and show a result screen with the 4 icons. No loop any more.
 - Stage balance depends on the weak gun (170 ms, twin). Upgrades later change how hard "kill all" is. Balance stage 1 for the base ship first.
 
-## Shop and upgrades (26 Nov 2026; coins, saving, the Cauldron and MAGNET are built (v1.9.165), DAMAGE, FIRE SPEED and tougher enemies too (v1.9.169), see PLAN-cauldron.md; the rest is still ideas. The menu cauldron, bottom left, opens the shop; the cat sits bottom right.)
+## Shop and upgrades (26 Nov 2026; coins, saving, the Cauldron and MAGNET are built (v1.9.165), DAMAGE, FIRE SPEED and tougher enemies too (v1.9.169), see docs/PLAN-cauldron.md; the rest is still ideas. The menu cauldron, bottom left, opens the shop; the cat sits bottom right.)
 Where this differs from the older "Hut and cauldron loop" (recipes, ingredients, medal unlocks), THIS section counts.
 
 ### Decided
@@ -555,7 +555,7 @@ Where this differs from the older "Hut and cauldron loop" (recipes, ingredients,
 - FIRE SPEED upgrade too: Omri likes seeing faster shots.
 - Spells: pay a fee once to unlock one, then a smaller price for each improvement. Kept forever. They happen by themselves.
 - ALL unlocked spells work at the same time. The stages get harder to match.
-- Enemies get tougher (they die too fast today), in the same step as the shop. Coins by enemy TIER (decided later the same day): stronger enemies drop more coins, and more coins spread wider; a single coin falls straight. Build plan: PLAN-cauldron.md.
+- Enemies get tougher (they die too fast today), in the same step as the shop. Coins by enemy TIER (decided later the same day): stronger enemies drop more coins, and more coins spread wider; a single coin falls straight. Build plan: docs/PLAN-cauldron.md.
 - DAMAGE, MAGNET and FIRE SPEED have 10 levels each.
 - Nine Lives: bought once, saves her once in every stage.
 - Side shots: thinner spell bolts. No bats or other creatures beside her (visual clutter).

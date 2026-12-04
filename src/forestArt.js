@@ -1,5 +1,5 @@
 // Finds the separate pictures (trees, bushes, stumps) on a sprite sheet by looking for see-through gaps.
-// Used for assets/forest/plants.png (art from the owner's "Resurrected RPG" sheets, licence UNKNOWN: see NOTES.md).
+// Used for assets/forest/plants.png (art from the owner's "Resurrected RPG" sheets, licence UNKNOWN: see CREDITS.md).
 // data = RGBA pixels, w = sheet width. Looks only at columns xFrom..xTo-1.
 // Returns rows (bands) from top to bottom; each row is a list of {x, y, w, h} boxes from left to right.
 export function findSprites(data, w, h, xFrom, xTo) {

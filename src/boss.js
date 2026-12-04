@@ -25,7 +25,7 @@ function lightTexture(scene, key, stops) {
 
 export function loadBossArt(scene) {
   const B = C.boss;
-  scene.load.spritesheet('boss', 'assets/' + B.file, { frameWidth: B.frameW, frameHeight: B.frameH });
+  scene.load.spritesheet('boss', 'assets/' + B.file + '?v=' + C.version, { frameWidth: B.frameW, frameHeight: B.frameH });
 }
 
 export class Boss {

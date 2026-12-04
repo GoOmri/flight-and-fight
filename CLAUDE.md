@@ -19,6 +19,9 @@
 - Work on a branch. Omri's standing permission (2026-11-17): in THIS repo only (flight-and-fight), Claude may merge a finished, committed branch into main and push main and branches, without asking each time. Still never force-push, delete branches/repos, tag, or change repo settings without asking. This permission does NOT cover SCRiTCH, Game Night or anything else.
 - No secrets in git: no keystores (.jks, .keystore), no passwords or keys. The repo may become public.
 - Plain JavaScript (ES modules) + Phaser 3. No build step for now. Keep the game small and readable.
+- The two scenes are split: src/scenes/play/ and src/scenes/menu/ hold groups of their methods (added by src/scenes/mixin.js). Put new code in the matching file; do not let one file grow big again. Load every picture with ?v= + version (the check enforces it).
+- Review (Omri, 4 Dec): anything bigger than a number tweak gets the flight-reviewer before it is pushed.
+- Phone check links that save nothing: ?test=group, ?test=heart, ?test=end, ?bg=swamp&test=boss (src/testrun.js). Give them to Omri with each thing to check.
 - Balance numbers (speed, health, fire rate, spawn times) live in one file (e.g. src/config.js) so they are easy to tune.
 - Do not download libraries or assets without asking Omri (state file, source, size).
 - Art packs live LOCAL in art-packs/ (git-ignored; most licences forbid redistribution and the repo is public). The catalogue with source, licence and status of every pack is art-packs/CATALOG.md: read it before using a pack, and update it when Omri adds one. Never git add art-packs. Copy only the pictures the game really uses into assets/<theme>/ and credit them in CREDITS.md (ask Omri before pushing files from a paid pack).
