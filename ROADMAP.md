@@ -72,6 +72,8 @@ The order inside each part is Claude's proposal. Why this order: anything that c
 - Proposed plan (4 Dec, not agreed): an old sewer that nature is taking back; ragged earth banks, pipes that pour into the water, things grow where it is wet; one shared palette; red, her blue and gold stay out of the background. Order: bank edge test, pipes and plants, recolour options, one moving section.
 - DECIDED (4 Dec): water mostly in the middle, with now and then a small break in the bank where water runs off to the side (variety). Match the scale of the other stages. Start small, one step at a time.
 - Scale of Forest and Swamp (measured in config.js): screen 240x427; sides reach in only 35-55 px, so the open middle is about 130-170 px; big things about 100 px wide, small props 30-56 px; witch 36x48; floor scrolls 40 px a second. For the sewer: 16 px tiles at 1:1, banks about 3 tiles (not 5 as in the water test).
+- DECIDED (4 Dec): mix and match from ALL the tile sheets added that day (both sewer sheets and LPC terrain), recoloured at the end.
+- Step 1 BUILT 4 Dec as a still test (mockups/sewer-edge.html): natural LPC earth banks, ragged water edge, side breaks, at stage scale; pack colours and a rough sewer tone. ASK: edge OK? Then step 2 pipes and plants, step 3 colour versions, step 4 a moving section.
 - Until it exists, a player with 5 stars finds it still locked.
 - With it: a small celebration when a stage unlocks.
 

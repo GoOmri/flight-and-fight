@@ -248,3 +248,7 @@ Older entries (17 to 29 Nov): NOTES-archive.md.
 
 ## 4 Dec 2026: sewer, scale and side breaks (talk only)
 - Water mostly middle with small side breaks; match the other stages' scale; small steps. Measured scale is in ROADMAP step 7.
+
+## 4 Dec 2026: sewer step 1, water edge (local page only, the game is unchanged)
+- art-packs/_tools/mockups/sewer-edge.html: LPC banks and water, side breaks, stage scale, two colour looks.
+- Unverified: scrolling, real phone. LPC needs credit for many artists and share-alike if used in the game.
