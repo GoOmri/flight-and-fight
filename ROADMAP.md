@@ -65,7 +65,7 @@ The order inside each part is Claude's proposal. Why this order: anything that c
 - DECIDED (4 Dec): the theme is a SEWER (replaces the Dusk Sea idea in DESIGN.md). Then art, waves, cats, music.
 - Omri added a tile set: cammellaro "Sewer" (art-packs/environment/sewer). It is drawn from the side, and our game looks from above: try a still mock-up before building. No enemies in it.
 - DECIDED (4 Dec, after mock-up 1): small pieces that match the other stages; pipes wind and go off and on the screen at the sides.
-- Omri added a second sheet: OpenGameArt "sewer tileset" (art-packs/environment/sewer-oga). Licence CC-BY 3.0 (credit required: "Art by MrBeast. Commissioned by OpenGameArt.org"). Mock-up 2 (art-packs/_tools/mockups/sewer.html) uses both: waiting for Omri's opinion.
+- Omri added a second sheet: OpenGameArt "sewer tileset" (art-packs/environment/sewer-oga). Licence CC-BY 3.0 (credit required: "Art by MrBeast. Commissioned by OpenGameArt.org"). Mock-up 2 (art-packs/_tools/mockups/sewer.html) uses both. Omri (4 Dec): "closer", not final yet.
 - Until it exists, a player with 5 stars finds it still locked.
 - With it: a small celebration when a stage unlocks.
 
