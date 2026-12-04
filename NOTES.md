@@ -195,3 +195,6 @@ Older entries (17 to 29 Nov): NOTES-archive.md.
 
 ## 2026-12-04 (v1.9.263): center puddle
 - The mini-boss always keeps one puddle down the middle, besides the low one. The cross spacing stays; ?cross=close is removed. Phone: is the lane still passable?
+
+## 2026-12-04: roadmap rewritten (no game change)
+- Omri: phone check of the mini-boss all good. ROADMAP.md is now one straight order, steps 1-9 (the shop upgrade is now step 2).
