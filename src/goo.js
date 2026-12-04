@@ -15,7 +15,7 @@ function blobTexture(scene, key, rx, ry, ringOnly) {
     const wob = ringOnly ? 1 : 1 + 0.05 * Math.sin(Math.atan2(y, x) * 3) + 0.035 * Math.sin(Math.atan2(y, x) * 5); // soft, uneven edge
     const within = shrink => inside(x / wob, y / wob, rx - shrink, ry - shrink);
     let col = null;
-    if (within(0)) col = ringOnly ? (within(1) ? null : '#e0342f') : !within(1) ? '#e0342f' : !within(3) ? '#5dc231' : !within(5) ? '#74d33b' : '#84e046';
+    if (within(0)) col = ringOnly ? (within(1) ? null : '#e0342f') : !within(1) ? '#e0342f' : !within(3) ? '#5dc231' : '#84e046';
     if (col) { ctx.fillStyle = col; ctx.fillRect(px, py, 1, 1); }
   }
   cv.refresh();
