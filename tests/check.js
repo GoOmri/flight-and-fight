@@ -117,6 +117,24 @@ async function wholeStage(theme) {
   return note;
 }
 
+// every box of the menu: stage box, shop (buy something), settings, credits. The last button of a box closes it.
+async function menuBoxes() {
+  const m = scene('Menu'), close = () => m.panelButtons[m.panelButtons.length - 1].action();
+  win.localStorage.setItem('ff_coins', '5000');
+  for (const theme of ['forest', 'swamp']) { m.openGoals(theme); await run(90); close(); await run(90); if (m.modal) throw new Error('the stage box did not close'); }
+  m.openShop(); await run(90);
+  m.panelButtons[0].action(); await run(30);
+  if (win.localStorage.getItem('ff_coins') === '5000') throw new Error('buying in the shop took no coins');
+  close(); await run(90);
+  if (m.modal) throw new Error('the shop did not close');
+  m.openSettings(true); await run(90);
+  m.openCredits(); await run(120); close(); await run(90);
+  close(); await run(90);
+  if (m.modal) throw new Error('the settings did not close');
+  await run(300);
+  return 'stage boxes, shop with one purchase, settings, credits';
+}
+
 async function loseAndMenu() {
   const p = await startStage('forest');
   await run(120);
@@ -185,6 +203,7 @@ async function checkAll() {
   const parts = [
     ['Files', async () => { files = await updateList(); return files.length + ' files found'; }],
     ['Menu', async () => { await loadGame(); await run(600); return 'opens and runs'; }],
+    ['Menu boxes', async () => { await loadGame(); return menuBoxes(); }],
     ['Forest, all waves', async () => { await loadGame(); return wholeStage('forest'); }],
     ['Swamp, all waves and the boss', async () => { await loadGame(); return wholeStage('swamp'); }],
     ['Losing', async () => { await loadGame(); return loseAndMenu(); }],
