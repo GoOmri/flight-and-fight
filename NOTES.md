@@ -204,7 +204,7 @@ Older entries (17 to 29 Nov): NOTES-archive.md.
 - Test link: ?bg=swamp&test=late (starts at wave 7 with the same weapon level as a real run, saves nothing). Review: the breath in wave 11 made longer so the screen really clears.
 - UNVERIFIED on the phone: is it too hard (Swamp should be finishable on the first or second try), can wisp shots and goo box her in.
 
-## 4 Dec 2026: shop, damage without a level cap, new rows (v1.9.265, not pushed yet)
+## 4 Dec 2026: shop, damage without a level cap, new rows (v1.9.265, pushed)
 - Changed: damage has no top level (past 10: price +10% per level rounded to 10, damage +3% per level). Magnet and fire speed still stop at 10. Shop rows: no glass tube; name, level number, price or Max; edges and title like the other boxes. No damage number shown.
 - Bought levels stay saved. The automatic check now buys damage past level 10.
 - Unverified: how it feels to tap on a real phone; whether the prices feel right while playing.
