@@ -36,7 +36,7 @@ const shine = own => ({ ...SHINE, ...own, glow: { ...SHINE.glow, ...(own.glowOve
 const BTN = { big: 96 /* the main action: Play, Continue, Restart at the end */, normal: 64 /* other picture buttons */, corner: 26 /* X and the pause button; the menu cog picture is 26.7 */ };
 
 export const CONFIG = {
-  version: "1.9.264", // bump on every push so the player/Omri can see the build
+  version: "1.9.265", // bump on every push so the player/Omri can see the build
   // Start menu (src/scenes/MenuScene.js). All sizes are logical px (game is 240x427).
   menu: {
     // UI palette (purple / pink / cyan / cream on dark; flat, no glow). Used by the menu, the end screen and the plates.
@@ -99,10 +99,12 @@ export const CONFIG = {
   // magnet: pull radius, from feel.magnetRadius (34) at level 0 to top (100).
   // damage: shot damage multiplier, x1 at level 0 to x top (1.4 = +4% per level). fire: time between shots multiplier, x1 to x top (0.9 = 1% less per level).
   // Both multiply with the green potion levels of the stage (weaponLevels).
+  // more = NO LEVEL CAP (damage, Omri 28 Nov): past the price list each level costs priceMul x the one before and adds step
+  // (maxLevel: far above anything reachable, only a safety limit for broken saved numbers).
   shop: {
     upgrades: [
       { id: 'magnet', name: 'Magnet', prices: [30, 50, 80, 120, 170, 230, 300, 390, 500, 640], top: 100 },
-      { id: 'damage', name: 'Damage', prices: [30, 50, 80, 120, 170, 230, 300, 390, 500, 640], top: 1.4 },
+      { id: 'damage', name: 'Damage', prices: [30, 50, 80, 120, 170, 230, 300, 390, 500, 640], top: 1.4, more: { priceMul: 1.1, step: 0.03, maxLevel: 999 } },
       { id: 'fire', name: 'Fire speed', prices: [30, 50, 80, 120, 170, 230, 300, 390, 500, 640], top: 0.9 }
     ],
     buyGapMs: 450, // after a purchase, BUY ignores taps this long (a double tap buys only once)
@@ -112,9 +114,7 @@ export const CONFIG = {
     // alpha at the bright and the dim end of the pulse, ms for one way (dim to bright)
     wordGlow: { rx: 24, ry: 12, color: 0xff5ac8, alphaMax: 0.5, alphaMin: 0.3 }, // a soft light right behind the word Shop, always on
     glow: { x: 208, y: 401, rx: 36, ry: 36, color: 0xffd040, alphaMax: 0.9, alphaMin: 0.35, ms: 900 },
-    panel: { x: 14, w: 212, headH: 66, rowH: 50, footH: 14, buyW: 54, depth: 100,
-      // upgrade level = a glowing potion tube: width / height (px) and colours (rim, empty glass, liquid, top shine, surface edge, bubbles)
-      tube: { w: 120, h: 12, rim: 0xc9b8ff, empty: 0x1a0830, liquid: 0xff5ac8, shine: 0xffc2ea, edge: 0xffe3f7, bubble: 0xffd6f2 } } // the shop box: left edge, width, heights of the top part / one row / bottom part, BUY width, level bar pips
+    panel: { x: 14, w: 212, headH: 76, rowH: 40, buyW: 62, depth: 100 } // the shop box: left edge, width, height of the top part (title, coins) and of one row, price button width
   },
   // Cat rescue (src/cats.js). atWave = the (0-based) stage waves at whose start the 3 cats appear; ringR = rescue ring radius (game px), fillS = seconds to fill, drainMul = drain speed (x the fill speed),
   // hitLoss = share of the ring lost when she is hit inside, scale = picture scale (art pixel = 2 game px), footY = where the cat's feet are in its 50 px picture (0..1), ringDy = ring centre above the stone,
@@ -131,7 +131,7 @@ export const CONFIG = {
   // The game is drawn on a smaller canvas (baseWidth/zoom) and Phaser stretches it to fill the phone.
   titleSize: 30, // the title of a plain box (Settings, Credits, Upgrades). Titles on a picture or over the stage are 36 (stage name, Stage Clear, Paused)
   btn: BTN,
-  boxPad: 18, // the same space between a box edge and what is in it (settings, stage box, end screen, credits; not the shop yet). The stage picture has its own ragged rim of 4 px, so it sits at boxPad - 4
+  boxPad: 18, // the same space between a box edge and what is in it (settings, stage box, end screen, credits, shop). The stage picture has its own ragged rim of 4 px, so it sits at boxPad - 4
   smallPx: 32 / 3, // the small crisp text size (2 canvas px per art pixel): shop words and numbers, the coin counter
   btnTextDy: 2, // button words sit this many px lower than the middle of the button (Alagard draws high)
   fontScale: 0.3, // pixel font size steps: asked text size x this = canvas px per art pixel (rounded, at least 3). Bigger = bigger text everywhere (see fpx in hud.js)

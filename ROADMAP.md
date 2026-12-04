@@ -10,7 +10,7 @@ Sizes: **S** = small (one sitting), **M** = medium, **L** = large (plan first, s
 - The name is Fight and Flight (Omri, 30 Nov).
 - 2 stages. Forest: 10 waves; bat, ghost, fire wisp. Swamp: 11 waves; also the slime, a slime mini-boss and the Necromancer boss. Each stage has its own difficulty and cat colours. The vulture is in the code, but no wave uses it. The Swamp has no music of its own.
 - Stages 3, 4, 5 are locked placeholders. They ask for 5, 8, 11 stars; the two stages give 8.
-- 4 stars per stage (cats, coins, all enemies, no hit). Shop (the cauldron): magnet, damage, fire speed, 10 levels each.
+- 4 stars per stage (cats, coins, all enemies, no hit). Shop (the cauldron): magnet and fire speed (10 levels each), damage (no top level).
 - No spells. Saves live only in the browser.
 - Phone checks passed: v1.9.245-251, the new puddles and the slime mini-boss (4 Dec).
 
@@ -28,10 +28,12 @@ The order inside each part is Claude's proposal. Why this order: anything that c
 - ASK, optional: new wave shapes (Own lanes, Split, Dive at you). Show Omri the moving pictures first.
 - Later, only if the mini-boss ever feels rushed: slow the stage during it (DECIDED: normal speed first).
 
-**2. Shop: damage without a level cap + new rows (M)**
+**2. Shop: damage without a level cap + new rows (M)**: DONE (4 Dec, v1.9.265)
 - DECIDED (28 Nov): damage has no level cap (prices keep rising). Fire speed and magnet keep a limit. The shop tube goes; each row shows name, level number, price (or Max). Same box spacing as the other screens.
-- Now: all three have 10 levels, prices 30 to 640 (v1.9.236).
-- DECIDED (4 Dec): prices keep rising exponentially; damage gives less per level above 10. Plan shown 4 Dec, waiting for go.
+- Live now: magnet and fire speed stop at level 10; damage has no top level. Levels 1-10 cost 30 to 640.
+- DECIDED (4 Dec): prices keep rising exponentially; damage gives less per level above 10. Numbers agreed: past level 10 each price is 10% more than the one before (700, 770, 850...), damage +3% per level (was +4%).
+- DECIDED (4 Dec): the shop shows no damage number to the player, only the level and the price.
+- Phone check of the new shop still to do.
 
 **3. Balance the loop (S-M)**
 - DECIDED (4 Dec): the Swamp should be finishable on the first or second try.
@@ -110,4 +112,4 @@ The "World guide" part is an early proposal: 10 places, a guardian in each, ingr
 
 ## Already done (so nobody offers it again)
 - Three button sizes (big 96, normal 64, corner 26), v1.9.225. Phone check of v1.9.224 passed (tilt, cog, shop, stage name, Paused).
-Goal box before a stage (tap a stage) - 4 stars and stars that open stages - cats - pause menu - sound, music and volume sliders - shop with 3 upgrades - saved coins - UPDATE button - scrolling stage path - clearer menu version number (v1.9.243) - name Fight and Flight, no gold outline on the menu (v1.9.244); tougher slime (20 life) that throws 2 puddles, boss death with 9 quicker teleports (v1.9.245); slime puddles land up the screen (v1.9.246); end screen Coins row in coins (40/50), coins fly from it into the Bank (v1.9.247); hurt boss (smoke) and chipping health bar with white falling bits (v1.9.248-249); last-heart red flashes with a sound, sparkle and chime for a whole group shot down (v1.9.250); slower last-heart flashes, bigger group effect after the explosion, more boss smoke (v1.9.251); automatic check page tests/check.html and grass patches changing shape again (v1.9.252); big scene files split, phone test links, pictures refresh after an update, old notes archived (v1.9.253); growing circles get thinner as they grow (v1.9.254); new goo puddle shapes, splash and acid bubbles (v1.9.255); puddle shading and thin red lines (v1.9.256-259); eight puddle shapes, no two alike on screen, one dark green line (v1.9.260); Swamp slime mini-boss (five in a cross), slimes in the last wave, a few overlapping waves (v1.9.261); goo puddles never overlap (v1.9.262); the mini-boss also throws a puddle in the center (v1.9.263); Swamp waves 8-11 twist and combine (v1.9.264) - settings (drag or stick, effects) - end screen - bigger explosions - white-ringed enemy shots - small test panel.
+Goal box before a stage (tap a stage) - 4 stars and stars that open stages - cats - pause menu - sound, music and volume sliders - shop with 3 upgrades - saved coins - UPDATE button - scrolling stage path - clearer menu version number (v1.9.243) - name Fight and Flight, no gold outline on the menu (v1.9.244); tougher slime (20 life) that throws 2 puddles, boss death with 9 quicker teleports (v1.9.245); slime puddles land up the screen (v1.9.246); end screen Coins row in coins (40/50), coins fly from it into the Bank (v1.9.247); hurt boss (smoke) and chipping health bar with white falling bits (v1.9.248-249); last-heart red flashes with a sound, sparkle and chime for a whole group shot down (v1.9.250); slower last-heart flashes, bigger group effect after the explosion, more boss smoke (v1.9.251); automatic check page tests/check.html and grass patches changing shape again (v1.9.252); big scene files split, phone test links, pictures refresh after an update, old notes archived (v1.9.253); growing circles get thinner as they grow (v1.9.254); new goo puddle shapes, splash and acid bubbles (v1.9.255); puddle shading and thin red lines (v1.9.256-259); eight puddle shapes, no two alike on screen, one dark green line (v1.9.260); Swamp slime mini-boss (five in a cross), slimes in the last wave, a few overlapping waves (v1.9.261); goo puddles never overlap (v1.9.262); the mini-boss also throws a puddle in the center (v1.9.263); Swamp waves 8-11 twist and combine (v1.9.264); shop: damage without a level cap, new rows without the glass tube (v1.9.265) - settings (drag or stick, effects) - end screen - bigger explosions - white-ringed enemy shots - small test panel.

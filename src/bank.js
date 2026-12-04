@@ -30,16 +30,22 @@ function loadLevels() {
   } catch (e) { return {}; }
 }
 
+// the highest level: the end of the price list, or practically none for an upgrade with `more` (no level cap)
+const topLevel = u => (u.more ? u.more.maxLevel : u.prices.length);
+
 // 0 .. top level. Anything odd (text, negative, broken number) = 0; above the top = the top.
 export function loadLevel(id) {
   const u = upgradeOf(id), n = loadLevels()[id];
-  return u && Number.isInteger(n) && n > 0 ? Math.min(n, u.prices.length) : 0;
+  return u && Number.isInteger(n) && n > 0 ? Math.min(n, topLevel(u)) : 0;
 }
 
 // price of the next level, or null when it is at the top
 export function nextPrice(id) {
   const u = upgradeOf(id), lv = loadLevel(id);
-  return u && lv < u.prices.length ? u.prices[lv] : null;
+  if (!u || lv >= topLevel(u)) return null;
+  if (lv < u.prices.length) return u.prices[lv];
+  const past = lv - u.prices.length + 1; // past the list: every level costs more than the one before (to the nearest 10)
+  return Math.round(u.prices[u.prices.length - 1] * Math.pow(u.more.priceMul, past) / 10) * 10;
 }
 
 // true = the coins are enough for at least one more upgrade level (false when too poor or all at the top)
@@ -48,10 +54,13 @@ export function canBuyAny() {
   return C.shop.upgrades.some(u => { const p = nextPrice(u.id); return p !== null && bank >= p; });
 }
 
-// the number the game uses: base at level 0, the upgrade's top at the top level, even steps between
+// the number the game uses: base at level 0, the upgrade's top at the end of the price list, even steps between;
+// past the list (no level cap) every level adds more.step
 export function upgradeValue(id, level, base) {
   const u = upgradeOf(id);
-  return u ? base + (u.top - base) * level / u.prices.length : base;
+  if (!u) return base;
+  const n = u.prices.length;
+  return level > n && u.more ? u.top + u.more.step * (level - n) : base + (u.top - base) * Math.min(level, n) / n;
 }
 
 // Buys ONE level. false = nothing changed (top level, not enough coins, or saving failed).
