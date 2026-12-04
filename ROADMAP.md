@@ -21,16 +21,17 @@ The order inside each part is Claude's proposal. Why this order: anything that c
 
 ### Part A: finish the main loop
 
-**1. Finish the Swamp's waves (S-M)**
+**1. Finish the Swamp's waves (S-M)**: DONE (4 Dec, v1.9.264)
 - DECIDED (4 Dec): teach, twist, combine, especially at the end of the stage. Some waves overlap, not all.
 - Done so far: slime mini-boss, slimes in the last wave, three overlapping waves.
-- Left: go through the later waves so each builds on the one before. Waves 7-11 BUILT and pushed 4 Dec (v1.9.264). Omri to check on the phone: ?bg=swamp&test=late
+- Waves 7-11 built and pushed 4 Dec (v1.9.264).
 - ASK, optional: new wave shapes (Own lanes, Split, Dive at you). Show Omri the moving pictures first.
 - Later, only if the mini-boss ever feels rushed: slow the stage during it (DECIDED: normal speed first).
 
 **2. Shop: damage without a level cap + new rows (M)**
 - DECIDED (28 Nov): damage has no level cap (prices keep rising). Fire speed and magnet keep a limit. The shop tube goes; each row shows name, level number, price (or Max). Same box spacing as the other screens.
 - Now: all three have 10 levels, prices 30 to 640 (v1.9.236).
+- DECIDED (4 Dec): prices keep rising exponentially; damage gives less per level above 10. Plan shown 4 Dec, waiting for go.
 
 **3. Balance the loop (S-M)**
 - DECIDED (4 Dec): the Swamp should be finishable on the first or second try.
