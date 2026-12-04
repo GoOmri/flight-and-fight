@@ -19,14 +19,13 @@ The main loop = play a stage, get coins and stars, buy upgrades, play again.
 ### Part A: polish what we have and fix the main loop
 
 **1. Phone check what is built (Omri, no building)**
-- Swamp boss (v1.9.240-242): arrival, health bar, teleports, staff pointing inward, death. Also length of the fight (health 420), size, bullet speed, glow, hit flash.
-- Menu version number (v1.9.243).
-- Forest from a reset (health x0.75 since v1.9.235). Note: TUNE > Reset all erases your progress.
-- Swamp waves, slime, bats, difficulty (v1.9.226-232) and shop strength (v1.9.230).
+- DONE (4 Dec): v1.9.245-250 checked. All fine except the two fixes in step 2.
 
 **2. Small fixes (S)**
 - DONE (v1.9.244): name "Fight and Flight" in the game, gold outline removed, test panel number.
-- Whatever the phone check finds.
+- NEXT (Omri, 4 Dec): the last-heart red flashes should be a bit slower.
+- NEXT (Omri, 4 Dec): the group-shot-down effect is hidden under the death smoke: make it visible.
+- Reward screen after a stage (Omri, 4 Dec asked about building one; what is on it is NOT decided).
 - Liked (Omri, 1 Dec): the end screen counts your goals. Already there: stars land one by one, score and bank count up. NOT decided: also bring the goal rows in one at a time.
 - Maybe (Omri, 1 Dec): a boss arrival sound and boss music (music: with step 6; he picks by listening, check licences).
 - Maybe (Omri, 1 Dec): stage clear: tap something, the run's coins pop out and fly into the coin count (a show only, same number of coins).
@@ -36,6 +35,7 @@ The main loop = play a stage, get coins and stars, buy upgrades, play again.
 - Now: all three have 10 levels, "medium" prices 30 to 640 (v1.9.236).
 
 **4. Balance the loop (S-M), right after 3**
+- Omri (4 Dec): the Swamp is okay for now (even after all its stars with no upgrades).
 - Enemies die faster with more damage: check the Swamp again.
 - Is the Forest right for a new player, and is the Swamp (x1.05) too big or too small a step up?
 - Do coins come at a good speed? (28 Nov: maybe too fast. 30 Nov: all 4 Swamp stars with 2 damage + 2 fire speed.)
@@ -84,6 +84,7 @@ The main loop = play a stage, get coins and stars, buy upgrades, play again.
 - Burnt marks after kills, darker ground (Claude's ideas, never asked for).
 
 ## We said NO (do not suggest again)
+- No faster background scrolling (Omri, 4 Dec).
 - Vulture in the swamp: does not fit the theme (Omri, 29 Nov).
 - No red icons or red buttons for leaving a run (28 Nov).
 - **No boss in the Forest** (28 Nov).

@@ -1648,3 +1648,7 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 - Dropping to one heart: the screen edges flash red 3 times with a low knock, once (again only if she heals and drops again). Not in god mode.
 - Shooting every enemy of a group of 3 or more: sparkles, a ring and a short high chime. No coins. Rams and escapes do not count.
 - Sounds are existing files at another pitch (tap2 low, level-up high); Omri may want others. Unverified: how it looks and sounds on the phone.
+
+## 2026-12-04: phone check of v1.9.245-250 (no game change)
+- Omri: all fine except: last-heart flashes should be a bit slower; the group-shot-down effect is not really visible under the smoke.
+- Decided: no faster background scrolling; the Swamp is okay for now. ROADMAP.md updated.
