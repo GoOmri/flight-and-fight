@@ -218,3 +218,8 @@ Older entries (17 to 29 Nov): NOTES-archive.md.
 - Changed: new page. Categories by what a thing is, stage filter, shortlist with big compare, newly added. Old page kept as old.html.
 - Unverified: real phone; the automatic sorting and the green "in the game" dots are approximate.
 - Check: open the gallery on the PC, click through the categories, shortlist two things, Compare big, Copy list for Claude.
+
+## 4 Dec 2026: gallery fixes (local tool only, the game is unchanged)
+- Changed: the two sewer sheets are cut into 16 px tiles (Tiles category); sewer preview pictures hidden; fan, lantern and pc move; "Our witch" is the game's own sprite; "mid-Attack 3" is a still (one orb in the file); size slider saved per category.
+- Category and stage corrections save in that browser only; "Copy list for Claude" carries them over.
+- Unverified: Omri's own browser and phone. Check: refresh the gallery, open Tiles, drag Size, switch category and back.
