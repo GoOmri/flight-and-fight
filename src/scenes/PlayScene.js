@@ -19,6 +19,7 @@ import { EndscreenPart } from './play/endscreen.js';
 import { ControlsPart } from './play/controls.js';
 import { PausePart } from './play/pause.js';
 import { addParts } from './mixin.js';
+import { testKind, startTest } from '../testrun.js';
 
 export class PlayScene extends Phaser.Scene {
   constructor() { super('Play'); }
@@ -110,7 +111,8 @@ export class PlayScene extends Phaser.Scene {
     // Debug helpers (type them after the web address): ?wave=N starts the stage at wave N (1-10); ?god=1 = no damage (hits still counted).
     const q = new URLSearchParams(window.location.search);
     this.god = q.get('god') === '1';
-    const startWave = Phaser.Math.Clamp(parseInt(q.get('wave'), 10) || C.testing.wave, 1, this.stageWaves.length + (this.stageTheme === C.boss.stage ? 1 : 0)) - 1; // ?wave=N, or the tune panel's TEST tab (one past the last wave = straight to the boss)
+    this.testRun = testKind(); // ?test=... (src/testrun.js): saves nothing
+    const startWave = Phaser.Math.Clamp((this.testRun === 'boss' ? this.stageWaves.length + 1 : parseInt(q.get('wave'), 10)) || C.testing.wave, 1, this.stageWaves.length + (this.stageTheme === C.boss.stage ? 1 : 0)) - 1; // ?wave=N, or the tune panel's TEST tab (one past the last wave = straight to the boss)
     this.weaponLevel = C.testing.level >= 0 ? Math.min(C.pickup.maxLevel, C.testing.level) : Math.min(C.pickup.maxLevel, startWave); // wave=N starts with weapon level N-1 so later waves can be tried fairly
     this.runner = new WaveRunner(this.stageWaves, startWave, C.stage.firstWaveDelay);
     this.hooks = { enemy: (cg, i) => { if (this.cats) this.cats.onWave(cg.w); this.spawnEnemy(cg, i); }, // a cat appears when the first enemy of its wave spawns
@@ -206,13 +208,14 @@ export class PlayScene extends Phaser.Scene {
     this.physics.add.overlap(this.ship, this.enemies, (s, e) => { if (e.onScreen && this.hurtPlayer() && C.ship.ramKillsEnemy) this.crashEnemy(e); });
     this.physics.add.overlap(this.ship, this.coins, (s, c) => {
       this.kill(c); sfx('coin'); this.coinsCollected++; this.addScore(C.coin.value);
-      addBank(1); this.coinsBanked++; // saved at once, so dying or leaving keeps it
+      if (!this.testRun) addBank(1); this.coinsBanked++; // saved at once, so dying or leaving keeps it
       this.pop(c.x, c.y, '+' + C.coin.value);
       this.burst(c.x, c.y, C.feel.coinSparkCount, COIN_TINTS, C.feel.coinSparkSpeedMul, 3); // coin pop
     }, (s, c) => !(c.wait > 0) && this.pulledIn(c));
     this.physics.add.overlap(this.ship, this.weaponUps, (s, p) => { this.kill(p); this.weaponUp(); }, (s, p) => this.pulledIn(p));
     this.physics.add.overlap(this.ship, this.heartUps, (s, p) => { this.kill(p); this.heartUp(p.x, p.y); }, (s, p) => this.hearts < C.ship.hearts && this.pulledIn(p)); // with all hearts full the heart is not picked up: it keeps falling and can be caught after a hit
     // (crates are in no ship overlap: the ship flies through them)
+    if (this.testRun) startTest(this, this.testRun);
   }
 
   makePools() {

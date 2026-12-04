@@ -4,7 +4,6 @@ import { buttonKey, parchmentKey, tileKey, BTN_INK, drawIcon, iconScroll, ICON_H
 import { sfx, music, ringSound } from '../../sound.js';
 import { CONFIG as C, hex } from '../../config.js';
 import { goalScale } from '../../sprites.js';
-import { Cats } from '../../cats.js';
 import { FONT, FONT_TITLE, titleShadow, titleCase, fpx } from '../../hud.js';
 import { saveMedals, saveBest } from '../../medals.js';
 import { loadBank } from '../../bank.js';
@@ -14,7 +13,7 @@ export class EndscreenPart {
   gameOver() {
     music(null); ringSound(null); sfx('gameOver', 350); // after the hit sound
     this.vx = this.vy = 0; // clouds stop boosting
-    saveBest(this.score, this.stageTheme); // the high score also counts when the run ends in a game over (it was only saved on STAGE CLEAR before)
+    if (!this.testRun) saveBest(this.score, this.stageTheme); // the high score also counts when the run ends in a game over (it was only saved on STAGE CLEAR before)
     this.endScreen('GAME OVER', hex(C.menu.pal.title), false);
     this.ship.setVisible(false).setAlpha(1);
   }
@@ -24,8 +23,8 @@ export class EndscreenPart {
     this.vx = this.vy = 0;
     this.medals.finish(this.enemiesKilled, this.cats.allSaved());
     this.syncMedals();
-    const isNew = saveMedals(this.medals.state, this.stageTheme);
-    saveBest(this.score, this.stageTheme);
+    const isNew = this.testRun ? null : saveMedals(this.medals.state, this.stageTheme);
+    if (!this.testRun) saveBest(this.score, this.stageTheme);
     this.endScreen('STAGE CLEAR', hex(C.menu.pal.title), true, isNew);
     this.ship.setAlpha(1);
   }
@@ -97,7 +96,7 @@ export class EndscreenPart {
       totalText.setText(String(v)).setX(right - (gainText.text ? gainText.width + 8 : 0));
       if (coin) coin.setX(totalText.x - totalText.width - 8);
     };
-    const bank = loadBank(), gained = this.coinsBanked, countDelay = ease + starsDone * E.starGapMs;
+    const bank = loadBank() + (this.testRun ? this.coinsBanked : 0), gained = this.coinsBanked, countDelay = ease + starsDone * E.starGapMs;
     const counting = count(bank - gained, bank, countDelay, showTotal, () => sfx('coin'));
     const flying = [];
     if (live && coin) for (let n = 0; n < Math.min(E.coinsFly, gained); n++) { // coins fly into the total

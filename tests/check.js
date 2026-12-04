@@ -65,10 +65,10 @@ async function waitScene(key) {
   throw new Error(key + ' screen did not open');
 }
 
-async function loadGame() {
+async function loadGame(address = '') {
   frame.src = 'about:blank';
   await sleep(100);
-  frame.src = '../index.html?check=' + Date.now();
+  frame.src = '../index.html?check=' + Date.now() + (address ? '&' + address : '');
   for (let i = 0; i < 300 && !(frame.contentWindow.__game && frame.contentWindow.__game.isBooted); i++) await sleep(50);
   win = frame.contentWindow;
   if (!win.__game) throw new Error('the game did not start');
@@ -78,7 +78,7 @@ async function loadGame() {
   const start = win.Date.now();
   const t0 = clock;
   win.Date.now = () => Math.round(start + clock - t0); // the little animations (tweens) use this clock
-  await waitScene('Menu');
+  await waitScene(address ? 'Play' : 'Menu'); // test addresses skip the menu
 }
 
 async function startStage(theme) {
@@ -133,6 +133,23 @@ async function menuBoxes() {
   if (m.modal) throw new Error('the settings did not close');
   await run(300);
   return 'stage boxes, shop with one purchase, settings, credits';
+}
+
+// the phone test links (src/testrun.js): each runs, and none may save anything
+async function testLinks() {
+  const saved = () => JSON.stringify(Object.entries({ ...localStorage }).filter(([k]) => k !== SAVE_COPY).sort());
+  for (const address of ['test=group', 'test=heart', 'test=end', 'bg=swamp&test=boss']) {
+    cleanProgress();
+    await loadGame(address);
+    const p = scene('Play'), before = saved();
+    await run(900, address === 'test=group' ? steer(p) : null);
+    if (address === 'test=heart' && p.hearts !== 1) throw new Error('the heart test did not reach the last heart');
+    if (address === 'test=end' && !p.over) throw new Error('the end screen test showed no end screen');
+    if (address.endsWith('boss') && !(p.boss && p.boss.spr.visible)) throw new Error('the boss test showed no boss');
+    if (address === 'test=group') { p.testFinish(); await run(300); } // finishing a test run must not save either
+    if (saved() !== before) throw new Error(address + ' saved something');
+  }
+  return 'group, last heart, end screen and boss open, nothing saved';
 }
 
 async function loseAndMenu() {
@@ -198,7 +215,7 @@ async function checkAll() {
   list.textContent = '';
   sum.textContent = 'Running. This takes a few minutes.';
   window.__checkResult = null;
-  const results = [], loaded = new Set();
+  const results = [], loaded = new Set(), old = new Set();
   let files = [];
   const parts = [
     ['Files', async () => { files = await updateList(); return files.length + ' files found'; }],
@@ -208,6 +225,11 @@ async function checkAll() {
     ['Swamp, all waves and the boss', async () => { await loadGame(); return wholeStage('swamp'); }],
     ['Losing', async () => { await loadGame(); return loseAndMenu(); }],
     ['Pause and leave', async () => { await loadGame(); return pauseAndLeave(); }],
+    ['Phone test links', async () => testLinks()],
+    ['New pictures after an update', async () => {
+      if (old.size) throw new Error('loaded without the version number, so the phone may keep an old copy: ' + [...old].join(', '));
+      return 'every picture is loaded with the version number';
+    }],
     ['UPDATE button list', async () => {
       const left = [...loaded].filter(f => !files.includes(f));
       if (left.length) throw new Error('the game uses these but UPDATE does not refresh them: ' + left.join(', '));
@@ -227,6 +249,7 @@ async function checkAll() {
       if (win && win.performance) for (const r of win.performance.getEntriesByType('resource')) {
         const path = new URL(r.name).pathname, at = path.indexOf('/src/');
         if (at >= 0) loaded.add(path.slice(at + 1));
+        if (/\/assets\/.*\.png$/.test(path) && !new URL(r.name).searchParams.has('v')) old.add(path.slice(path.indexOf('/assets/') + 1));
         if (r.responseStatus >= 400) errors.push('file not found: ' + path);
       }
       const bad = [...new Set(errors)];
