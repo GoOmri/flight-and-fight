@@ -22,6 +22,7 @@ The main loop = play a stage, get coins and stars, buy upgrades, play again.
 - v1.9.245-251 checked and good (4 Dec).
 
 **2. Small fixes (S)**
+- Puddles (Omri, 4 Dec, not built): several random shapes like their reference picture (long, wide, uneven; some with small drops beside), about the same size as now, green with the red edge, edge NOT animated. An in-between frame as the goo lands, before the puddle. Bubbles only once the puddle is fully formed (it is acid): simple and small. Slime and boss both.
 - DONE (v1.9.244): name "Fight and Flight" in the game, gold outline removed, test panel number.
 - Reward screen after a stage (Omri, 4 Dec asked about building one; what is on it is NOT decided).
 - Liked (Omri, 1 Dec): the end screen counts your goals. Already there: stars land one by one, score and bank count up. NOT decided: also bring the goal rows in one at a time.
