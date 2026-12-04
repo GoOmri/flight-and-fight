@@ -4,22 +4,19 @@
 import { CONFIG as C } from './config.js';
 import { makeGooArt, insidePuddle, BUBBLE_FRAMES } from './goo-art.js';
 
-const PX = 2; // one goo "pixel" in game px
-
-// An oval blob of whole pixels with a wobbly edge (the goo in the air), or only its ring (the landing mark).
+// The goo in the air (a wobbly ball) or its landing mark (only an oval line). Same line widths as the puddles (goo-art.js):
+// red 1 px, darker green 2 px.
 function blobTexture(scene, key, rx, ry, ringOnly) {
   if (scene.textures.exists(key)) return;
-  const w = Math.ceil(rx * 2.5 / PX), h = Math.ceil(ry * 2.5 / PX), cv = scene.textures.createCanvas(key, w, h), ctx = cv.getContext('2d');
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-    const dx = (x + 0.5 - w / 2) * PX, dy = (y + 0.5 - h / 2) * PX;
-    const a = Math.atan2(dy * rx / ry, dx), wob = ringOnly ? 1 : 1 + 0.05 * Math.sin(a * 3) + 0.035 * Math.sin(a * 5); // soft, uneven edge
-    const d = Math.hypot(dx / rx, dy / ry) / wob; // 1 = on the edge
+  const w = rx * 2 + 4, h = ry * 2 + 4, cv = scene.textures.createCanvas(key, w, h), ctx = cv.getContext('2d');
+  const inside = (x, y, ax, ay) => Math.hypot(x / ax, y / ay) <= 1;
+  for (let py = 0; py < h; py++) for (let px = 0; px < w; px++) {
+    const x = px + 0.5 - w / 2, y = py + 0.5 - h / 2;
+    const wob = ringOnly ? 1 : 1 + 0.05 * Math.sin(Math.atan2(y, x) * 3) + 0.035 * Math.sin(Math.atan2(y, x) * 5); // soft, uneven edge
+    const within = shrink => inside(x / wob, y / wob, rx - shrink, ry - shrink);
     let col = null;
-    if (ringOnly) { if (d <= 1.05 && d > 0.8) col = '#e0342f'; }
-    else if (d <= 0.55) col = '#b8ff6a';
-    else if (d <= 1) col = '#6fd83a';
-    else if (d <= 1 + 3 / rx) col = '#e0342f'; // the red edge
-    if (col) { ctx.fillStyle = col; ctx.fillRect(x, y, 1, 1); }
+    if (within(0)) col = ringOnly ? (within(1) ? null : '#e0342f') : !within(1) ? '#e0342f' : !within(3) ? '#5dc231' : !within(5) ? '#74d33b' : '#84e046';
+    if (col) { ctx.fillStyle = col; ctx.fillRect(px, py, 1, 1); }
   }
   cv.refresh();
 }
@@ -29,14 +26,14 @@ export class Goo {
     const G = C.goo;
     this.scene = scene; this.list = [];
     this.puddles = makeGooArt(scene);
-    blobTexture(scene, 'goo_blob', 8, 8); blobTexture(scene, 'goo_mark', G.rx, G.ry, true);
+    blobTexture(scene, 'goo_blob', 9, 9); blobTexture(scene, 'goo_mark', G.rx, G.ry, true);
   }
 
   // throw a blob from (x, y) to (tx, ty)
   spit(x, y, tx, ty) {
     const s = this.scene, G = C.goo;
-    const img = s.add.image(x, y, 'goo_blob').setScale(PX).setDepth(C.enemyBullet.depth);
-    const mark = s.add.image(tx, ty, 'goo_mark').setScale(PX).setDepth(G.depth);
+    const img = s.add.image(x, y, 'goo_blob').setDepth(C.enemyBullet.depth);
+    const mark = s.add.image(tx, ty, 'goo_mark').setDepth(G.depth);
     const puddle = this.puddles[Math.floor(Math.random() * this.puddles.length)]; // its shape
     this.list.push({ img, mark, puddle, sx: x, sy: y, tx, ty, t: 0, state: 'air', bubbles: [], nextBubble: 0 });
   }
@@ -53,7 +50,7 @@ export class Goo {
         const u = Math.min(1, o.t / G.fly);
         o.mark.setPosition(o.tx, o.ty).setAlpha(0.4 + 0.6 * u);
         o.img.setPosition(o.sx + (o.tx - o.sx) * u, o.sy + (o.ty - o.sy) * u - Math.sin(u * Math.PI) * G.arc);
-        if (u >= 1) { o.state = 'splash'; o.t = 0; o.mark.destroy(); o.mark = null; o.img.setTexture('goo_splash').setScale(1).setPosition(o.tx, o.ty).setDepth(G.depth); }
+        if (u >= 1) { o.state = 'splash'; o.t = 0; o.mark.destroy(); o.mark = null; o.img.setTexture('goo_splash').setPosition(o.tx, o.ty).setDepth(G.depth); }
         continue;
       }
       o.img.y += ground;
