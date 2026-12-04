@@ -127,12 +127,22 @@ async function menuBoxes() {
   if (win.localStorage.getItem('ff_coins') === '5000') throw new Error('buying in the shop took no coins');
   close(); await run(90);
   if (m.modal) throw new Error('the shop did not close');
+  // damage has no level cap (rows: magnet, damage, fire speed): past level 10 it can still be bought, the others cannot
+  win.localStorage.setItem('ff_upgrades', JSON.stringify({ magnet: 10, damage: 10, fire: 10 })); win.localStorage.setItem('ff_coins', '5000');
+  m.openShop(); await run(90);
+  for (const i of [0, 2]) { m.panelButtons[i].action(); await run(40); }
+  if (win.localStorage.getItem('ff_coins') !== '5000') throw new Error('magnet or fire speed sold past level 10');
+  m.panelButtons[1].action(); await run(40);
+  m.panelButtons[1].action(); await run(40);
+  const lv = JSON.parse(win.localStorage.getItem('ff_upgrades')).damage, left = Number(win.localStorage.getItem('ff_coins'));
+  if (lv !== 12 || left !== 5000 - 700 - 770) throw new Error('damage past level 10: level ' + lv + ', coins left ' + left);
+  close(); await run(90);
   m.openSettings(true); await run(90);
   m.openCredits(); await run(120); close(); await run(90);
   close(); await run(90);
   if (m.modal) throw new Error('the settings did not close');
   await run(300);
-  return 'stage boxes, shop with one purchase, settings, credits';
+  return 'stage boxes, shop (a purchase, damage past level 10), settings, credits';
 }
 
 // the slime mini-boss: five in a cross, never more than 4 of their puddles, one aimed low, a heart from the 4th kill
