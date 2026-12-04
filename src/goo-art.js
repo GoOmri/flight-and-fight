@@ -4,12 +4,13 @@
 
 const SHAPES = [
   { body: [[-19, 3, -9, -1, 7], [-9, -2, 3, -5, 7], [3, -2, 17, -1, 7.5]], drops: [[-10, 14, -5, 13, 2.5], [8, 13, 9, 13, 2.5]] },  // long bent one, two drops under it
-  { body: [[-13, -3, 15, -2, 8.5], [-15, 5, 14, 4, 6.5]], notch: [[-30, 1, -12, 1, 3]], drops: [] },                            // wide, with a bite in the left side
+  { body: [[-13, -3, 4, -3, 8], [-14, 5, 10, 5, 6.5], [10, 0, 14, 1, 10]], notch: [[-27, 1, -26, 1, 9]], drops: [] },                                // wide, with a soft dent in the left side
   { body: [[-8, -2, -3, -3, 11.5], [-10, 5, 15, 6, 6.5]], drops: [] },                                                          // a big lump with a tail to the right
 ];
 const SPLASH = { body: [[-3, 1, 4, 0, 6], [-3, 1, -13, -5, 2], [4, 0, 11, 8, 1.5], [2, -1, 6, -9, 1.5], [-3, 2, -10, 6, 2.5]], drops: [[-19, -9, -19, -9, 2], [18, -4, 21, -5, 1.5], [15, 13, 15, 13, 1], [10, -14, 10, -14, 1.5], [-18, 11, -18, 11, 1]] }; // a thrown splat: uneven arms, drops flung out
 
-const COL = { edge: '#e0342f', rim: '#5cc430', fill: '#84e246', glint: '#d6ff9c' };
+// rim = the thin darker line inside the red edge, shade / lit = the lower and upper side (depth), glint = the shine (kept soft)
+const COL = { edge: '#e0342f', rim: '#4fb42a', shade: '#66c836', fill: '#80de42', lit: '#94e652', glint: '#bcf184' };
 const EDGE = 2; // width of the red edge (px)
 const W = 64, H = 40; // size of every puddle picture (px)
 
@@ -27,10 +28,13 @@ function draw(scene, key, shape) {
   for (let py = 0; py < H; py++) for (let px = 0; px < W; px++) {
     const x = px + 0.5 - W / 2, y = py + 0.5 - H / 2, body = bodyAt(shape, x, y), d = Math.min(body, nearest(x, y, shape.drops));
     if (d > EDGE) continue;
-    let col = d > 0 ? COL.edge : d > -3 ? COL.rim : COL.fill;
-    if (body > -5 && body <= -3) { // the shine: a short line inside the upper left edge
-      const nx = bodyAt(shape, x + 1, y) - bodyAt(shape, x - 1, y), ny = bodyAt(shape, x, y + 1) - bodyAt(shape, x, y - 1), n = Math.hypot(nx, ny) || 1;
-      if (x < -2 && (-0.55 * nx - 0.83 * ny) / n > 0.85) col = COL.glint;
+    let col = d > 0 ? COL.edge : d > -1 ? COL.rim : COL.fill;
+    if (d <= -1 && d > -6) { // near the edge: which way does the edge face here?
+      const dist = (u, v) => Math.min(bodyAt(shape, u, v), nearest(u, v, shape.drops));
+      const nx = dist(x + 1, y) - dist(x - 1, y), ny = dist(x, y + 1) - dist(x, y - 1), len = Math.hypot(nx, ny) || 1, down = ny / len;
+      if (down > 0.35 && d > -5) col = COL.shade; // the lower side is darker
+      else if (down < -0.35 && d > -3) col = COL.lit; // the upper side catches the light
+      if (body > -5 && body <= -3 && x < -2 && (-0.55 * nx - 0.83 * ny) / len > 0.85) col = COL.glint; // the shine: a short line inside the upper left edge
     }
     ctx.fillStyle = col; ctx.fillRect(px, py, 1, 1);
   }
@@ -50,7 +54,7 @@ function drawBubble(scene, i) {
   const key = 'goo_bubble' + i, rows = BUBBLES[i];
   if (scene.textures.exists(key)) return;
   const cv = scene.textures.createCanvas(key, rows[0].length, rows.length), ctx = cv.getContext('2d');
-  rows.forEach((row, y) => [...row].forEach((ch, x) => { if (ch !== '.') { ctx.fillStyle = ch === 'g' ? COL.glint : '#c2f77e'; ctx.fillRect(x, y, 1, 1); } }));
+  rows.forEach((row, y) => [...row].forEach((ch, x) => { if (ch !== '.') { ctx.fillStyle = ch === 'g' ? COL.glint : '#9fe862'; ctx.fillRect(x, y, 1, 1); } }));
   cv.refresh();
 }
 

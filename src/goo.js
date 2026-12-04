@@ -78,7 +78,7 @@ export class Goo {
       o.nextBubble = B.everyS[0] + Math.random() * (B.everyS[1] - B.everyS[0]);
       for (let tries = 0; tries < 20; tries++) {
         const dx = Math.round((Math.random() - 0.5) * 48), dy = Math.round((Math.random() - 0.5) * 28);
-        if (!insidePuddle(o.puddle, dx, dy, B.inset)) continue;
+        if (!insidePuddle(o.puddle, dx, dy, B.inset) || !insidePuddle(o.puddle, dx, dy - B.rise, 2)) continue; // where it starts and where it pops
         const img = this.scene.add.image(o.img.x + dx, o.img.y + dy, 'goo_bubble0').setDepth(C.goo.depth + 0.01);
         o.bubbles.push({ img, dx, dy, t: 0 });
         break;
@@ -88,7 +88,7 @@ export class Goo {
       const b = o.bubbles[k];
       b.t += dt;
       if (b.t >= B.lifeS) { b.img.destroy(); o.bubbles.splice(k, 1); continue; }
-      b.img.setTexture('goo_bubble' + Math.floor(b.t / B.lifeS * BUBBLE_FRAMES)).setPosition(o.img.x + b.dx, o.img.y + b.dy).setAlpha(alpha);
+      b.img.setTexture('goo_bubble' + Math.floor(b.t / B.lifeS * BUBBLE_FRAMES)).setPosition(o.img.x + b.dx, o.img.y + b.dy - Math.round(B.rise * b.t / B.lifeS)).setAlpha(alpha); // it rises a little
     }
   }
 

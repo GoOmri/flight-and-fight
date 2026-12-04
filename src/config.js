@@ -36,7 +36,7 @@ const shine = own => ({ ...SHINE, ...own, glow: { ...SHINE.glow, ...(own.glowOve
 const BTN = { big: 96 /* the main action: Play, Continue, Restart at the end */, normal: 64 /* other picture buttons */, corner: 26 /* X and the pause button; the menu cog picture is 26.7 */ };
 
 export const CONFIG = {
-  version: "1.9.255", // bump on every push so the player/Omri can see the build
+  version: "1.9.256", // bump on every push so the player/Omri can see the build
   // Start menu (src/scenes/MenuScene.js). All sizes are logical px (game is 240x427).
   menu: {
     // UI palette (purple / pink / cyan / cream on dark; flat, no glow). Used by the menu, the end screen and the plates.
@@ -341,8 +341,8 @@ export const CONFIG = {
   // How hard each stage is: multiplies enemy health and flying speed (on top of the dials below). Waves: src/waves.js (forest), src/waves-swamp.js (swamp).
   stageDifficulty: { forest: { hp: 0.75, speed: 1, batStagger: 0 }, swamp: { hp: 0.85, speed: 1, batStagger: 20 } }, // batStagger: bats in a line fly this far left / right of it in turn (px); 0 = single file
   // The slime's goo (src/goo.js): fly = seconds in the air, arc = how high it is lobbed, life / fadeS = how long a puddle stays and fades,
-  // rx / ry = half size of the landing mark, splashS = the in-between splash (harmless), hitInset = only this far inside the puddle's edge hurts (more = fairer), bubble = acid bubbles (a new one every everyS from-to seconds, each lasts lifeS, inset = how far from the edge), maxThrowY = no throws when the slime is lower than this.
-  goo: { farX: 65, lower: -60, /* it throws to the other side (this far from that edge), this much higher up the screen than itself (minus = up) */ fly: 1.0, arc: 50, life: 8, fadeS: 0.6, rx: 22, ry: 12, splashS: 0.15, hitInset: 3, bubble: { firstS: 0.1, everyS: [0.3, 0.8], lifeS: 0.6, inset: 5 }, depth: 33.1, maxThrowY: 220, second: { dx: 48, dy: -45, delayS: 0.35 } /* the second puddle: this much nearer the middle and further up, thrown this long after the first */ },
+  // rx / ry = half size of the landing mark, splashS = the in-between splash (harmless), hitInset = only this far inside the puddle's edge hurts (more = fairer), bubble = acid bubbles (a new one every everyS from-to seconds, each lasts lifeS, inset = how far from the edge, rise = px it floats up), maxThrowY = no throws when the slime is lower than this.
+  goo: { farX: 65, lower: -60, /* it throws to the other side (this far from that edge), this much higher up the screen than itself (minus = up) */ fly: 1.0, arc: 50, life: 8, fadeS: 0.6, rx: 22, ry: 12, splashS: 0.15, hitInset: 3, bubble: { firstS: 0.1, everyS: [0.3, 0.8], lifeS: 0.6, inset: 5, rise: 5 }, depth: 33.1, maxThrowY: 220, second: { dx: 48, dy: -45, delayS: 0.35 } /* the second puddle: this much nearer the middle and further up, thrown this long after the first */ },
   difficulty: { enemyHp: 1, enemySpeed: 1, shotSpeed: 1, shotDelay: 1, myDamage: 1 }, // shotDelay: more = enemies shoot less often
   enemyBullet: { ball: { file: 'shots/fox-ball-red.png', scale: 1, hitSize: 6 }, /* the big round shot of the ring (FoX71) */ poolSize: 100, speed: 100, hitSize: 3, depth: 35, scale: 1.5, file: 'shots/orb-red.png' }, // the red orb of the "Shmup Shots, Explosions and Pickups 16x16" pack (16x16 drawn at 1.5x = 24 px, half of the 48 px it was shown at by mistake: the swell effect forced every shot to 3x). Remove `file` to get the code-drawn pink orb back (it then uses scale 2) // depth 35: above all effects (sparks 20, texts 30), below the HUD (50)
 

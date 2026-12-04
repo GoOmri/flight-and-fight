@@ -157,3 +157,8 @@ Older entries (17 to 29 Nov): NOTES-archive.md.
 - 3 puddle shapes plus mirrored ones, chosen at random, still edge, green with red edge (src/goo-art.js). A harmless 0.15 s splash as the goo lands, then the puddle with small acid bubbles. Slime and boss.
 - What hurts follows the shape (3 px inside the edge; the small drops do not hurt). The harmful area is about 390 to 455 px2, before 480: a little more forgiving.
 - New test link: ?bg=swamp&test=puddles. Checked in the browser. UNVERIFIED (phone): looks, bubbles, fairness.
+
+## 2026-12-04 (v1.9.256): puddle look
+- Omri: a little flat, inner dark line too wide, the slot in one shape looked unnatural, lightest green too strong, bubbles should rise.
+- Done: lit upper side and shaded lower side, 1 px inner line, soft dent instead of the slot, softer shine, bubbles float up 5 px.
+- UNVERIFIED (phone): all five. Try ?bg=swamp&test=puddles.
