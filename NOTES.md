@@ -149,3 +149,6 @@ Older entries (17 to 29 Nov): NOTES-archive.md.
 - Decided: the Swamp should be finishable on the first or second try (ROADMAP step 4; no numbers changed).
 - Checked in the browser. UNVERIFIED (phone): how the circles look; whether death circles are now too faint. Try ?test=group.
 - After review: the circle pictures (116) are all made while the stage loads, none during play. UNVERIFIED (phone): whether a stage now takes noticeably longer to open the first time.
+
+## 2026-12-04: puddle look decided (no game change)
+- Omri: v1.9.254 all good. New puddle look written in ROADMAP step 2.
