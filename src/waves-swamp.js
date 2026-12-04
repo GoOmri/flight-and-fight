@@ -32,6 +32,7 @@ const LEFT = 55, RIGHT = 185;
 const CROSS = [[120, -30], [65, -80], [120, -80], [175, -80], [120, -130]].map(([x, y]) =>
   ({ type: 'slime', n: 1, gap: 0, at: 0, spd: 40, mini: true, path: [['L', x, y], ['L', x, 447]] }));
 
+// Waves 1-6 teach goo, bats and ghosts and end with the mini-boss; 7 teaches the wisps; 8-11 twist and combine (4 Dec).
 export const STAGE2 = [
   { // 1 One slime alone, so its goo can be learned (the first wave always waits stage.firstWaveDelay from config.js)
     start: { after: 'clear', delay: 2 },
@@ -70,23 +71,24 @@ export const STAGE2 = [
     ],
     crate: { at: 0.5, spd: 40, path: [['L', 120, -20], ['L', 120, 447]], hp: 6, coins: 6 }
   },
-  { // 8 Bats: V shape, twice
-    start: { after: 'spawnEnd', delay: 6 },
-    groups: [...VEE(0), ...VEE(4.0, 120, 'weapon')]
+  { // 8 Twist: bats in a V, twice, while one wisp aims at her
+    start: { after: 'spawnEnd', delay: 3 }, // overlaps the wave before
+    groups: [...VEE(0), gunner(50, 2.0, 4, FIRE(0.8, 2.0, 'player'), 60), ...VEE(4.0, 120, 'weapon')]
   },
-  { // 9 A slime on the left, ghosts: Snake
+  { // 9 Twist: a slime on the left, ghosts: Snake, then a short column of bats past its puddles
     start: { after: 'spawnEnd', delay: 2.5 }, // overlaps the wave before
-    groups: [slime(LEFT, 0), SNAKE(3.0, 5, { drop: 'weapon' })]
+    groups: [slime(LEFT, 0), SNAKE(3.0, 5), COLUMN(150, 7.0, 3, { drop: 'weapon' })]
   },
-  { // 10 The one slime pair (right, a moment later left), then bats: Swoop
-    start: { after: 'spawnEnd', delay: 6 },
+  { // 10 Combine: the one slime pair (right, a moment later left), a wisp aiming through their goo, then bats: Swoop
+    start: { after: 'spawnEnd', delay: 3 }, // overlaps the wave before
     groups: [
       slime(RIGHT, 0, { drop: 'heart' }),
       slime(LEFT, 2.5),
+      gunner(120, 5.0, 4, FIRE(0.8, 2.0, 'player'), 60),
       { type: 'grunt', n: 6, gap: 0.5, at: 8.0, spd: 100, path: SWOOP, coinEvery: 2 }
     ]
   },
-  { // 11 Last rush, one thing after another, with a slime twice (crate 3 falls during the calm before it)
+  { // 11 Final test: one thing after another with a slime twice, a short breath, then wisp + slime + bats together (crate 3 falls during the calm before it)
     start: { after: 'clear', delay: 4 },
     groups: [
       gunner(120, 0, 5, FIRE(1.0, 2.4, 'player', 3, 20), 55),
@@ -95,7 +97,9 @@ export const STAGE2 = [
       SIDE(7.0), SIDE(8.5, { mirror: true }),
       SNAKE(12.0, 6),
       slime(RIGHT, 14.0),
-      COLUMN(60, 16.0), COLUMN(180, 16.0, 4)
+      COLUMN(60, 16.0), COLUMN(180, 16.0, 4),
+      // the final push, after a short breath (the slime from 14 s has left the screen by then)
+      gunner(120, 25.5, 4, FIRE(0.8, 2.0, 'player'), 60), slime(LEFT, 25.5), COLUMN(185, 26.5)
     ],
     crate: { at: 'clear', spd: 40, path: [['L', 120, -20], ['L', 120, 447]], hp: 10, coins: 10 }
   }
