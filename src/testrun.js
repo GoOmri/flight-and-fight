@@ -4,8 +4,9 @@
 //   ?test=end            the stage clear screen at once, with made-up numbers
 //   ?bg=swamp&test=boss  straight to the boss
 //   ?bg=swamp&test=puddles  goo puddles are thrown again and again
+//   ?bg=swamp&test=mini     straight to the slime mini-boss
 // A test run saves NOTHING: no coins, stars or best score.
-const KINDS = ['group', 'heart', 'end', 'boss', 'puddles'];
+const KINDS = ['group', 'heart', 'end', 'boss', 'puddles', 'mini'];
 
 export function testKind() {
   const k = new URLSearchParams(window.location.search).get('test');

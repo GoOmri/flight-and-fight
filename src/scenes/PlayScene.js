@@ -4,6 +4,7 @@ import { makeAllTextures, makeGoalIcons, loadGoalArt, PX } from '../sprites.js';
 import { STAGE1 } from '../waves.js';
 import { STAGE2 } from '../waves-swamp.js';
 import { Goo } from '../goo.js';
+import { MiniBoss } from '../miniboss.js';
 import { Boss, loadBossArt } from '../boss.js';
 import { WaveRunner, initPath, followPath } from '../waves-runner.js';
 import { Cats, loadCatArt } from '../cats.js';
@@ -113,7 +114,8 @@ export class PlayScene extends Phaser.Scene {
     const q = new URLSearchParams(window.location.search);
     this.god = q.get('god') === '1';
     this.testRun = testKind(); // ?test=... (src/testrun.js): saves nothing
-    const startWave = Phaser.Math.Clamp((this.testRun === 'boss' ? this.stageWaves.length + 1 : parseInt(q.get('wave'), 10)) || C.testing.wave, 1, this.stageWaves.length + (this.stageTheme === C.boss.stage ? 1 : 0)) - 1; // ?wave=N, or the tune panel's TEST tab (one past the last wave = straight to the boss)
+    const miniWave = this.stageWaves.findIndex(w => w.groups.some(g => g.mini)) + 1; // 0: this stage has no mini-boss
+    const startWave = Phaser.Math.Clamp((this.testRun === 'boss' ? this.stageWaves.length + 1 : this.testRun === 'mini' ? miniWave : parseInt(q.get('wave'), 10)) || C.testing.wave, 1, this.stageWaves.length + (this.stageTheme === C.boss.stage ? 1 : 0)) - 1; // ?wave=N, or the tune panel's TEST tab (one past the last wave = straight to the boss)
     this.weaponLevel = C.testing.level >= 0 ? Math.min(C.pickup.maxLevel, C.testing.level) : Math.min(C.pickup.maxLevel, startWave); // wave=N starts with weapon level N-1 so later waves can be tried fairly
     this.runner = new WaveRunner(this.stageWaves, startWave, C.stage.firstWaveDelay);
     this.hooks = { enemy: (cg, i) => { if (this.cats) this.cats.onWave(cg.w); this.spawnEnemy(cg, i); }, // a cat appears when the first enemy of its wave spawns
@@ -225,6 +227,7 @@ export class PlayScene extends Phaser.Scene {
     this.enemyBullets = mk('ebullet', C.enemyBullet.poolSize);
     this.enemies = mk('grunt', C.enemies.poolSize);
     this.goo = new Goo(this); // the slime's blobs and puddles
+    this.mini = new MiniBoss(this);
     this.coins = mk('coin', C.coin.poolSize);
     if (this.shinePost) this.events.off('postupdate', this.shinePost); // (never call off() without the function: it would remove EVERY postupdate listener, physics included)
     // the shine follows its coin / potion / heart AFTER physics moved them (before, it was one frame behind: visible on fast coins)
@@ -375,6 +378,7 @@ export class PlayScene extends Phaser.Scene {
     this.updateEnemies(time, dt);
     if (this.boss) this.boss.update(dt, time);
     const feet = this.ship.body.center;
+    this.mini.update(dt);
     if (this.goo.update(dt, this.bgF.scroll * this.cloudMul * dt, feet.x, feet.y)) this.hurtPlayer();
     this.updateCrates(time, dt);
     this.updateCrateGlow(time, dt);
@@ -508,7 +512,7 @@ export class PlayScene extends Phaser.Scene {
     } else e.anims.stop(); // pooled sprite may still hold an animation from an earlier life
     const hard = C.stageDifficulty[this.stageTheme];
     e.side = g.type === 'grunt' && g.n > 1 ? (i % 2 ? 1 : -1) * C.stageDifficulty[this.stageTheme].batStagger : 0; e.nx = -1; e.ny = 0; // bats in a line: one left of it, the next right
-    e.ground = g.type === 'slime'; e.squash = 0; // a ground enemy rides on the ground like a chest
+    e.ground = g.type === 'slime'; e.mini = !!g.mini; e.squash = 0; // a ground enemy rides on the ground like a chest
     initPath(e, cg.p, e.ground ? this.bgF.scroll : g.spd * hard.speed * C.difficulty.enemySpeed);
     if (e.ground) e.setFlipX(cg.p.sx < W / 2); // look to the middle
     e.kind = g.type; e.hp = Math.max(1, Math.round(cfg.hp * hard.hp * C.difficulty.enemyHp)); e.flashUntil = 0; e.flashSpr = null; e.onScreen = false;
@@ -787,6 +791,7 @@ export class PlayScene extends Phaser.Scene {
     else if (e.drop === 'heart') this.dropPickup(this.heartUps, 'heartUp', C.pickup.heartFallSpeed, e.x, e.y);
     this.addScore(C.enemies[e.kind].score);
     this.enemiesKilled++;
+    if (e.mini && ++this.mini.kills === C.miniGoo.heartAt) this.dropPickup(this.heartUps, 'heartUp', C.pickup.heartFallSpeed, e.x, e.y);
     const cg = e.group;
     if (cg) { cg.shot = (cg.shot || 0) + 1; if (cg.shot === cg.g.n && cg.g.n >= C.feel.groupWipe.minN) { const x = e.x, y = e.y; this.time.delayedCall(C.feel.groupWipe.delayMs, () => this.groupWipe(x, y)); } }
     this.medals.onKill(this.enemiesKilled); this.syncMedals();

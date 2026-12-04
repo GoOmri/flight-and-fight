@@ -180,3 +180,9 @@ Older entries (17 to 29 Nov): NOTES-archive.md.
 
 ## 2026-12-04: gaps from the shmup research (no game change)
 - Read two level design articles, a bullet hell guide and a pixel art article. Omri's answers to the gaps are in ROADMAP step 5.
+
+## 2026-12-04 (v1.9.261): slime mini-boss (branch slime-miniboss)
+- Swamp now has 11 waves. Wave 6: five slimes in a cross (src/miniboss.js). They throw one blob at a time in turn, at most 4 of their puddles at once, one always aimed low. The 4th one killed drops a heart. Numbers: config miniGoo.
+- Last wave: a slime twice. Waves 4, 5 and 9 start sooner (overlap). Stage speed unchanged.
+- Test link: ?bg=swamp&test=mini. Automatic check OK. In a computer test with perfect aim (weapon level 5, no shop upgrades) all five died in 7 s; they are on screen about 14 s.
+- UNVERIFIED on the phone: is it fun and fair, is the lane readable, do the slimes leave too soon.

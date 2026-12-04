@@ -36,7 +36,9 @@ export class Goo {
     const mark = s.add.image(tx, ty, 'goo_mark').setDepth(G.depth);
     const used = new Set(this.list.map(o => o.puddle.family)), free = this.puddles.filter(p => !used.has(p.family)); // no two alike on screen
     const from = free.length ? free : this.puddles, puddle = from[Math.floor(Math.random() * from.length)]; // its shape
-    this.list.push({ img, mark, puddle, sx: x, sy: y, tx, ty, t: 0, state: 'air', bubbles: [], nextBubble: 0 });
+    const o = { img, mark, puddle, sx: x, sy: y, tx, ty, t: 0, state: 'air', bubbles: [], nextBubble: 0 };
+    this.list.push(o);
+    return o;
   }
 
   // dt = seconds, ground = how far the ground moved this frame (px). Returns true while (px, py) is inside a puddle.
