@@ -233,3 +233,7 @@ Older entries (17 to 29 Nov): NOTES-archive.md.
 - Changed: picture, name, Keep and Delete, one note; category / stage and effects folded; one "Copy everything for Claude" button. "Shortlist" is now "Kept". "Use as..." is gone (older choices are still copied).
 - apply-deletes.mjs reads only the DELETE LIST part of the copied text.
 - Unverified: Omri's own browser and phone. Check: refresh, keep a thing, write a note, copy everything.
+
+## 4 Dec 2026: sewer tile study (local pages only, the game is unchanged)
+- Made: art-packs/_tools/mockups/sewer-guide.html (five jobs for the tiles, ready-made combinations) and sewer-shaft.html (still picture of a stage built the artist's way).
+- Unverified: how it looks scrolling and on a phone. Check: open the guide, then the full stage.
