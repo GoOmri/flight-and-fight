@@ -242,3 +242,6 @@ Older entries (17 to 29 Nov): NOTES-archive.md.
 - Omri: water in the middle, things at the sides, bridges over the water, structure must make sense. Pipe shaft idea dropped.
 - Made: art-packs/_tools/mockups/sewer-water.html (walkways, channel, arch bridge from the MrBeast sheet).
 - Unverified: scrolling, phone, enemies and shots on this ground.
+
+## 4 Dec 2026: sewer direction (talk only, nothing built)
+- Water structure OK as a base; no grey walls; natural and biological, world rules, mix packs, recolour at the end. Plan proposed in ROADMAP step 7.
