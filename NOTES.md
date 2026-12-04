@@ -192,3 +192,6 @@ Older entries (17 to 29 Nov): NOTES-archive.md.
 - A new puddle never lands on another one: it moves to a free spot nearby, or is not thrown (all goo: slimes and boss). Config goo.apart.
 - TRY: ?cross=close puts the mini-boss slimes closer (42 x 38 instead of 55 x 50). Omri to compare, then remove the switch.
 - Phone: compare ?bg=swamp&test=mini with ?bg=swamp&test=mini&cross=close; is the boss goo rain still hard enough.
+
+## 2026-12-04 (v1.9.263): center puddle
+- The mini-boss always keeps one puddle down the middle, besides the low one. The cross spacing stays; ?cross=close is removed. Phone: is the lane still passable?

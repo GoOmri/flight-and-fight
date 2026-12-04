@@ -142,17 +142,18 @@ async function miniBoss(p) {
   aside();
   const slimes = () => p.enemies.children.entries.filter(e => e.active && e.mini);
   await must('the five slimes', () => slimes().length === 5, 20, aside);
-  let most = 0, low = false;
+  let most = 0, low = false, mid = false;
   for (let i = 0; i < 40; i++) {
     await run(12, aside);
     const mine = p.goo.list.filter(o => o.mini);
-    most = Math.max(most, mine.length); low = low || mine.some(o => o.low);
+    most = Math.max(most, mine.length); low = low || mine.some(o => o.low); mid = mid || mine.some(o => o.mid);
     const at = p.goo.list.map(o => o.mark ? [o.tx, o.ty] : [o.img.x, o.img.y]);
     if (at.some((a, i) => at.some((b, j) => j > i && Math.abs(a[0] - b[0]) < 56 && Math.abs(a[1] - b[1]) < 35))) throw new Error('two puddles overlap');
   }
   if (slimes().length !== 5) throw new Error('the mini-boss has ' + slimes().length + ' slimes, not 5');
   if (!most || most > 4) throw new Error('mini-boss puddles at once: ' + most);
   if (!low) throw new Error('the mini-boss threw nothing low');
+  if (!mid) throw new Error('the mini-boss threw nothing in the middle');
   const hearts = () => p.heartUps.countActive();
   const list = slimes();
   for (let i = 0; i < 4; i++) { const before = hearts(); p.damageEnemy(list[i], 999, false); if (hearts() - before !== (i === 3 ? 1 : 0)) throw new Error('heart wrong at kill ' + (i + 1)); }
