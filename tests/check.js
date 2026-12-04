@@ -162,7 +162,7 @@ async function miniBoss(p) {
 // the phone test links (src/testrun.js): each runs, and none may save anything
 async function testLinks() {
   const saved = () => JSON.stringify(Object.entries({ ...localStorage }).filter(([k]) => k !== SAVE_COPY).sort());
-  for (const address of ['test=group', 'test=heart', 'test=end', 'bg=swamp&test=boss', 'bg=swamp&test=puddles', 'bg=swamp&test=mini']) {
+  for (const address of ['test=group', 'test=heart', 'test=end', 'bg=swamp&test=boss', 'bg=swamp&test=puddles', 'bg=swamp&test=mini', 'bg=swamp&test=late']) {
     cleanProgress();
     await loadGame(address);
     const p = scene('Play'), before = saved();
@@ -189,7 +189,7 @@ async function testLinks() {
   frame.contentWindow.history.replaceState(null, '', '?test=hearts');
   scene('Menu').scene.restart(); await run(5); await waitScene('Menu');
   if (active('Play')) throw new Error('a mistyped test link started a run');
-  return 'group, last heart, end screen, boss, puddles and mini-boss open, nothing saved (also after play again, menu and game over)';
+  return 'group, last heart, end screen, boss, puddles, mini-boss and late waves open, nothing saved (also after play again, menu and game over)';
 }
 
 async function loseAndMenu() {

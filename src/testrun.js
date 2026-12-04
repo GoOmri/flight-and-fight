@@ -5,8 +5,9 @@
 //   ?bg=swamp&test=boss  straight to the boss
 //   ?bg=swamp&test=puddles  goo puddles are thrown again and again
 //   ?bg=swamp&test=mini     straight to the slime mini-boss
+//   ?bg=swamp&test=late     starts at wave 7 (the waves after the mini-boss)
 // A test run saves NOTHING: no coins, stars or best score.
-const KINDS = ['group', 'heart', 'end', 'boss', 'puddles', 'mini'];
+const KINDS = ['group', 'heart', 'end', 'boss', 'puddles', 'mini', 'late'];
 
 export function testKind() {
   const k = new URLSearchParams(window.location.search).get('test');

@@ -24,7 +24,7 @@ The order inside each part is Claude's proposal. Why this order: anything that c
 **1. Finish the Swamp's waves (S-M)**
 - DECIDED (4 Dec): teach, twist, combine, especially at the end of the stage. Some waves overlap, not all.
 - Done so far: slime mini-boss, slimes in the last wave, three overlapping waves.
-- Left: go through the later waves so each builds on the one before. Plan for waves 7-11 shown 4 Dec, waiting for go.
+- Left: go through the later waves so each builds on the one before. Waves 7-11 BUILT on branch swamp-late-waves (v1.9.264), NOT pushed: Omri to say push.
 - ASK, optional: new wave shapes (Own lanes, Split, Dive at you). Show Omri the moving pictures first.
 - Later, only if the mini-boss ever feels rushed: slow the stage during it (DECIDED: normal speed first).
 
