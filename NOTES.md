@@ -252,3 +252,7 @@ Older entries (17 to 29 Nov): NOTES-archive.md.
 ## 4 Dec 2026: sewer step 1, water edge (local page only, the game is unchanged)
 - art-packs/_tools/mockups/sewer-edge.html: LPC banks and water, side breaks, stage scale, two colour looks.
 - Unverified: scrolling, real phone. LPC needs credit for many artists and share-alike if used in the game.
+
+## 4 Dec 2026: sewer step 1, rusty industrial edges (local page only, the game is unchanged)
+- art-packs/_tools/mockups/sewer-rust.html: three straight rusty edges. The earth-bank version (sewer-edge.html) was not it.
+- Unverified: scrolling, real phone.
