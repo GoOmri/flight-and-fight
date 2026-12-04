@@ -3,8 +3,9 @@
 //   ?test=heart          she is hit down to her last heart after a moment
 //   ?test=end            the stage clear screen at once, with made-up numbers
 //   ?bg=swamp&test=boss  straight to the boss
+//   ?bg=swamp&test=puddles  goo puddles are thrown again and again
 // A test run saves NOTHING: no coins, stars or best score.
-const KINDS = ['group', 'heart', 'end', 'boss'];
+const KINDS = ['group', 'heart', 'end', 'boss', 'puddles'];
 
 export function testKind() {
   const k = new URLSearchParams(window.location.search).get('test');
@@ -12,6 +13,7 @@ export function testKind() {
 }
 
 export function startTest(scene, kind) {
+  if (kind === 'puddles') scene.time.addEvent({ delay: 1200, loop: true, callback: () => { if (!scene.over) scene.goo.spit(120, 20, 40 + Math.random() * 160, 70 + Math.random() * 160); } });
   if (kind === 'heart') scene.time.delayedCall(2000, () => { scene.hearts = 2; scene.hud.setHearts(2); scene.invulnUntil = 0; scene.hurtPlayer(); });
   if (kind === 'end') scene.time.delayedCall(800, () => {
     Object.assign(scene, { score: 2500, coinsSpawned: 50, coinsCollected: 40, coinsBanked: 40, enemiesSpawned: 120, enemiesKilled: 105 });

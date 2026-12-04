@@ -152,3 +152,8 @@ Older entries (17 to 29 Nov): NOTES-archive.md.
 
 ## 2026-12-04: puddle look decided (no game change)
 - Omri: v1.9.254 all good. New puddle look written in ROADMAP step 2.
+
+## 2026-12-04 (v1.9.255): new puddles
+- 3 puddle shapes plus mirrored ones, chosen at random, still edge, green with red edge (src/goo-art.js). A harmless 0.15 s splash as the goo lands, then the puddle with small acid bubbles. Slime and boss.
+- What hurts follows the shape (3 px inside the edge; the small drops do not hurt). The harmful area is about 390 to 455 px2, before 480: a little more forgiving.
+- New test link: ?bg=swamp&test=puddles. Checked in the browser. UNVERIFIED (phone): looks, bubbles, fairness.
