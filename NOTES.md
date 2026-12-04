@@ -209,3 +209,7 @@ Older entries (17 to 29 Nov): NOTES-archive.md.
 - Bought levels stay saved. The automatic check now buys damage past level 10.
 - Unverified: how it feels to tap on a real phone; whether the prices feel right while playing.
 - Phone check (after push): open the shop; rows readable, price buttons easy to tap, your old levels still there.
+
+## 4 Dec 2026: gallery tidied (local tool only, the game is unchanged)
+- Changed: opens on category tiles, then packs, then small cards that open on tap. List rebuilt: the two sewer packs are in.
+- Unverified: real phone (tap, speed). Check: open the gallery, a category, a pack, tap a card; the phone's back button goes one step back.

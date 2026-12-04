@@ -85,7 +85,7 @@ The order inside each part is Claude's proposal. Why this order: anything that c
 - The game's hook, what makes it stand out (from the 4 Dec research). Claude suggests the cat rescue.
 
 ## No date
-- Gallery tidy-up (Omri asked 4 Dec: it has a lot of elements). Proposed: categories first, smaller cards, filters. Not decided.
+- Gallery: categories first and small cards BUILT 4 Dec (Omri said build it). Not decided: more filters ("In the game now", "Newly added").
 - Boss: an angrier second half (not asked for).
 - Explosions stay on the pause and game over screens (parked 20 Nov).
 - Cats living in a hut; more places for cats to sit in the Swamp.
