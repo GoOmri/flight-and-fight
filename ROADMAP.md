@@ -22,6 +22,7 @@ The main loop = play a stage, get coins and stars, buy upgrades, play again.
 - v1.9.245-251 checked and good (4 Dec).
 
 **2. Small fixes (S)**
+- NEXT (Omri, 4 Dec): design rule: a growing circle gets THINNER as it grows. The group-shot-down circle is too wide; check the other circles too.
 - DONE (v1.9.244): name "Fight and Flight" in the game, gold outline removed, test panel number.
 - Reward screen after a stage (Omri, 4 Dec asked about building one; what is on it is NOT decided).
 - Liked (Omri, 1 Dec): the end screen counts your goals. Already there: stars land one by one, score and bank count up. NOT decided: also bring the goal rows in one at a time.
@@ -33,6 +34,7 @@ The main loop = play a stage, get coins and stars, buy upgrades, play again.
 - Now: all three have 10 levels, "medium" prices 30 to 640 (v1.9.236).
 
 **4. Balance the loop (S-M), right after 3**
+- Under discussion (Omri, 4 Dec): in Sky Force the challenge is mostly getting all medals at once; one medal at a time is fairly easy. Should stage 2 be this hard? Longer stages? Nothing decided. Stage lengths measured: Forest about 1:45, Swamp about 3:00 with the boss.
 - Omri (4 Dec): the Swamp is okay for now (even after all its stars with no upgrades).
 - Enemies die faster with more damage: check the Swamp again.
 - Is the Forest right for a new player, and is the Swamp (x1.05) too big or too small a step up?
