@@ -213,3 +213,8 @@ Older entries (17 to 29 Nov): NOTES-archive.md.
 ## 4 Dec 2026: gallery tidied (local tool only, the game is unchanged)
 - Changed: opens on category tiles, then packs, then small cards that open on tap. List rebuilt: the two sewer packs are in.
 - Unverified: real phone (tap, speed). Check: open the gallery, a category, a pack, tap a card; the phone's back button goes one step back.
+
+## 4 Dec 2026: gallery redesigned (local tool only, the game is unchanged)
+- Changed: new page. Categories by what a thing is, stage filter, shortlist with big compare, newly added. Old page kept as old.html.
+- Unverified: real phone; the automatic sorting and the green "in the game" dots are approximate.
+- Check: open the gallery on the PC, click through the categories, shortlist two things, Compare big, Copy list for Claude.
