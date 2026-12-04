@@ -34,7 +34,8 @@ export class Goo {
     const s = this.scene, G = C.goo;
     const img = s.add.image(x, y, 'goo_blob').setDepth(C.enemyBullet.depth);
     const mark = s.add.image(tx, ty, 'goo_mark').setDepth(G.depth);
-    const puddle = this.puddles[Math.floor(Math.random() * this.puddles.length)]; // its shape
+    const used = new Set(this.list.map(o => o.puddle.family)), free = this.puddles.filter(p => !used.has(p.family)); // no two alike on screen
+    const from = free.length ? free : this.puddles, puddle = from[Math.floor(Math.random() * from.length)]; // its shape
     this.list.push({ img, mark, puddle, sx: x, sy: y, tx, ty, t: 0, state: 'air', bubbles: [], nextBubble: 0 });
   }
 

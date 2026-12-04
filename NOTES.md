@@ -1,5 +1,9 @@
 # Notes
 
+## 2026-12-04 (v1.9.260, branch goo-more-shapes, NOT pushed): more goo puddle shapes
+- 5 new shapes (8 now, 16 with the mirrored ones). A new puddle never copies the shape of one still on screen.
+- Automatic check OK. Not reviewed yet; Omri has not picked the shapes yet. Sheet: ../scratch/puddle-shapes.png
+
 ## Mission
 A fun Android shoot-'em-up like Sky Force: you fly up the screen, auto-fire, dodge, collect coins, upgrade your ship between levels, fight a boss.
 
