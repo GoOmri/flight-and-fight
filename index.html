@@ -41,6 +41,7 @@
   } catch (e) { /* as before */ }
 })();
 </script>
+<script>try { if (window.parent !== window && window.parent.__checkHook) window.parent.__checkHook(window); } catch (e) { /* inside a page from somewhere else */ } // tests/check.html listens for errors</script>
 <script src="lib/phaser.min.js"></script>
 <script type="module" src="src/main.js"></script>
 </body>

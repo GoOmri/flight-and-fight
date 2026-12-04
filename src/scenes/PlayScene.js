@@ -458,7 +458,7 @@ export class PlayScene extends Phaser.Scene {
     addRocks(F.bigRockCount, true);
     this.layers = [
       { items: rocks, speed: F.scroll, respawn: s => { chooseRock(s); placeRock(s, false); } },
-      { items: patches, speed: F.scroll, respawn: s => { s.setFrame(patch()).setFlipX(Math.random() < 0.5); s.x = Phaser.Math.Between(0, W); s.y = -s.displayHeight / 2 - Math.random() * 140; } },
+      { items: patches, speed: F.scroll, respawn: s => { s.setTexture(patch()).setFlipX(Math.random() < 0.5); s.x = Phaser.Math.Between(0, W); s.y = -s.displayHeight / 2 - Math.random() * 140; } },
       mid(F.midSmallCount, kit.small, F.midSmallWidth, F.midSmallScale, -9, "small"),
       mid(F.midBushCount, kit.bush, F.midBushWidth, F.midBushScale, -8.5, "bush"),
       mid(F.midTreeCount, kit.tree, F.midTreeWidth, null, -7.5, "tree"),

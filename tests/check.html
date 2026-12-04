@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game check</title>
+<style>
+  body { margin: 0; padding: 16px; background: #14161f; color: #eee; font: 16px/1.5 sans-serif; }
+  button { font: inherit; padding: 8px 20px; }
+  li.ok { color: #6ee787; } li.bad { color: #ff7b7b; } li.run { color: #ffd866; }
+  li div { color: #ccc; font-size: 13px; white-space: pre-wrap; }
+  iframe { width: 240px; height: 427px; border: 1px solid #444; }
+</style>
+</head>
+<body>
+<h2>Game check</h2>
+<p>Plays the game by itself, very fast, with the sound off, and lists any errors. Your saved progress is put back at the end.
+Keep other game tabs on this address closed while it runs.</p>
+<button id="go">Run the check</button>
+<p id="sum"></p>
+<ol id="list"></ol>
+<iframe id="game"></iframe>
+<script type="module" src="check.js"></script>
+</body>
+</html>

@@ -1658,3 +1658,10 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 - Group shot down: sparkles and ring start 0.3 s after the death explosion, bigger, ring drawn above its smoke.
 - Hurt boss puffs smoke about 40% more often.
 - Checked in the browser (sound off): flash timing, effect drawn, no errors. Not checked: the effect over a real group kill. UNVERIFIED (phone): all three.
+
+## 2026-12-04 (v1.9.252): automatic check
+- Omri: v1.9.251 good; build the automatic check.
+- New tests/check.html + tests/check.js: plays the menu, both whole stages (with the boss), losing, and pause/leave, fast and silent, and lists errors. Saved progress is put back. Local server only. index.html has a one-line hook for it.
+- Found and fixed: forest/swamp ground patches never changed shape when reused and printed a warning each time (setFrame with a picture name; now setTexture).
+- Tried with a planted error in the boss death: the check reported it.
+- Not covered: shop, settings, cat rescue on purpose, looks, sound, touch feel. UNVERIFIED (phone): the grass patch fix.
