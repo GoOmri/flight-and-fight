@@ -70,6 +70,8 @@ The order inside each part is Claude's proposal. Why this order: anything that c
 - The "pipe shaft" mock-up (sewer-shaft.html) did NOT make sense to Omri: dropped. Structure test built (mockups/sewer-water.html, MrBeast sheet only: walkways, water channel, arch bridge). Tile notes: mockups/sewer-guide.html.
 - DECIDED (4 Dec): the water structure is OK as a base. NOT the grey wall tiles. It must feel natural and biological like the other stages: a world with rules. Omri likes the first sheet (cammellaro); mix and match packs, then recolour at the end.
 - Proposed plan (4 Dec, not agreed): an old sewer that nature is taking back; ragged earth banks, pipes that pour into the water, things grow where it is wet; one shared palette; red, her blue and gold stay out of the background. Order: bank edge test, pipes and plants, recolour options, one moving section.
+- DECIDED (4 Dec): water mostly in the middle, with now and then a small break in the bank where water runs off to the side (variety). Match the scale of the other stages. Start small, one step at a time.
+- Scale of Forest and Swamp (measured in config.js): screen 240x427; sides reach in only 35-55 px, so the open middle is about 130-170 px; big things about 100 px wide, small props 30-56 px; witch 36x48; floor scrolls 40 px a second. For the sewer: 16 px tiles at 1:1, banks about 3 tiles (not 5 as in the water test).
 - Until it exists, a player with 5 stars finds it still locked.
 - With it: a small celebration when a stage unlocks.
 

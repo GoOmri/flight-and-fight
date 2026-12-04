@@ -245,3 +245,6 @@ Older entries (17 to 29 Nov): NOTES-archive.md.
 
 ## 4 Dec 2026: sewer direction (talk only, nothing built)
 - Water structure OK as a base; no grey walls; natural and biological, world rules, mix packs, recolour at the end. Plan proposed in ROADMAP step 7.
+
+## 4 Dec 2026: sewer, scale and side breaks (talk only)
+- Water mostly middle with small side breaks; match the other stages' scale; small steps. Measured scale is in ROADMAP step 7.
