@@ -80,6 +80,7 @@ export class PlayScene extends Phaser.Scene {
       }
     }
     this.makeShineTextures(); // muzzle flash and coin shine pictures (pixel patterns drawn once)
+    this.makeRingPictures();
     const WG = C.sprites.weaponGem; // the weapon potion is turned green by shifting every colour's hue once (a recoloured copy, so it works in WebGL and CANVAS)
     if (WG && WG.hueShift) this.makeHueSheet('sp_gem', 'sp_gem_g', WG.hueShift, WG.hueRange, WG.valueMul, WG.satMul);
     if (C.bullet.fire && C.bullet.fire.hueShift) this.makeHueSheet('sp_fire', 'sp_fire_b', C.bullet.fire.hueShift);

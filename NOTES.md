@@ -148,3 +148,4 @@ Older entries (17 to 29 Nov): NOTES-archive.md.
 - Rule (DESIGN.md): a growing circle gets thinner as it grows. All puff rings (group shot down, enemy deaths, pickups, enemy firing) now go from 4 px to 1 px (feel.ringThick); the three boss death circles too.
 - Decided: the Swamp should be finishable on the first or second try (ROADMAP step 4; no numbers changed).
 - Checked in the browser. UNVERIFIED (phone): how the circles look; whether death circles are now too faint. Try ?test=group.
+- After review: the circle pictures (116) are all made while the stage loads, none during play. UNVERIFIED (phone): whether a stage now takes noticeably longer to open the first time.

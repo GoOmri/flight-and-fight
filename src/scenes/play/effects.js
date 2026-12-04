@@ -344,6 +344,15 @@ export class EffectsPart {
     r.setTexture(this.ringTexture(radius, Math.max(1, Math.round(T.from + (T.to - T.from) * grown))));
   }
 
+  // All ring pictures of the stage, made while it loads: drawing them during a fight could make a phone stutter.
+  // Every size ring() is called with must be in this list (a missed one is still drawn, just later).
+  makeRingPictures() {
+    const F = C.feel, B = C.boom, sizes = [F.deathRingScale, F.bigDeathRingScale, F.fireFlashScale, F.groupWipe.ringScale, B.ringScale, B.ringScale * B.bigMul];
+    const radii = sizes.filter(v => v > 0).map(v => 4.5 * v * PX);
+    if (F.potionRing) radii.push(F.potionRing.diameter / 2);
+    for (const full of radii) for (let i = 0; i <= 200; i++) this.shapeRing({ full, setTexture() {} }, i / 200);
+  }
+
   ringTexture(radius, thick) {
     const key = 'ring_' + radius + '_' + thick + 'px';
     if (this.textures.exists(key)) return key;
