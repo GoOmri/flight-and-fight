@@ -1643,3 +1643,8 @@ Ship follows the finger and auto-fires. 3 enemy types, one wave, one boss, score
 
 ## 2026-12-02 (v1.9.249): bits off the boss bar
 - The bits that fall off the boss health bar are now white, bigger, and fall about 100-180 px (were purple, small, ~50 px). Numbers: boss.chip in config.js. Unverified on phone.
+
+## 2026-12-04 (v1.9.250): last-heart warning, group wipe
+- Dropping to one heart: the screen edges flash red 3 times with a low knock, once (again only if she heals and drops again). Not in god mode.
+- Shooting every enemy of a group of 3 or more: sparkles, a ring and a short high chime. No coins. Rams and escapes do not count.
+- Sounds are existing files at another pitch (tap2 low, level-up high); Omri may want others. Unverified: how it looks and sounds on the phone.

@@ -36,7 +36,7 @@ const shine = own => ({ ...SHINE, ...own, glow: { ...SHINE.glow, ...(own.glowOve
 const BTN = { big: 96 /* the main action: Play, Continue, Restart at the end */, normal: 64 /* other picture buttons */, corner: 26 /* X and the pause button; the menu cog picture is 26.7 */ };
 
 export const CONFIG = {
-  version: "1.9.249", // bump on every push so the player/Omri can see the build
+  version: "1.9.250", // bump on every push so the player/Omri can see the build
   // Start menu (src/scenes/MenuScene.js). All sizes are logical px (game is 240x427).
   menu: {
     // UI palette (purple / pink / cyan / cream on dark; flat, no glow). Used by the menu, the end screen and the plates.
@@ -386,6 +386,10 @@ export const CONFIG = {
 
   // Game feel (no sound). Every number is a knob; 0 turns most things off.
   feel: {
+    // last heart: the screen edges flash this many times with a sound, once (each time she drops to one heart). width = how far in the red reaches (px)
+    lastHeart: { flashes: 3, ms: 200, delayMs: 300, width: 30, color: '255,40,40', alpha: 0.85 },
+    // a whole group shot down (groups of minN or more): sparkles and a sound where the last one died, no coins
+    groupWipe: { minN: 3, bits: 22, speed: 110, colors: [0xffe36b, 0xffffff, 0xff9ae0] },
     hitStopMs: 60,                          // freeze when the player loses a heart
     bigExplosionCount: 16, bigExplosionSpeedMul: 1.3, // shooter / crate dies
     bigShakeMs: 90, bigShakeAmount: 0.004,
