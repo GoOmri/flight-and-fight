@@ -116,7 +116,7 @@ export class PlayScene extends Phaser.Scene {
     this.testRun = testKind(); // ?test=... (src/testrun.js): saves nothing
     const miniWave = this.stageWaves.findIndex(w => w.groups.some(g => g.mini)) + 1; // 0: this stage has no mini-boss
     const startWave = Phaser.Math.Clamp((this.testRun === 'boss' ? this.stageWaves.length + 1 : this.testRun === 'mini' ? miniWave : this.testRun === 'late' ? 7 : parseInt(q.get('wave'), 10)) || C.testing.wave, 1, this.stageWaves.length + (this.stageTheme === C.boss.stage ? 1 : 0)) - 1; // ?wave=N, or the tune panel's TEST tab (one past the last wave = straight to the boss)
-    this.weaponLevel = C.testing.level >= 0 ? Math.min(C.pickup.maxLevel, C.testing.level) : Math.min(C.pickup.maxLevel, startWave); // wave=N starts with weapon level N-1 so later waves can be tried fairly
+    this.weaponLevel = C.testing.level >= 0 ? Math.min(C.pickup.maxLevel, C.testing.level) : Math.min(C.pickup.maxLevel, startWave - (this.testRun === 'late' ? 1 : 0)); /* the mini-boss wave drops no potion */ // wave=N starts with weapon level N-1 so later waves can be tried fairly
     this.runner = new WaveRunner(this.stageWaves, startWave, C.stage.firstWaveDelay);
     this.hooks = { enemy: (cg, i) => { if (this.cats) this.cats.onWave(cg.w); this.spawnEnemy(cg, i); }, // a cat appears when the first enemy of its wave spawns
        crate: cc => this.spawnCrate(cc) };

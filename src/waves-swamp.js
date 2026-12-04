@@ -98,8 +98,8 @@ export const STAGE2 = [
       SNAKE(12.0, 6),
       slime(RIGHT, 14.0),
       COLUMN(60, 16.0), COLUMN(180, 16.0, 4),
-      // the final push, after a short breath
-      gunner(120, 22.0, 4, FIRE(0.8, 2.0, 'player'), 60), slime(LEFT, 22.0), COLUMN(185, 23.0)
+      // the final push, after a short breath (the slime from 14 s has left the screen by then)
+      gunner(120, 25.5, 4, FIRE(0.8, 2.0, 'player'), 60), slime(LEFT, 25.5), COLUMN(185, 26.5)
     ],
     crate: { at: 'clear', spd: 40, path: [['L', 120, -20], ['L', 120, 447]], hp: 10, coins: 10 }
   }
