@@ -261,3 +261,8 @@ Older entries (17 to 29 Nov): NOTES-archive.md.
 - art-packs/_tools/mockups/sewer-brick.html: water pours only from brick walls above the water; floor holes and radiators removed. The falling water is drawn in code.
 - Gallery, Sewer tiles: the artist's three example pictures show first (only the cammellaro pack has examples).
 - Unverified: scrolling, real phone.
+
+## 5 Dec 2026: sewer water art and narrow banks (local page only, the game is unchanged)
+- sewer-brick.html: pouring water now from LPC terrain, one flow per opening, banks 32 px.
+- If this goes in the game: LPC needs credit for many artists and share-alike.
+- Unverified: scrolling, moving water, real phone.
