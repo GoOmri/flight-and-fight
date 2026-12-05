@@ -270,3 +270,7 @@ Older entries (17 to 29 Nov): NOTES-archive.md.
 ## 5 Dec 2026: sewer step 2, pipes and life (local page only, the game is unchanged)
 - art-packs/_tools/mockups/sewer-life.html. Pipes and vines from cammellaro (ask Omri before copying into the public repo), pads from LPC.
 - Unverified: scrolling, real phone. No bridge yet.
+
+## 5 Dec 2026: sewer research and draft rules (documents only, the game is unchanged)
+- SEWER-RULES.md (draft) and SEWER-RESEARCH.md. Nothing downloaded.
+- Unverified: the look of the other sewer packs.
