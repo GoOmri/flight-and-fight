@@ -75,6 +75,9 @@ The order inside each part is Claude's proposal. Why this order: anything that c
 - DECIDED (4 Dec): mix and match from ALL the tile sheets added that day (both sewer sheets and LPC terrain), recoloured at the end.
 - Omri on step 1 (4 Dec): the ragged earth edge is not it. DECIDED: more industrial and STRAIGHT, grimy and rusty.
 - Step 1 again BUILT (mockups/sewer-rust.html): straight channel with side breaks, rusty floor, gratings; three edges: A pipe, B iron box kerb, C brick lip. ASK: which edge? Then step 2 (pipes and life), step 3 colours, step 4 a moving section.
+- Omri (5 Dec): the BRICK LIP edge (C) makes more sense.
+- RULE (Omri, 5 Dec): water comes out of a wall that stands above water, never out of a hole lying on the floor. Every piece must read as a real thing; no side-view pieces (radiators) laid flat on the floor.
+- Fixed picture BUILT (mockups/sewer-brick.html): brick front only on walls facing the viewer, pipe openings and a barred drain pour from them. ASK: is this edge right? Then step 2 (pipes and life). A bridge over the water is still wanted.
 - Until it exists, a player with 5 stars finds it still locked.
 - With it: a small celebration when a stage unlocks.
 

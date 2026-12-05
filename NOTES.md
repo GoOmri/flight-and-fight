@@ -256,3 +256,8 @@ Older entries (17 to 29 Nov): NOTES-archive.md.
 ## 4 Dec 2026: sewer step 1, rusty industrial edges (local page only, the game is unchanged)
 - art-packs/_tools/mockups/sewer-rust.html: three straight rusty edges. The earth-bank version (sewer-edge.html) was not it.
 - Unverified: scrolling, real phone.
+
+## 5 Dec 2026: sewer brick edge fixed, example pictures in the gallery (local tools only, the game is unchanged)
+- art-packs/_tools/mockups/sewer-brick.html: water pours only from brick walls above the water; floor holes and radiators removed. The falling water is drawn in code.
+- Gallery, Sewer tiles: the artist's three example pictures show first (only the cammellaro pack has examples).
+- Unverified: scrolling, real phone.
