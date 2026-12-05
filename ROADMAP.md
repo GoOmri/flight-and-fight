@@ -80,6 +80,8 @@ The order inside each part is Claude's proposal. Why this order: anything that c
 - Fixed picture BUILT (mockups/sewer-brick.html): brick front only on walls facing the viewer, pipe openings and a barred drain pour from them. ASK: is this edge right? Then step 2 (pipes and life). A bridge over the water is still wanted.
 - Omri (5 Dec): NO to the water drawn in code. One flow per opening. Banks narrower, edges closer to the screen sides.
 - Fixed (same page): water art from LPC terrain (drain grate with stream, waterfall), recoloured; banks 2 tiles (32 px). ASK: right now? Then step 2.
+- Omri (5 Dec): the water and edge are OK ("Yes, add life").
+- Step 2 BUILT (mockups/sewer-life.html): rusty pipes at the sides, vines on the walls, creepers, bushes, grass, lily pads. ASK: right amount? Then step 3 (colour versions), step 4 (moving section). A bridge over the water is still wanted.
 - Until it exists, a player with 5 stars finds it still locked.
 - With it: a small celebration when a stage unlocks.
 

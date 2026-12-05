@@ -266,3 +266,7 @@ Older entries (17 to 29 Nov): NOTES-archive.md.
 - sewer-brick.html: pouring water now from LPC terrain, one flow per opening, banks 32 px.
 - If this goes in the game: LPC needs credit for many artists and share-alike.
 - Unverified: scrolling, moving water, real phone.
+
+## 5 Dec 2026: sewer step 2, pipes and life (local page only, the game is unchanged)
+- art-packs/_tools/mockups/sewer-life.html. Pipes and vines from cammellaro (ask Omri before copying into the public repo), pads from LPC.
+- Unverified: scrolling, real phone. No bridge yet.
