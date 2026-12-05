@@ -78,6 +78,8 @@ The order inside each part is Claude's proposal. Why this order: anything that c
 - Omri (5 Dec): the BRICK LIP edge (C) makes more sense.
 - RULE (Omri, 5 Dec): water comes out of a wall that stands above water, never out of a hole lying on the floor. Every piece must read as a real thing; no side-view pieces (radiators) laid flat on the floor.
 - Fixed picture BUILT (mockups/sewer-brick.html): brick front only on walls facing the viewer, pipe openings and a barred drain pour from them. ASK: is this edge right? Then step 2 (pipes and life). A bridge over the water is still wanted.
+- Omri (5 Dec): NO to the water drawn in code. One flow per opening. Banks narrower, edges closer to the screen sides.
+- Fixed (same page): water art from LPC terrain (drain grate with stream, waterfall), recoloured; banks 2 tiles (32 px). ASK: right now? Then step 2.
 - Until it exists, a player with 5 stars finds it still locked.
 - With it: a small celebration when a stage unlocks.
 
