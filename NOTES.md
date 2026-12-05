@@ -274,3 +274,6 @@ Older entries (17 to 29 Nov): NOTES-archive.md.
 ## 5 Dec 2026: sewer research and draft rules (documents only, the game is unchanged)
 - SEWER-RULES.md (draft) and SEWER-RESEARCH.md. Nothing downloaded.
 - Unverified: the look of the other sewer packs.
+
+## 5 Dec 2026: sewer research, second pass (documents only, the game is unchanged)
+- Builders and tile linking added to SEWER-RESEARCH.md; draft rules 19-24. Nothing built or downloaded.
