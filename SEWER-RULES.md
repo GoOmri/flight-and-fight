@@ -3,7 +3,7 @@
 **The place:** an old city sewer. We look down from above, tilted a little forward. She flies up the main channel, against the water.
 
 ## The ground
-1. Three heights only: water (low), brick wall (the side of a channel), walkway (the top).
+1. Three heights only: water (low), brick wall (the side of a channel), walkway (the top). Walls are the same height everywhere.
 2. A brick front shows only on a wall that faces us, just above water.
 3. The main channel is always in the middle and straight. The walkways are narrow, at the two sides.
 
@@ -29,6 +29,10 @@
 ## So the game stays readable
 15. The middle stays dark and calm. Detail goes to the sides.
 16. No red (enemy shots), and none of her blue or gold, in the background.
+
+## Rhythm (added after research, see SEWER-RESEARCH.md)
+17. Things are not spread evenly: quiet stretches, then one clear landmark.
+18. Blocks are first drawn as flat colour shapes. Art goes on only after the layout is agreed.
 
 ## Building blocks
 The stage is a stack of blocks. Each is the full screen width and begins and ends as plain channel, so any block can follow any other.
