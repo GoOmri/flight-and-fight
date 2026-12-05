@@ -34,6 +34,14 @@
 17. Things are not spread evenly: quiet stretches, then one clear landmark.
 18. Blocks are first drawn as flat colour shapes. Art goes on only after the layout is agreed.
 
+## Look and placing (second research pass)
+19. At most one landmark on screen, and the same one does not return for at least 3 blocks.
+20. Three brightness steps: water darkest, walkway middle, small details brightest. It must still read in black and white.
+21. Light comes from the top of the screen; shadows always fall downwards.
+22. Floor textures have low contrast, so they do not look noisy.
+23. Every piece says what it sits on: grate and drain on a facing wall, pipe on walkway, vine on a wall, lily on still water, bush on walkway beside water.
+24. Pieces drawn from the side are used only on walls that face us.
+
 ## Building blocks
 The stage is a stack of blocks. Each is the full screen width and begins and ends as plain channel, so any block can follow any other.
 

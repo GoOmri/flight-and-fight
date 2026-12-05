@@ -39,3 +39,16 @@ Search: [Sewer construction](https://www.designingbuildings.co.uk/wiki/Sewer_con
 1. My pictures spread things evenly. That is the opposite of the advice.
 2. Plain-shape blocks first, art second.
 3. Our water bay, bridge and outlet problems may be solved by one proper top-down pack, instead of mixing three.
+
+## Second pass: builders and linking tiles
+
+**Ready-made editors (free, both would need installing by Omri)**
+- Read: [LDtk](https://ldtk.io/), [its auto-layers](https://ldtk.io/docs/general/auto-layers): you paint "water" or "wall" and rules pick the tile. Windows, Mac, Linux.
+- Read: [Tiled](https://www.mapeditor.org/), [its terrain sets](https://doc.mapeditor.org/en/stable/manual/terrain/): you label each tile's sides or corners; the terrain brush picks tiles.
+
+**Linking tiles**
+- By side labels: two tiles may touch if the sides that meet carry the same label ([Wave Function Collapse notes](https://github.com/mxgmn/WaveFunctionCollapse), read).
+- By terrain: 16 tiles cover two materials by sides or by corners; 47 cover both ([Tiled terrain](https://doc.mapeditor.org/en/stable/manual/terrain/), read).
+
+**Look** (search only, general art advice, not about shoot-'em-ups)
+- Strongest contrast marks the focal point; several focal points compete; check the picture in black and white.

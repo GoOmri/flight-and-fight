@@ -85,6 +85,7 @@ The order inside each part is Claude's proposal. Why this order: anything that c
 - Omri (5 Dec) on step 2: NOT it. Things placed by eye are not enough: wants a SYSTEM that makes logical sense (rules for what connects to what). Asked how to use the tile sheets in Photoshop. No more sewer pictures until the rules are agreed.
 - Omri (5 Dec): "let's try to build a system". Draft rules and building blocks written in SEWER-RULES.md. ASK: which rules are wrong? Not agreed yet.
 - Research done (5 Dec, SEWER-RESEARCH.md): rules 17-18 added. Other top-down sewer packs found (not downloaded, pictures not checked). ASK: look at those packs first, or draw flat-colour blocks?
+- Idea (Omri, 5 Dec): a BUILDER that is easy to navigate, with tiles sorted and linked. Rules 19-24 added to the draft. ASK: our own small builder page (M) or a ready editor (LDtk/Tiled)? Not decided.
 - Until it exists, a player with 5 stars finds it still locked.
 - With it: a small celebration when a stage unlocks.
 
